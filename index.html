@@ -570,6 +570,285 @@ details.qq .mi .tag{font-size:11.2px}
   .codebar .hint{display:none}
 }
 
+/* ==================================================================
+   新增：代码题全流程学习与动画背诵工作台样式（含关键帧动画 & 390px 适配）
+   ================================================================== */
+@keyframes cwPop{0%{transform:scale(.94) translateY(4px);opacity:.45}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes cwFade{0%{opacity:.28;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes cwGlow{0%,100%{box-shadow:0 0 0 0 rgba(47,91,234,.28)}50%{box-shadow:0 0 0 6px rgba(47,91,234,.12)}}
+@keyframes cwPulsePlay{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.35)}50%{box-shadow:0 0 0 6px rgba(16,185,129,.08)}}
+
+.cw-studio-card{padding:0;overflow:hidden;border:1px solid #c7d8ff;background:#fff;
+  box-shadow:0 4px 20px rgba(30,55,130,.07)}
+.cw-studio>summary.cw-hero{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;
+  gap:18px;flex-wrap:wrap;padding:18px 22px;user-select:none;
+  background:linear-gradient(135deg,#eef4ff 0%,#f7faff 55%,#eef9f6 100%);border-bottom:1px solid transparent}
+.cw-studio[open]>summary.cw-hero{border-bottom-color:#d8e5ff}
+.cw-studio>summary.cw-hero::-webkit-details-marker{display:none}
+.cw-hero-main{flex:1 1 420px;min-width:0}
+.cw-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.cw-pill{font-size:11.2px;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff}
+.cw-pill.hot{background:linear-gradient(135deg,#ef4444,#f59e0b)}
+.cw-pill.anim{background:linear-gradient(135deg,#2f5bea,#0ea5e9)}
+.cw-pill.memo{background:linear-gradient(135deg,#059669,#10b981)}
+.cw-title{margin:0 0 5px;font-size:18.5px;font-weight:800;color:#172b69;letter-spacing:-.2px}
+.cw-sub{margin:0;font-size:13px;line-height:1.68;color:var(--ink2)}
+.cw-progress-box{flex:0 0 250px;background:rgba(255,255,255,.88);border:1px solid #d5e3ff;border-radius:12px;
+  padding:10px 13px;box-shadow:0 2px 8px rgba(30,55,130,.05)}
+.cw-prog-item{margin-bottom:7px}
+.cw-prog-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:3px}
+.cw-prog-lbl b{color:var(--brand-d)}
+.cw-prog-bar{height:7px;border-radius:99px;background:#e5ecfa;overflow:hidden}
+.cw-prog-bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f5bea,#0ea5e9);
+  transition:width .38s cubic-bezier(.4,0,.2,1)}
+.cw-prog-bar.ok>i{background:linear-gradient(90deg,#10b981,#059669)}
+.cw-fold-hint{display:block;text-align:right;font-size:11.2px;color:var(--ink3);margin-top:2px}
+
+.cw-body{padding:16px 20px 20px}
+.cw-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;background:#eef3fc;
+  padding:6px;border-radius:13px}
+.cw-nav button{display:flex;align-items:center;gap:9px;border:1px solid transparent;background:transparent;
+  padding:9px 11px;border-radius:10px;cursor:pointer;text-align:left;font-family:inherit;transition:.16s;min-width:0}
+.cw-nav button:hover{background:rgba(255,255,255,.65)}
+.cw-nav button.on{background:#fff;border-color:#cddcff;box-shadow:0 3px 10px rgba(25,45,110,.09)}
+.cw-nav .cw-ic{font-size:20px;flex:0 0 auto}
+.cw-nav button span:last-child{display:flex;flex-direction:column;min-width:0}
+.cw-nav button b{font-size:13.3px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-nav button.on b{color:var(--brand-d)}
+.cw-nav button i{font-style:normal;font-size:11.3px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-pane{display:none;animation:cwFade .22s ease-out}.cw-pane.on{display:block}
+
+/* ---------- 模块 ①：语法与结构体唤醒 ---------- */
+.wk-intro{font-size:13.2px;line-height:1.72;color:#1a3372;background:#f3f7ff;border:1px solid #d5e4ff;
+  border-radius:11px;padding:10px 14px;margin-bottom:14px}
+.wk-section{margin-bottom:18px}
+.wk-section:last-child{margin-bottom:0}
+.wk-h3{font-size:14.6px;font-weight:700;color:var(--ink);margin:0 0 10px;padding-left:9px;border-left:3.5px solid var(--brand)}
+.ptr-lab{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fafcff}
+.ptr-btns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.ptr-btns button{border:1px solid #d5dff2;background:#fff;border-radius:8px;padding:6px 11px;font-size:12.4px;
+  font-family:inherit;color:var(--ink2);cursor:pointer;transition:.14s}
+.ptr-btns button:hover{border-color:var(--brand);color:var(--brand-d)}
+.ptr-btns button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.ptr-btns button.on code{background:rgba(255,255,255,.2);color:#fff}
+.ptr-btns code,.ptr-explain code,.wk-card code,.wk-shell code,.st-tip code,.anim-note code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#eef3fc;
+  color:#1e3fb5;padding:1px 5px;border-radius:4px}
+.ptr-stage{background:#fff;border:1px dashed #cdd9f0;border-radius:11px;padding:34px 14px 16px;overflow-x:auto}
+.pl-chain{display:flex;align-items:center;gap:8px;min-width:max-content;justify-content:center}
+.pl-node{position:relative;display:flex;flex-direction:column;align-items:center}
+.pl-node.anim-pop{animation:cwPop .28s ease-out}
+.pl-node.anim-glow .pl-box{animation:cwGlow 1.3s infinite;border-color:var(--brand)}
+.pl-node.faded{opacity:.36;transform:scale(.92)}
+.pl-node.del-node{opacity:.38;text-decoration:line-through}
+.pl-box{display:flex;border:2px solid #94a3b8;border-radius:9px;overflow:hidden;background:#fff;min-width:86px}
+.pl-node.head .pl-box{border-color:#64748b;background:#f8fafc}
+.pl-node.cur-p .pl-box{border-color:#2f5bea}
+.pl-node.cur-q .pl-box{border-color:#0ea5e9}
+.pl-box i{font-style:normal;font-weight:700;padding:7px 10px;font-size:13.5px;color:var(--ink);background:#f8fafc;border-right:1px solid #cbd5e1}
+.pl-box b{padding:7px 9px;font-size:11.6px;color:#475569;font-weight:600}
+.pl-box b.chg{background:#dcfce7;color:#15803d}
+.pl-nd-lbl,.pl-addr{font-size:11px;color:var(--ink3);margin-top:4px}
+.pl-ptr{position:absolute;top:-26px;font-size:11.2px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap;color:#fff}
+.pl-ptr.p{background:#2f5bea}
+.pl-ptr.q{background:#0284c7}
+.pl-ptr.ghost{background:#cbd5e1;color:#475569}
+.pl-ptr.del{background:#ef4444}
+.pl-arrow{font-size:16px;font-weight:700;color:#64748b;padding:0 2px}
+.pl-arrow.chg-arrow{font-size:12.2px;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:2px 9px;animation:cwPop .26s ease-out}
+.ptr-explain{margin-top:10px;font-size:12.9px;line-height:1.68;color:var(--ink);background:#fffbeb;
+  border:1px solid #fde68a;border-radius:9px;padding:8px 12px}
+
+.wk-grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:11px}
+.wk-card{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#fdfdff}
+.wk-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--brand-d);background:var(--brand-l);
+  border-radius:6px;padding:1px 7px;margin-bottom:5px}
+.wk-card h4{margin:0 0 6px;font-size:13.5px;color:var(--ink)}
+.wk-card p{margin:0;font-size:12.6px;line-height:1.7;color:var(--ink2)}
+
+.st-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.st-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:12.5px;
+  font-family:inherit;color:var(--ink2);cursor:pointer;font-weight:600}
+.st-tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.st-split{display:grid;grid-template-columns:1fr 1.05fr;gap:12px;align-items:stretch}
+.st-diag-box{border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:#fafcff;display:flex;flex-direction:column;justify-content:center}
+.st-diag-title{font-size:12.8px;font-weight:700;color:var(--brand-d);margin-bottom:10px}
+.st-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.st-lbl{font-size:12.3px;font-weight:700;color:var(--ink2);min-width:60px}
+.st-cell{border:2px solid #64748b;border-radius:8px;padding:6px 11px;background:#fff;text-align:center}
+.st-cell.ptr{border-color:#2f5bea;background:#eff6ff}
+.st-cell.ptr2{border-color:#0ea5e9;background:#f0f9ff}
+.st-cell b{display:block;font-size:12.6px;color:var(--ink)}
+.st-cell i{font-style:normal;font-size:11px;color:var(--ink3)}
+.st-arr-strip{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:4px 0}
+.st-slot{border:1.5px solid #cbd5e1;border-radius:7px;padding:6px 9px;font-size:12px;background:#fff;color:var(--ink2)}
+.st-slot.on0{border-color:#2f5bea;background:#eff6ff;color:#1d4ed8;font-weight:700}
+.st-slot.on1{border-color:#8b5cf6;background:#f5f3ff;color:#6d28d9;font-weight:700}
+.st-end{font-size:11.8px;font-weight:700;color:var(--brand-d)}
+.st-adj{display:flex;flex-direction:column;gap:7px}
+.st-adj-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+.st-v{background:#eff6ff;border:1.5px solid #60a5fa;border-radius:7px;padding:4px 8px;font-weight:700;color:#1e3a8a}
+.st-e{background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:7px;padding:4px 8px;color:#065f46;font-weight:600}
+.st-tip{margin-top:11px;font-size:12.3px;line-height:1.65;color:#7c5311;background:#fffaf0;border:1px dashed #f0dcb4;border-radius:8px;padding:7px 10px}
+
+.wk-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:11px}
+.wk-shell{border:1px solid #d7e4ff;border-radius:11px;padding:12px 14px;background:#f9fbff}
+.wk-step-no{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--brand);border-radius:6px;padding:2px 9px;margin-bottom:7px}
+.wk-shell p{margin:0;font-size:12.6px;line-height:1.72;color:var(--ink2)}
+
+/* ---------- 模块 ②：8 大核心算法交互动画演练台 ---------- */
+.anim-picker{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.anim-picker button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.4px;
+  font-family:inherit;font-weight:600;color:var(--ink2);cursor:pointer;transition:.14s}
+.anim-picker button:hover{border-color:#93b4f8;color:var(--brand-d)}
+.anim-picker button.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 3px 9px rgba(47,91,234,.24)}
+.anim-workbench{display:grid;grid-template-columns:1.12fr .98fr;gap:13px;align-items:stretch}
+.anim-left{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fafcff;display:flex;flex-direction:column}
+.anim-canvas-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.anim-title{font-size:14.2px;font-weight:800;color:var(--brand-d)}
+.anim-step-badge{font-size:11.6px;font-weight:700;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;
+  border-radius:999px;padding:2px 9px}
+.anim-canvas{background:#fff;border:1px solid #dfe7f5;border-radius:11px;padding:18px 12px 14px;min-height:178px;
+  display:flex;flex-direction:column;justify-content:center;gap:12px;overflow-x:auto}
+.anim-canvas.av-fade{animation:cwFade .24s ease-out}
+.av-zone{display:flex;flex-direction:column;gap:8px}
+.av-ztitle{font-size:11.8px;font-weight:700;color:var(--ink3)}
+.av-chain{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:max-content;padding-top:18px}
+.av-node{position:relative;display:flex;flex-direction:column;align-items:center;transition:transform .24s}
+.av-box{min-width:46px;padding:7px 11px;border:2px solid #94a3b8;border-radius:9px;background:#f8fafc;
+  font-weight:800;font-size:13.5px;color:var(--ink);text-align:center;transition:.22s}
+.av-node.dim .av-box{border-style:dashed;color:#94a3b8;background:#fff;font-weight:600}
+.av-node.hl-cur .av-box{border-color:#2f5bea;background:#eff6ff;color:#1d4ed8;animation:cwPop .26s ease-out}
+.av-node.hl-ok .av-box{border-color:#10b981;background:#ecfdf5;color:#047857;animation:cwPop .26s ease-out}
+.av-node.hl-warn .av-box{border-color:#f59e0b;background:#fffbeb;color:#b45309}
+.av-sub{font-size:10.8px;color:var(--ink3);margin-top:3px;white-space:nowrap}
+.av-ptr{position:absolute;top:-21px;font-size:10.8px;font-weight:700;color:#fff;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.av-ptr.b{background:#2f5bea}.av-ptr.g{background:#059669}.av-ptr.o{background:#d97706}
+.av-arr{font-size:15px;font-weight:800;color:#64748b}
+.av-arr.chg{color:#10b981;transform:scale(1.18)}
+.av-arr-boxes{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:max-content;padding-top:20px}
+.av-cell{position:relative;min-width:54px;border:2px solid #cbd5e1;border-radius:9px;padding:7px 8px;background:#fff;text-align:center}
+.av-cell.out{border-style:dashed;background:#f8fafc}
+.av-cell.s0{border-color:#3b82f6;background:#eff6ff}
+.av-cell.s1{border-color:#f59e0b;background:#fffbeb}
+.av-cell.hit{border-color:#ef4444;background:#fef2f2;animation:cwPop .26s ease-out}
+.av-cell.ok{border-color:#10b981;background:#ecfdf5;animation:cwPop .26s ease-out}
+.av-cell b{display:block;font-size:13px;color:var(--ink)}
+.av-cell i{font-style:normal;font-size:10.8px;color:var(--ink3)}
+.av-split2{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;align-items:start}
+.av-tree-card,.av-stack-card{border:1px dashed #d5dff2;border-radius:9px;padding:9px 10px;background:#fcfdff}
+.av-t-lvl{display:flex;justify-content:space-around;gap:6px;margin-top:7px}
+.av-tnode{font-size:12px;font-weight:700;border:2px solid #cbd5e1;border-radius:999px;padding:3px 10px;background:#fff}
+.av-tnode.cur{border-color:#3b82f6;background:#eff6ff;color:#1d4ed8}
+.av-tnode.hit{border-color:#f59e0b;background:#fffbeb;color:#b45309;animation:cwPop .26s ease-out}
+.av-tnode.ok{border-color:#10b981;background:#ecfdf5;color:#047857}
+.av-sframe{font-size:11.6px;border:1px solid #cbd5e1;border-radius:7px;padding:5px 8px;margin-top:5px;background:#f8fafc;color:var(--ink2)}
+.av-sframe.top{border-color:#2f5bea;background:#eff6ff;color:#1e3a8a;font-weight:700}
+.av-sframe.ok{border-color:#10b981;background:#ecfdf5;color:#065f46;font-weight:700}
+.av-g-nodes{display:flex;flex-wrap:wrap;gap:6px}
+.av-gn{font-size:12px;font-weight:700;border:2px solid #cbd5e1;border-radius:8px;padding:5px 9px;background:#fff}
+.av-gn.q{border-color:#f59e0b;background:#fffbeb;color:#b45309;animation:cwPop .25s ease-out}
+.av-gn.ok{border-color:#10b981;background:#ecfdf5;color:#047857}
+.av-q-line{font-size:12.4px;margin-top:5px;color:var(--ink)}
+.anim-note{margin-top:10px;font-size:12.8px;line-height:1.68;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;
+  border-radius:9px;padding:8px 11px}
+.anim-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.anim-play-btn{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.anim-play-btn:hover{background:var(--brand-d);color:#fff}
+.anim-play-btn.playing{background:#059669;border-color:#059669;animation:cwPulsePlay 1.4s infinite}
+.anim-speed{padding:5px 9px;font-size:12.2px;border-radius:8px}
+.anim-dots{display:flex;gap:6px;justify-content:center;margin-top:9px}
+.anim-dot{width:22px;height:6px;border:0;border-radius:99px;background:#d6e0f2;cursor:pointer;padding:0;transition:.2s}
+.anim-dot.on{width:34px;background:var(--brand)}
+.anim-right{border-radius:12px;overflow:hidden;background:#1b2437;display:flex;flex-direction:column}
+.anim-code-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#141c2c;
+  border-bottom:1px solid rgba(255,255,255,.08)}
+.anim-code-bar .lang{font-size:11.6px;font-weight:700;color:#93c5fd}
+.anim-code-box{padding:10px 0;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.4px;line-height:1.72;color:#dce6f7;flex:1 1 auto}
+.anim-ln{display:flex;padding:1px 14px 1px 0;border-left:3px solid transparent;transition:background .18s}
+.anim-ln.on{background:rgba(59,130,246,.24);border-left-color:#60a5fa}
+.anim-ln code{white-space:pre}
+.ln-no{flex:0 0 32px;text-align:right;padding-right:10px;color:#64748b;user-select:none;font-size:11.3px}
+
+/* ---------- 模块 ③：16 套母题挖空背诵器 + 真题打卡增强 ---------- */
+.recite-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.recite-modes{display:flex;flex-wrap:wrap;gap:5px;background:#eef3fc;padding:4px;border-radius:10px}
+.recite-modes button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-size:12.6px;
+  font-weight:600;color:var(--ink2);font-family:inherit;cursor:pointer}
+.recite-modes button.on{background:#fff;color:var(--brand-d);box-shadow:0 1px 4px rgba(20,30,60,.1)}
+.recite-acts{display:flex;gap:7px;flex-wrap:wrap}
+.recite-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.rc-card{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:13px 15px;
+  margin-bottom:12px;background:#fff;transition:.16s}
+.rc-card.st-done{border-left-color:#10b981;background:#fcfffd}
+.rc-card.st-fuzzy{border-left-color:#f59e0b}
+.rc-card.jump-hit{box-shadow:0 0 0 3px rgba(47,91,234,.22)}
+.rc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rc-id{font-size:11.6px;font-weight:700;color:var(--brand-d);background:var(--brand-l);border-radius:6px;padding:2px 8px}
+.rc-badge{font-size:11.3px;font-weight:700;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;padding:1px 7px}
+.rc-title{margin:0;font-size:14.6px;font-weight:800;color:var(--ink);flex:1 1 auto}
+.mast-grp,.q-mast{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f8fafc;margin-left:auto}
+.mast-grp button,.q-mast button{border:0;background:transparent;padding:3px 9px;font-size:11.5px;color:var(--ink2);
+  font-family:inherit;cursor:pointer;border-right:1px solid var(--line)}
+.mast-grp button:last-child,.q-mast button:last-child{border-right:0}
+.mast-grp button.on,.q-mast button.on{background:#64748b;color:#fff;font-weight:700}
+.mast-grp button.fz.on,.q-mast button.rv.on{background:#f59e0b;color:#fff}
+.mast-grp button.dn.on,.q-mast button.dn.on{background:#10b981;color:#fff}
+.rc-mantra{font-size:12.8px;color:#7c5311;background:#fffbeb;border:1px dashed #fcd34d;border-radius:8px;
+  padding:6px 10px;margin-bottom:8px;line-height:1.6}
+.rc-steps{font-size:12.6px;color:var(--ink2);background:#f8faff;border-radius:8px;padding:7px 11px;margin-bottom:9px}
+.rc-steps ol{margin:4px 0 0;padding-left:18px;line-height:1.68}
+details.rc-code-wrap{border-radius:10px;overflow:hidden;background:#1b2437}
+.rc-skel-bar{cursor:pointer;list-style:none;padding:7px 12px;font-size:12px;font-weight:700;color:#93c5fd;
+  background:#141c2c;border-bottom:1px solid rgba(255,255,255,.07);user-select:none}
+.rc-skel-bar::-webkit-details-marker{display:none}
+.rc-code{padding:9px 0;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;line-height:1.72;color:#e3ebf7}
+.rc-ln{display:flex;align-items:baseline;padding:1px 12px 1px 0;white-space:pre}
+.rc-ind{white-space:pre}
+.rc-cmt{color:#6ee7b7;font-size:11.6px;margin-left:12px;font-style:italic}
+.cloze-btn{border:0;background:transparent;padding:0;font-family:inherit;font-size:inherit;cursor:pointer;text-align:left;display:inline-flex;align-items:center}
+.cloze-btn .cz-cover{display:inline-block;background:linear-gradient(90deg,#fde68a,#fcd34d);color:#451a03;
+  font-weight:700;font-size:12px;border-radius:6px;padding:1px 10px;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.15s}
+.cloze-btn:hover .cz-cover{filter:brightness(1.05);transform:translateY(-1px)}
+.cloze-btn .cz-code{display:none}
+.cloze-btn.open .cz-cover{display:none}
+.cloze-btn.open .cz-code{display:inline;background:rgba(16,185,129,.18);border-bottom:1px dashed #34d399;
+  border-radius:4px;padding:0 4px;color:#e3ebf7;animation:cwPop .2s ease-out}
+.rc-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}
+.rc-qlinks{font-size:12px;color:var(--ink3);margin-left:auto}
+
+/* 真题卡片熟练度边框 + 助背桥接 + 遮挡考点自测 */
+.qcard.qst-done{border-left:4px solid #10b981}
+.qcard.qst-review{border-left:4px solid #f59e0b}
+.qbridge{margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qb-lbl{font-size:11.6px;font-weight:700;color:var(--ink3)}
+.qp-mask-tip{display:none;color:#92400e;font-weight:600;cursor:pointer}
+#codeList.mask-points .qpoint.maskable:not(.peek) .qp-txt{display:none}
+#codeList.mask-points .qpoint.maskable:not(.peek) .qp-mask-tip{display:inline}
+
+/* ---------- 手机端 390px 专项适配 ---------- */
+@media(max-width:900px){
+  .cw-studio>summary.cw-hero{padding:14px 13px;gap:11px}
+  .cw-title{font-size:16.2px}
+  .cw-progress-box{flex:1 1 100%}
+  .cw-body{padding:12px 11px 14px}
+  .cw-nav{grid-template-columns:repeat(2,1fr);gap:6px;padding:5px}
+  .cw-nav button{padding:8px 8px;gap:6px}
+  .cw-nav .cw-ic{font-size:17px}
+  .cw-nav button b{font-size:12.2px}
+  .cw-nav button i{display:none}
+  .st-split,.anim-workbench,.av-split2{grid-template-columns:1fr}
+  .recite-modes{width:100%}
+  .recite-modes button{flex:1 1 auto;padding:7px 6px;font-size:11.8px;text-align:center}
+  .rc-card{padding:11px 11px}
+  .rc-title{flex:1 1 100%;font-size:13.8px}
+  .mast-grp{margin-left:0}
+  .rc-qlinks{margin-left:0;width:100%}
+  .q-mast{margin-left:0}
+}
+
 </style>
 </head>
 <body>
@@ -624,17 +903,234 @@ details.qq .mi .tag{font-size:11.2px}
     <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
   </section>
 
-<!-- ============ 代码题 ============ -->
+<!-- ============ 代码题（全流程复习 + 动画图解 + 挖空背诵 + 真题打卡） ============ -->
   <section class="panel on" id="p-code">
-    <div class="card sprint-card" id="codeSprint">
-      <details class="sprint-wrap" open>
-        <summary class="sprint-head">
-          <span class="sp-badge">20 天考前冲刺</span>
-          <span class="sp-title">代码填空 / 程序阅读题 · 纯应试抢分攻略（含 2026 最新真题 + 2027 押题骨架）</span>
-          <span class="sp-toggle-tip">点击收起 / 展开</span>
+    <!-- 顶部全流程学习与背诵工作台 -->
+    <div class="card cw-studio-card" id="cwStudioCard">
+      <details class="cw-studio" id="cwStudioWrap" open>
+        <summary class="cw-hero">
+          <div class="cw-hero-main">
+            <div class="cw-badges">
+              <span class="cw-pill hot">零基础捡起代码</span>
+              <span class="cw-pill anim">交互动画图解</span>
+              <span class="cw-pill memo">挖空默写神器</span>
+            </div>
+            <h2 class="cw-title">802 代码题 · 完整复习与辅助背诵工作台</h2>
+            <p class="cw-sub">好久没碰代码忘光了？按 <b>① 语法唤醒 → ② 看指针/递归动画 → ③ 挖空背熟 16 套母题 → ④ 刷 56 道真题打卡</b> 顺序推进，考前快速找回手感并背牢全部核心模板。</p>
+          </div>
+          <div class="cw-progress-box" id="cwProgressBox">
+            <div class="cw-prog-item">
+              <div class="cw-prog-lbl"><span>🧠 必背母题掌握</span><b id="tplProgTxt">0 / 16 套</b></div>
+              <div class="cw-prog-bar"><i id="tplProgFill" style="width:0%"></i></div>
+            </div>
+            <div class="cw-prog-item">
+              <div class="cw-prog-lbl"><span>✅ 历年真题攻克</span><b id="qProgTxt">0 / 56 道</b></div>
+              <div class="cw-prog-bar ok"><i id="qProgFill" style="width:0%"></i></div>
+            </div>
+            <span class="cw-fold-hint">点击收起 / 展开工作台</span>
+          </div>
         </summary>
-        <div class="sprint-body">
-          <div class="sp-tabs" id="spTabs">
+
+        <div class="cw-body">
+          <!-- 四大核心工作台切换栏 -->
+          <div class="cw-nav" id="cwNav">
+            <button class="on" data-cw="cw-wakeup">
+              <span class="cw-ic">🔋</span>
+              <span><b>① 语法与结构体唤醒</b><i>忘光 C 指针/结构体先看这</i></span>
+            </button>
+            <button data-cw="cw-anim">
+              <span class="cw-ic">🎬</span>
+              <span><b>② 8 大算法动画演练</b><i>指针改链·递归栈·BFS 分步动图</i></span>
+            </button>
+            <button data-cw="cw-recite">
+              <span class="cw-ic">🧠</span>
+              <span><b>③ 16 套母题挖空背诵</b><i>点击翻牌默背 · 填空大题通杀</i></span>
+            </button>
+            <button data-cw="cw-sprint">
+              <span class="cw-ic">🔥</span>
+              <span><b>④ 应试偷分与 26/27 押题</b><i>2026 真题拆解 · 5 步抢分攻略</i></span>
+            </button>
+          </div>
+
+          <!-- ==================== 模块 ①：零基础语法与结构体唤醒 ==================== -->
+          <div class="cw-pane on" id="cw-wakeup">
+            <div class="wk-intro">
+              <b>💡 30 分钟代码急救指南：</b>考研数据结构代码题<b>只用到了 C 语言最核心的 5% 语法</b>（指针、结构体、数组、循环、递归）。把下面这页过一遍，所有代码立刻就能看懂！
+            </div>
+
+            <!-- 交互式微动画：一眼分清 p=q 与 p->next=q -->
+            <div class="wk-section">
+              <h3 class="wk-h3">1. 灵魂区分：点一下按钮，亲眼看「改指针变量」和「改链表连线」到底差在哪</h3>
+              <div class="ptr-lab" id="ptrLab">
+                <div class="ptr-btns" id="ptrBtns">
+                  <button class="on" data-ptr="init">初始状态</button>
+                  <button data-ptr="move">执行 <code>p = q;</code>（改手不改链）</button>
+                  <button data-ptr="link">执行 <code>p-&gt;next = q;</code>（真正改链！）</button>
+                  <button data-ptr="step">执行 <code>p = p-&gt;next;</code>（指针后移）</button>
+                  <button data-ptr="del">执行 <code>p-&gt;next = q-&gt;next; free(q);</code>（删结点）</button>
+                </div>
+                <div class="ptr-stage" id="ptrStage"></div>
+                <div class="ptr-explain" id="ptrExplain"></div>
+              </div>
+            </div>
+
+            <!-- C 语法 6 大失忆急救卡 -->
+            <div class="wk-section">
+              <h3 class="wk-h3">2. 久未看代码必背 · 6 张 C/C++ 语法急救卡</h3>
+              <div class="wk-grid6">
+                <div class="wk-card">
+                  <div class="wk-tag">急救 1 · 点号 vs 箭头</div>
+                  <h4>什么时候用 <code>.</code> ？什么时候用 <code>-&gt;</code> ？</h4>
+                  <p>看左边变量<b>是不是指针</b>：<br>
+                  • <b>普通结构体变量</b>用点号 <code>.</code>：如 <code>ALGraph G</code> 写 <code>G.vexnum</code>、<code>G.vertices[i].firstarc</code>；<code>SqQueue &amp;Q</code> 写 <code>Q.front</code>。<br>
+                  • <b>结构体指针</b>（带 <code>*</code> 或 <code>LinkList / BiTree</code>）用箭头 <code>-&gt;</code>：如 <code>p-&gt;data</code>、<code>p-&gt;next</code>、<code>T-&gt;lchild</code>。</p>
+                </div>
+                <div class="wk-card">
+                  <div class="wk-tag">急救 2 · 引用参数 &amp;</div>
+                  <h4>形参里的 <code>LinkList &amp;L</code>、<code>int &amp;depth</code> 是啥？</h4>
+                  <p>这是考研最爱的 C++ <b>引用传递</b>：<br>
+                  • 加了 <code>&amp;</code>：函数里修改 <code>L</code> 或 <code>depth</code>，<b>调用者外面的变量直接跟着变</b>（常用于带回子树高度 <code>depth</code>、修改栈/队列 <code>SqStack &amp;S</code>）。<br>
+                  • 带头结点单链表改内部连线时，头结点地址不变，加不加 <code>&amp;</code> 都能改链。</p>
+                </div>
+                <div class="wk-card">
+                  <div class="wk-tag">急救 3 · typedef 双名字</div>
+                  <h4><code>} LNode, *LinkList;</code> 为什么结尾有两个名？</h4>
+                  <p>一句顶两句：<br>
+                  • <code>LNode</code> ＝ <code>struct LNode</code>（结点结构体类型）<br>
+                  • <code>LinkList</code> ＝ <code>struct LNode *</code>（指向结点的指针类型）<br>
+                  所以 <b><code>LinkList L</code> 和 <code>LNode *L</code> 100% 等价</b>！前者习惯指整条表，后者习惯指单个游走结点。</p>
+                </div>
+                <div class="wk-card">
+                  <div class="wk-tag">急救 4 · 新建与释放结点</div>
+                  <h4><code>malloc</code> 和 <code>free</code> 考场标准死写法</h4>
+                  <p>• <b>新建结点三连：</b><br>
+                  <code>LNode *s = (LNode*)malloc(sizeof(LNode));</code><br>
+                  <code>s-&gt;data = x; s-&gt;next = NULL;</code><br>
+                  • <b>删后继结点三连（防断链）：</b><br>
+                  <code>q = p-&gt;next; p-&gt;next = q-&gt;next; free(q);</code></p>
+                </div>
+                <div class="wk-card">
+                  <div class="wk-tag">急救 5 · 自增前置 vs 后置</div>
+                  <h4><code>++top</code> 和 <code>top--</code> 一秒口诀</h4>
+                  <p>当栈顶初值 <code>top = -1</code>（指向当前栈顶元素）：<br>
+                  • <b>入栈（先挪空位再放数 = 前置）：</b><code>S.data[++top] = x;</code><br>
+                  • <b>出栈（先拿当前数再退格 = 后置）：</b><code>x = S.data[top--];</code><br>
+                  若反向栈初值 <code>top = m</code>，入栈变 <code>--top</code>，出栈变 <code>top++</code>！</p>
+                </div>
+                <div class="wk-card">
+                  <div class="wk-tag">急救 6 · 短路保护铁律</div>
+                  <h4><code>while (p != NULL &amp;&amp; p-&gt;data != x)</code> 顺序能反吗？</h4>
+                  <p><b>绝对不能反！</b>C 语言 <code>&amp;&amp;</code> 从左往右算，左边为假右边直接跳过。<br>
+                  必须<b>先判空 <code>p != NULL</code> 在左，再访问 <code>p-&gt;data</code> 在右</b>；一旦写反，走到表尾 <code>p==NULL</code> 时解引用直接崩溃扣分！</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 大考研数据结构积木图鉴 -->
+            <div class="wk-section">
+              <h3 class="wk-h3">3. 考场 5 大数据结构「标准结构体积木图鉴」（点标签切换，写代码忘字段名就回来看）</h3>
+              <div class="st-tabs" id="structTabs">
+                <button class="on" data-st="list">① 单链表 / 双链表</button>
+                <button data-st="sq">② 栈 / 共享栈 / 循环队列</button>
+                <button data-st="tree">③ 二叉树（二叉链表）</button>
+                <button data-st="graph">④ 图（邻接表 · 连考3年！）</button>
+                <button data-st="arr">⑤ 顺序表 / 数组模板</button>
+              </div>
+              <div class="st-viewer" id="structViewer"></div>
+            </div>
+
+            <!-- 15 分压轴算法大题万能保底外壳 -->
+            <div class="wk-section">
+              <h3 class="wk-h3">4. 压轴 15 分算法设计大题 · 「三问保底拿分万能外壳」（就算想不出最优解也能稳拿 10+ 分！）</h3>
+              <div class="wk-grid3">
+                <div class="wk-shell">
+                  <span class="wk-step-no">第 (1) 问 · 基本设计思想（4–5 分）</span>
+                  <p><b>万能三句话公式：</b><br>
+                  ① <b>用什么结构/指针：</b>「设工作指针 <code>p</code>、<code>q</code>（或辅助栈/队列/数组 `visited[]`）……」<br>
+                  ② <b>怎么遍历与处理：</b>「从头至尾一趟扫描链表（或采用后序递归遍历二叉树 / 从起点出发 BFS）……每步比较/维护……」<br>
+                  ③ <b>结束与返回：</b>「遍历结束时，……即为所求（若不满足则返回 0 / NULL / -1）。」</p>
+                </div>
+                <div class="wk-shell">
+                  <span class="wk-step-no">第 (2) 问 · C 语言代码外壳（8–9 分）</span>
+                  <p><b>阅卷按踩点给分！必写 4 段：</b><br>
+                  ① <b>首行判空特判（白捡 1–2 分）：</b><code>if (L == NULL || L-&gt;next == NULL) return 0;</code><br>
+                  ② <b>变量清晰初始化：</b><code>LNode *p = L-&gt;next; int count = 0;</code><br>
+                  ③ <b>核心循环 + 关键处写 2 句中文注释</b>（哪怕局部细节小瑕，注释写对就有步骤分！）<br>
+                  ④ <b>收尾封空 + 明确 <code>return</code></b>。实在不会原地 <code>O(1)</code>？<b>果断开辅助数组暴力做，照拿 60%+ 分！</b></p>
+                </div>
+                <div class="wk-shell">
+                  <span class="wk-step-no">第 (3) 问 · 时间与空间复杂度（2 分）</span>
+                  <p><b>一句话标准答法（别只写大 O，带半句理由最稳）：</b><br>
+                  • 「链表/数组仅从头到尾扫描一趟，故<b>时间复杂度为 <code>O(n)</code></b>；仅使用常数个辅助指针变量，故<b>空间复杂度为 <code>O(1)</code></b>。」<br>
+                  • 二叉树递归：时间 <code>O(n)</code>，空间 <code>O(h)</code>（栈深为树高，最坏 <code>O(n)</code>）。<br>
+                  • 邻接表 DFS/BFS：时间 <code>O(|V| + |E|)</code>，空间 <code>O(|V|)</code>。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 模块 ②：8 大核心算法交互动画演练 ==================== -->
+          <div class="cw-pane" id="cw-anim">
+            <div class="wk-intro">
+              <b>🎬 交互式指针与算法动画演练台：</b>死看文字代码最容易晕指针！选下方任一高频算法，点击 <b>「▶ 自动播放」</b> 或 <b>「下一步 ▶」</b>，一边看<b>结点与指针箭头动态改链/压栈</b>，一边对照右侧<b>同步高亮的 C 代码行</b>，看两遍直接印进脑子里！
+            </div>
+            <div class="anim-picker" id="animPicker"></div>
+            <div class="anim-workbench">
+              <div class="anim-left">
+                <div class="anim-canvas-head">
+                  <span class="anim-title" id="animTitle">—</span>
+                  <span class="anim-step-badge" id="animStepBadge">步骤 1 / 1</span>
+                </div>
+                <div class="anim-canvas" id="animCanvas"></div>
+                <div class="anim-note" id="animNote"></div>
+                <div class="anim-controls">
+                  <button class="btn sm-btn" id="animReset" title="回到初始状态">⏮ 重置</button>
+                  <button class="btn sm-btn" id="animPrev">◀ 上一步</button>
+                  <button class="btn sm-btn anim-play-btn" id="animPlay">▶ 自动播放</button>
+                  <button class="btn sm-btn" id="animNext">下一步 ▶</button>
+                  <select id="animSpeed" class="anim-speed" aria-label="动画播放速度">
+                    <option value="1500">正常速度 (1x)</option>
+                    <option value="2300">慢速细看 (0.6x)</option>
+                    <option value="900">快速浏览 (1.6x)</option>
+                  </select>
+                </div>
+                <div class="anim-dots" id="animDots"></div>
+              </div>
+              <div class="anim-right">
+                <div class="anim-code-bar">
+                  <span class="lang">C 核心代码（当前执行行实时高亮）</span>
+                  <button class="sp-jump" id="animToRecite">🧠 去挖空背这套模板 →</button>
+                </div>
+                <div class="anim-code-box" id="animCodeBox"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 模块 ③：16 套必背母题挖空背诵器 ==================== -->
+          <div class="cw-pane" id="cw-recite">
+            <div class="wk-intro">
+              <b>🧠 辅助背代码神器（16 套母题通杀填空 + 压轴大题）：</b>看懂 ≠ 背会！切到 <b>「🎯 挖空点击背诵」</b>，所有关键语句会变成琥珀色遮罩——<b>先在脑子里默念这行该写什么，再点遮罩翻牌核对</b>；背熟一套打勾一套，考前把这 16 套全部点绿就稳了！
+            </div>
+            <div class="recite-toolbar">
+              <div class="recite-modes" id="reciteModes">
+                <button data-rm="full">📖 精讲全码（带逐行批注）</button>
+                <button class="on" data-rm="cloze">🎯 挖空点击背诵（推荐！）</button>
+                <button data-rm="skeleton">🔥 只看思路默全码（大题冲刺）</button>
+              </div>
+              <div class="recite-acts">
+                <button class="btn sm-btn" id="reciteCoverAll">🙈 全部重新遮住</button>
+                <button class="btn sm-btn" id="reciteRevealAll">👀 全部翻开核对</button>
+              </div>
+            </div>
+            <div class="recite-cats" id="reciteCats"></div>
+            <div id="reciteList"></div>
+          </div>
+
+          <!-- ==================== 模块 ④：应试偷分攻略 & 2026/2027 押题 ==================== -->
+          <div class="cw-pane" id="cw-sprint">
+            <div id="codeSprint">
+              <div class="sprint-body" style="padding:0">
+                <div class="sp-tabs" id="spTabs">
             <button class="on" data-sp="sp-roi">① 考情解剖 (23–26)</button>
             <button data-sp="sp-tricks">② 5 步暴力偷分法</button>
             <button data-sp="sp-plan">③ 20 天冲刺日程</button>
@@ -1286,16 +1782,23 @@ bool DeQueue(SqQueue &amp;Q, ElemType &amp;x) {
             </details>
           </div>
         </div>
+            </div>
+          </div>
+        </div>
       </details>
     </div>
 
-    <div class="card">
-      <h2 class="sec">代码题 · 必备知识点清单</h2>
-      <p class="sub">
-        全部 <b id="codeTotal">0</b> 代码题（程序阅读题、程序设计/算法设计题，以及要求读代码、补全或编写代码的综合应用题 / 问答填空题），
-        已按「<b>必备知识点</b>」逐题多维标注，每题 2–6 个标签。<br>
-        用法：点击下方任意知识点标签，即可筛出所有涉及该知识点的真题；可多选组合（「满足任一」或「必须全部满足」），也可叠加题型与关键词筛选。
-      </p>
+    <!-- 下方：42 个必备知识点标签索引 + 56 道真题打卡训练场 -->
+    <div class="card" id="codeBankCard">
+      <div class="cb-head">
+        <div>
+          <h2 class="sec">历年代码真题训练场 · 必备知识点索引与熟练度打卡</h2>
+          <p class="sub" style="margin-bottom:10px">
+            全部 <b id="codeTotal">0</b> 代码题（2012–2025 原卷真题），每题标注 2–6 个<b>必备知识点</b>，并关联上方<b>动画演练与必背母题</b>。<br>
+            用法：点知识点标签筛同类题，刷完顺手在卡片右上角标记 <b>「⭐ 需重背 / ✅ 已拿下」</b>（进度自动保存在本机浏览器）。
+          </p>
+        </div>
+      </div>
       <div id="tagIndex"></div>
       <div class="code-tools">
         <input type="search" id="cQ" placeholder=" 搜索代码题题干、考点或代码关键词，如「链表」「逆置」「DFS」「快慢」">
@@ -1305,13 +1808,21 @@ bool DeQueue(SqQueue &amp;Q, ElemType &amp;x) {
           <button class="chip" data-ct="design">算法/程序设计</button>
           <button class="chip" data-ct="other">综合/问答/填空</button>
         </div>
+        <div class="ctypechips cmastchips" id="cMast">
+          <button class="chip on" data-cm="all">全部状态</button>
+          <button class="chip" data-cm="todo">待攻克</button>
+          <button class="chip" data-cm="review">⭐ 需重背</button>
+          <button class="chip" data-cm="done">✅ 已拿下</button>
+        </div>
       </div>
       <div class="codefiles" id="codeFiles"></div>
     </div>
-    <div class="card">
+
+    <div class="card" id="codeListCard">
       <div class="resulthead">
         <div class="resultbar" id="codeBar"></div>
         <div class="resultacts">
+          <button class="btn sm-btn" id="cMaskPoints" title="隐藏卡片上的考点提示，测试自己能否独立看出思路">🙈 隐藏考点提示自测</button>
           <button class="btn sm-btn" id="cToggleYears">折叠全部年份</button>
         </div>
       </div>
@@ -1918,9 +2429,1081 @@ const TAG_COUNT = (function () {
   return c;
 })();
 
-/* ================= 代码题视图 ================= */
-let selTags = new Set(), tagMode = "any", codeQText = "", codeType = "all", codeYearsCollapsed = false;
+/* ================= 代码题工作台：持久化存储与全局导航 ================= */
+const LS_TPL_KEY = "cqupt802_tpl_mast_v1";
+const LS_Q_KEY = "cqupt802_codeq_mast_v1";
+function loadStore(k) {
+  try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; }
+}
+function saveStore(k, obj) {
+  try { localStorage.setItem(k, JSON.stringify(obj)); } catch (e) {}
+}
+let tplMast = loadStore(LS_TPL_KEY); // id -> "todo" | "fuzzy" | "done"
+let qMast = loadStore(LS_Q_KEY);     // qid -> "todo" | "review" | "done"
 
+function switchCwTab(paneId, scrollStudio) {
+  const wrap = $("#cwStudioWrap");
+  if (wrap && !wrap.open) wrap.open = true;
+  document.querySelectorAll("#cwNav button[data-cw]").forEach(b => b.classList.toggle("on", b.dataset.cw === paneId));
+  document.querySelectorAll("#cwStudioWrap .cw-pane").forEach(p => p.classList.toggle("on", p.id === paneId));
+  if (paneId !== "cw-anim" && typeof stopAnimPlay === "function") stopAnimPlay();
+  if (scrollStudio && wrap) {
+    window.scrollTo({ top: wrap.getBoundingClientRect().top + window.scrollY - 68, behavior: "smooth" });
+  }
+}
+const cwNavEl = $("#cwNav");
+if (cwNavEl) {
+  cwNavEl.addEventListener("click", function (e) {
+    const b = e.target.closest("button[data-cw]");
+    if (b) switchCwTab(b.dataset.cw, false);
+  });
+}
+
+/* ================= 模块 ①：指针直觉微动画实验室 + 5 大结构体积木 ================= */
+const PTR_SCENES = {
+  init: {
+    html: '<div class="pl-chain">' +
+      '<div class="pl-node head"><span class="pl-nd-lbl">头结点 L</span><div class="pl-box"><i>L</i><b>next</b></div></div>' +
+      '<span class="pl-arrow">→</span>' +
+      '<div class="pl-node cur-p"><span class="pl-ptr p">📍 p</span><div class="pl-box"><i>10</i><b>next</b></div><span class="pl-addr">结点 A</span></div>' +
+      '<span class="pl-arrow">→</span>' +
+      '<div class="pl-node cur-q"><span class="pl-ptr q">📍 q</span><div class="pl-box"><i>20</i><b>next</b></div><span class="pl-addr">结点 B</span></div>' +
+      '<span class="pl-arrow">→</span>' +
+      '<div class="pl-node"><div class="pl-box"><i>30</i><b>NULL</b></div><span class="pl-addr">结点 C</span></div>' +
+      '</div>',
+    desc: '<b>初始画面：</b>链表为 <code>L → A(10) → B(20) → C(30)</code>。指针变量 <code>p</code> 正指着 A，<code>q</code> 正指着 B。点击上方按钮观察每种语句到底动了谁！'
+  },
+  move: {
+    html: '<div class="pl-chain">' +
+      '<div class="pl-node head"><span class="pl-nd-lbl">头结点 L</span><div class="pl-box"><i>L</i><b>next</b></div></div>' +
+      '<span class="pl-arrow">→</span>' +
+      '<div class="pl-node"><div class="pl-box"><i>10</i><b>next</b></div><span class="pl-addr">结点 A（连线未变！）</span></div>' +
+      '<span class="pl-arrow">→</span>' +
+      '<div class="pl-node cur-p cur-q anim-pop"><span class="pl-ptr p">📍 p 移过来了</span><span class="pl-ptr q" style="top:-48px">📍 q</span><div class="pl-box"><i>20</i><b>next</b></div><span class="pl-addr">结点 B</span></div>' +
+      '<span class="pl-arrow">→</span>' +
+      '<div class="pl-node"><div class="pl-box"><i>30</i><b>NULL</b></div><span class="pl-addr">结点 C</span></div>' +
+      '</div>',
+    desc: '<b>执行 <code>p = q;</code>（等号左边没有 <code>-&gt;next</code>！）：</b>只是把你的「手指 <code>p</code>」挪去和 <code>q</code> 指同一个结点 B，<b>链表原本的箭头一根都没动</b>！'
+  },
+  link: {
+    html: '<div class="pl-chain">' +
+      '<div class="pl-node head"><span class="pl-nd-lbl">头结点 L</span><div class="pl-box"><i>L</i><b>next</b></div></div>' +
+      '<span class="pl-arrow">→</span>' +
+      '<div class="pl-node cur-p anim-glow"><span class="pl-ptr p">📍 p</span><div class="pl-box"><i>10</i><b class="chg">next 改连 C!</b></div><span class="pl-addr">结点 A</span></div>' +
+      '<span class="pl-arrow chg-arrow">↷ 跨过 B 直连 C →</span>' +
+      '<div class="pl-node faded"><div class="pl-box"><i>20</i><b>next</b></div><span class="pl-addr">原 B 被跳过</span></div>' +
+      '<div class="pl-node cur-q anim-pop"><span class="pl-ptr q">📍 q（假设指 C）</span><div class="pl-box"><i>30</i><b>NULL</b></div><span class="pl-addr">结点 C</span></div>' +
+      '</div>',
+    desc: '<b>执行 <code>p-&gt;next = q;</code>（等号左边有 <code>-&gt;next</code>！）：</b>直接撬开了结点 A 肚子里的指针格，<b>把链表真实的连线箭头改连到了 <code>q</code> 所指结点</b>！凡是插入、删除、逆置全靠它！'
+  },
+  step: {
+    html: '<div class="pl-chain">' +
+      '<div class="pl-node head"><span class="pl-nd-lbl">头结点 L</span><div class="pl-box"><i>L</i><b>next</b></div></div>' +
+      '<span class="pl-arrow">→</span>' +
+      '<div class="pl-node"><span class="pl-ptr ghost">p 原位置</span><div class="pl-box"><i>10</i><b>next</b></div><span class="pl-addr">结点 A</span></div>' +
+      '<span class="pl-arrow chg-arrow">→ 顺箭头滑一步 →</span>' +
+      '<div class="pl-node cur-p anim-pop"><span class="pl-ptr p">📍 p 新位置</span><div class="pl-box"><i>20</i><b>next</b></div><span class="pl-addr">结点 B</span></div>' +
+      '<span class="pl-arrow">→</span>' +
+      '<div class="pl-node"><div class="pl-box"><i>30</i><b>NULL</b></div><span class="pl-addr">结点 C</span></div>' +
+      '</div>',
+    desc: '<b>执行 <code>p = p-&gt;next;</code>（链表遍历灵魂句！）：</b>先读右边 <code>p-&gt;next</code>（找到 A 的下一个结点 B），再赋给左边的变量 <code>p</code> —— 效果就是<b>手指 <code>p</code> 顺着箭头往后走了一格</b>！'
+  },
+  del: {
+    html: '<div class="pl-chain">' +
+      '<div class="pl-node head"><span class="pl-nd-lbl">头结点 L</span><div class="pl-box"><i>L</i><b>next</b></div></div>' +
+      '<span class="pl-arrow">→</span>' +
+      '<div class="pl-node cur-p anim-glow"><span class="pl-ptr p">📍 p（前驱）</span><div class="pl-box"><i>10</i><b class="chg">next 接 C</b></div><span class="pl-addr">结点 A</span></div>' +
+      '<span class="pl-arrow chg-arrow">↷ 绕过 q →</span>' +
+      '<div class="pl-node del-node"><span class="pl-ptr del">✕ free(q)</span><div class="pl-box"><i>20</i><b>next</b></div><span class="pl-addr">结点 B 已释放</span></div>' +
+      '<div class="pl-node anim-pop"><div class="pl-box"><i>30</i><b>NULL</b></div><span class="pl-addr">结点 C</span></div>' +
+      '</div>',
+    desc: '<b>执行 <code>q = p-&gt;next; p-&gt;next = q-&gt;next; free(q);</code>：</b>必须<b>先让 A 拉住 C 的手（<code>p-&gt;next = q-&gt;next</code>），最后才能 <code>free(q)</code></b>！如果先 <code>free(q)</code>，C 的地址当场丢失，整条后半段链表全断！'
+  }
+};
+function renderPtrLab(key) {
+  const sc = PTR_SCENES[key] || PTR_SCENES.init;
+  const st = $("#ptrStage"), ex = $("#ptrExplain");
+  if (st) st.innerHTML = sc.html;
+  if (ex) ex.innerHTML = sc.desc;
+  document.querySelectorAll("#ptrBtns button[data-ptr]").forEach(b => b.classList.toggle("on", b.dataset.ptr === key));
+}
+const ptrBtnsEl = $("#ptrBtns");
+if (ptrBtnsEl) {
+  ptrBtnsEl.addEventListener("click", function (e) {
+    const b = e.target.closest("button[data-ptr]");
+    if (b) renderPtrLab(b.dataset.ptr);
+  });
+  renderPtrLab("init");
+}
+
+/* 5 大考研结构体积木图鉴 */
+const STRUCT_CARDS = {
+  list: {
+    diag: '<div class="st-diag-box">' +
+      '<div class="st-diag-title">单链表结点 LNode（2 格） vs 双向链表结点 DLinkNode（3 格）</div>' +
+      '<div class="st-row"><span class="st-lbl">单链表：</span><div class="st-cell"><b>data</b><i>数据域</i></div><div class="st-cell ptr"><b>next</b><i>后继指针 →</i></div></div>' +
+      '<div class="st-row" style="margin-top:10px"><span class="st-lbl">双链表：</span><div class="st-cell ptr2"><b>← prior</b><i>前驱指针</i></div><div class="st-cell"><b>data</b><i>数据域</i></div><div class="st-cell ptr"><b>next →</b><i>后继指针</i></div></div>' +
+      '<div class="st-tip">📌 考场铁律：带头结点单链表判空写 <code>L-&gt;next == NULL</code>；循环单链表判尾写 <code>p-&gt;next == L</code>！</div></div>',
+    code: "// 1. 单链表标准定义\ntypedef struct LNode {\n    int data;               // 数据域（有时写 ElemType）\n    struct LNode *next;     // 后继指针\n} LNode, *LinkList;\n\n// 2. 双向链表标准定义（2012/2020/2023/2025 高频）\ntypedef struct DLinkNode {\n    int data;\n    struct DLinkNode *prior; // 前驱指针\n    struct DLinkNode *next;  // 后继指针\n} DLinkNode, *DLinkList;"
+  },
+  sq: {
+    diag: '<div class="st-diag-box">' +
+      '<div class="st-diag-title">共享栈 TwStack（两头向中间涨） &amp; 循环队列 SqQueue（取模转圈）</div>' +
+      '<div class="st-arr-strip">' +
+        '<span class="st-end">top[0]=1 →</span>' +
+        '<span class="st-slot on0">[0] 栈0</span><span class="st-slot on0">[1] 栈0</span>' +
+        '<span class="st-slot">空</span><span class="st-slot">空</span>' +
+        '<span class="st-slot on1">[m-2] 栈1</span><span class="st-slot on1">[m-1] 栈1</span>' +
+        '<span class="st-end">← top[1]=m-2</span>' +
+      '</div>' +
+      '<div class="st-tip">📌 共享栈满：<code>top[0] + 1 == top[1]</code>；循环队列满：<code>(rear + 1) % MaxSize == front</code>！</div></div>',
+    code: "// 1. 顺序循环队列（2019/2027 重点）\ntypedef struct {\n    ElemType data[MaxSize];\n    int front, rear;        // 队头与队尾下标\n} SqQueue;\n\n// 2. 共享栈（2026 最新真题第 2 题！）\ntypedef struct {\n    int data[MaxSize];\n    int top[2];             // top[0] 初值 -1，top[1] 初值 m\n} TwStack;"
+  },
+  tree: {
+    diag: '<div class="st-diag-box">' +
+      '<div class="st-diag-title">二叉树二叉链表结点 BiTNode（左孩子 · 数据 · 右孩子）</div>' +
+      '<div class="st-row"><div class="st-cell ptr2"><b>↙ lchild</b><i>左孩子指针</i></div><div class="st-cell"><b>data / key</b><i>结点值</i></div><div class="st-cell ptr"><b>rchild ↘</b><i>右孩子指针</i></div></div>' +
+      '<div class="st-tip">📌 叶子结点充要条件：<code>T-&gt;lchild == NULL &amp;&amp; T-&gt;rchild == NULL</code>（2018/2019/2024 连考）！</div></div>',
+    code: "// 二叉树标准链式定义（2013–2026 考了 10+ 次！）\ntypedef struct BiTNode {\n    int data;                      // 2016/2017 有时叫 int key\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\n// 万能递归起手两行：\nif (T == NULL) return 0;           // 1. 空树出口\nif (!T->lchild && !T->rchild) ...  // 2. 叶子特判"
+  },
+  graph: {
+    diag: '<div class="st-diag-box">' +
+      '<div class="st-diag-title">图邻接表 ALGraph（竖着是顶点数组 vertices[]，横着挂边单链表！）</div>' +
+      '<div class="st-adj">' +
+        '<div class="st-adj-row"><span class="st-v">G.vertices[0] <code>firstarc</code></span><span>→</span><span class="st-e">adjvex=1 | nextarc</span><span>→</span><span class="st-e">adjvex=3 | NULL</span></div>' +
+        '<div class="st-adj-row"><span class="st-v">G.vertices[1] <code>firstarc</code></span><span>→</span><span class="st-e">adjvex=2 | NULL</span></div>' +
+      '</div>' +
+      '<div class="st-tip">📌 遍历顶点 u 所有邻居死背这一句：<br><code>for (ArcNode *p = G.vertices[u].firstarc; p != NULL; p = p-&gt;nextarc) { int w = p-&gt;adjvex; ... }</code></div></div>',
+    code: "// 邻接表三层结构体（2024.0.3 / 2024.3.1 / 2025.3.2 / 2026.0.1 连考！）\ntypedef struct ArcNode {           // 1. 边表结点（横着的链表结点）\n    int adjvex;                    // 这条边指向哪个顶点下标\n    struct ArcNode *nextarc;       // 下一条边\n} ArcNode;\ntypedef struct VNode {             // 2. 顶点表元素（竖着的数组格）\n    VertexType data;\n    ArcNode *firstarc;             // 指向第一条依附边\n} VNode;\ntypedef struct {                   // 3. 图整体\n    VNode vertices[MaxVertexNum];\n    int vexnum, arcnum;            // 顶点数、边数\n} ALGraph;"
+  },
+  arr: {
+    diag: '<div class="st-diag-box">' +
+      '<div class="st-diag-title">顺序表 / 数组首尾双指针模型（i 从 0 右走，j 从 n-1 左走）</div>' +
+      '<div class="st-arr-strip">' +
+        '<span class="st-slot on0">[0] ↑i</span><span class="st-slot">[1]</span><span class="st-slot">[2]</span>' +
+        '<span class="st-slot">...</span><span class="st-slot on1">[n-1] ↑j</span>' +
+      '</div>' +
+      '<div class="st-tip">📌 数组题大题函数头直接写 <code>void Func(int A[], int n)</code> 即可拿满分！逆置/奇偶划分/快排全用首尾双指针 <code>while (i &lt; j)</code>！</div></div>',
+    code: "// 1. 教材顺序表结构体写法\ntypedef struct {\n    int data[MaxSize];\n    int length;             // 当前元素个数\n} SqList;\n\n// 2. 考场算法设计最简写法（直接传数组 + 长度 n）\nvoid Reverse(int A[], int left, int right) {\n    while (left < right) {\n        int tmp = A[left]; A[left] = A[right]; A[right] = tmp;\n        left++; right--;\n    }\n}"
+  }
+};
+function renderStructCard(k) {
+  const it = STRUCT_CARDS[k] || STRUCT_CARDS.list;
+  const v = $("#structViewer");
+  if (!v) return;
+  v.innerHTML = '<div class="st-split">' + it.diag +
+    '<div class="codebox" style="margin:0"><div class="codebar"><span class="lang">C 标准定义</span><span class="cnote">考场可直接默写</span></div>' +
+    '<pre class="code"><code>' + codeHtml(it.code) + '</code></pre></div></div>';
+  document.querySelectorAll("#structTabs button[data-st]").forEach(b => b.classList.toggle("on", b.dataset.st === k));
+}
+const stTabsEl = $("#structTabs");
+if (stTabsEl) {
+  stTabsEl.addEventListener("click", function (e) {
+    const b = e.target.closest("button[data-st]");
+    if (b) renderStructCard(b.dataset.st);
+  });
+  renderStructCard("list");
+}
+
+/* ================= 模块 ②：8 大核心算法交互分步动画演练台 ================= */
+function boxChainHtml(zoneTitle, nodes, badgeColor) {
+  return '<div class="av-zone"><div class="av-ztitle">' + zoneTitle + '</div><div class="av-chain">' +
+    nodes.map(function (n, i) {
+      const cls = "av-node" + (n.hl ? " hl-" + n.hl : "") + (n.dim ? " dim" : "");
+      const ptrs = (n.ptrs || []).map(p => '<span class="av-ptr ' + (p.c || "b") + '">' + escT(p.t) + '</span>').join("");
+      return (i > 0 ? '<span class="av-arr' + (n.arrChg ? " chg" : "") + '">' + (n.arrTxt || "→") + '</span>' : "") +
+        '<div class="' + cls + '">' + ptrs + '<div class="av-box">' + escT(n.v) + '</div>' +
+        (n.sub ? '<span class="av-sub">' + escT(n.sub) + '</span>' : "") + '</div>';
+    }).join("") + '</div></div>';
+}
+
+const ANIM_ALGOS = [
+  {
+    id: "rev_head",
+    name: "① 单链表头插逆置",
+    tplId: "T01",
+    code: [
+      "void Reverse(LinkList L) {",
+      "    LNode *p = L->next, *r;",
+      "    L->next = NULL;          // 1. 头结点断尾变空表",
+      "    while (p != NULL) {",
+      "        r = p->next;         // 2. 先抓牢后继防断链！",
+      "        p->next = L->next;   // 3. 新结点连原首元",
+      "        L->next = p;         // 4. 头结点改指新首元",
+      "        p = r;               // 5. p 移向下一个待摘结点",
+      "    }",
+      "}"
+    ],
+    steps: [
+      { ln: [1], note: "<b>初始状态：</b>带头结点单链表 <code>L → 10 → 20 → 30 → NULL</code>，指针 <code>p</code> 指向首元 <code>10</code>。",
+        vis: () => boxChainHtml("原链表（待逆置）", [
+          { v: "L", sub: "头结点" }, { v: "10", ptrs: [{ t: "p", c: "b" }] }, { v: "20" }, { v: "30" }, { v: "NULL", dim: true }
+        ]) },
+      { ln: [2], note: "<b>第 1 步（断尾）：</b>执行 <code>L-&gt;next = NULL;</code>！把头结点单独摘出来当「结果空表」，否则最后原首元 <code>10</code> 的 <code>next</code> 会形成死循环！",
+        vis: () => boxChainHtml("已逆置区（L 侧）", [{ v: "L", hl: "ok" }, { v: "NULL", arrChg: true, dim: true }]) +
+                   boxChainHtml("待摘取原链（p 侧）", [{ v: "10", ptrs: [{ t: "p", c: "b" }] }, { v: "20" }, { v: "30" }, { v: "NULL", dim: true }]) },
+      { ln: [4], note: "<b>第 2 步（保后继）：</b>即将拆下 <code>10</code>，拆之前<b>必须先用 <code>r = p-&gt;next</code> 抓住 <code>20</code></b>，不然右半截链表直接失联！",
+        vis: () => boxChainHtml("已逆置区（L 侧）", [{ v: "L" }, { v: "NULL", dim: true }]) +
+                   boxChainHtml("待摘取原链", [{ v: "10", hl: "cur", ptrs: [{ t: "p", c: "b" }] }, { v: "20", hl: "warn", ptrs: [{ t: "r 保后继!", c: "o" }] }, { v: "30" }, { v: "NULL", dim: true }]) },
+      { ln: [5, 6, 7], note: "<b>第 3 步（头插 10）：</b><code>p-&gt;next = L-&gt;next</code>（10 接 NULL）→ <code>L-&gt;next = p</code>（L 接 10）→ <code>p = r</code>（p 推进到 20）！",
+        vis: () => boxChainHtml("已逆置区（10 已头插）", [{ v: "L", hl: "ok" }, { v: "10", hl: "ok", arrChg: true }, { v: "NULL", dim: true }]) +
+                   boxChainHtml("待摘取原链", [{ v: "20", ptrs: [{ t: "p, r", c: "b" }] }, { v: "30" }, { v: "NULL", dim: true }]) },
+      { ln: [4, 5, 6, 7], note: "<b>第 4 步（头插 20）：</b>先 <code>r</code> 抓住 <code>30</code>，再把 <code>20</code> 插到 <code>L</code> 和 <code>10</code> 之间！看到没：先摘的在后面，后摘的挤到最前面，自动实现逆序！",
+        vis: () => boxChainHtml("已逆置区（20 挤到 10 前面！）", [{ v: "L", hl: "ok" }, { v: "20", hl: "ok", arrChg: true }, { v: "10", arrChg: true }, { v: "NULL", dim: true }]) +
+                   boxChainHtml("待摘取原链", [{ v: "30", ptrs: [{ t: "p, r", c: "b" }] }, { v: "NULL", dim: true }]) },
+      { ln: [3, 5, 6, 7, 8], note: "<b>第 5 步（头插 30 · 完美收官）：</b><code>30</code> 插到最前，<code>p</code> 变 <code>NULL</code> 退出循环！最终得到 <code>L → 30 → 20 → 10 → NULL</code>，空间 <code>O(1)</code>、时间 <code>O(n)</code>！",
+        vis: () => boxChainHtml("✅ 逆置完成！", [{ v: "L", hl: "ok" }, { v: "30", hl: "ok", arrChg: true }, { v: "20", hl: "ok" }, { v: "10", hl: "ok" }, { v: "NULL", dim: true }]) }
+    ]
+  },
+  {
+    id: "dll_swap",
+    name: "② 双链表四指针交换",
+    tplId: "T03",
+    code: [
+      "void SwapWithNext(Position P, DLinkList L) {",
+      "    Position BeforeP = P->prior, AfterP = P->next;",
+      "    P->next = AfterP->next;       // ① P 向右跨连 X",
+      "    P->next->prior = P;           // ② X 向左回指 P",
+      "    AfterP->next = P;             // ③ AfterP 右连 P",
+      "    P->prior = AfterP;            // ④ P 左回指 AfterP",
+      "    BeforeP->next = AfterP;       // ⑤ BeforeP 右连 AfterP",
+      "    AfterP->prior = BeforeP;      // ⑥ AfterP 左回指 BeforeP",
+      "}"
+    ],
+    steps: [
+      { ln: [1], note: "<b>初始状态（2023 &amp; 2025 真题连考！）：</b>双链表 <code>BeforeP ⇄ P ⇄ AfterP ⇄ X</code>，目标是把相邻的 <code>P</code> 和 <code>AfterP</code> 对调位置，共需改 <b>3 对（6 条）双向箭头</b>！",
+        vis: () => boxChainHtml("交换前（BeforeP ⇄ P ⇄ AfterP ⇄ X）", [
+          { v: "BeforeP", sub: "左邻" }, { v: "P", hl: "cur", arrTxt: "⇄" }, { v: "AfterP", hl: "warn", arrTxt: "⇄" }, { v: "X", sub: "右邻", arrTxt: "⇄" }
+        ]) },
+      { ln: [2, 3], note: "<b>改第 1 对外链（P ⇄ X）：</b>必须趁 <code>AfterP-&gt;next</code> 还没被改掉前，先让 <code>P-&gt;next = AfterP-&gt;next</code> 连上 <code>X</code>，再让 <code>X-&gt;prior = P</code>！",
+        vis: () => boxChainHtml("第 1 对搞定：P ⇄ X 已连通（2/6 条完成）", [
+          { v: "BeforeP" }, { v: "AfterP", hl: "warn", arrTxt: "· ·" }, { v: "P", hl: "ok", arrTxt: "· ·" }, { v: "X", hl: "ok", arrTxt: "⇄", arrChg: true, sub: "P⇄X 已通!" }
+        ]) },
+      { ln: [4, 5], note: "<b>改中间互指（AfterP ⇄ P）：</b><code>X</code> 已经安全抓牢了，现在放心翻转中间两人：<code>AfterP-&gt;next = P; P-&gt;prior = AfterP;</code>！",
+        vis: () => boxChainHtml("第 2 对搞定：AfterP ⇄ P ⇄ X（4/6 条完成）", [
+          { v: "BeforeP" }, { v: "AfterP", hl: "ok", arrTxt: "· ·" }, { v: "P", hl: "ok", arrTxt: "⇄", arrChg: true, sub: "中间已翻转!" }, { v: "X", hl: "ok", arrTxt: "⇄" }
+        ]) },
+      { ln: [6, 7], note: "<b>改左端外链（BeforeP ⇄ AfterP · 全部 6 条改完）：</b>最后把左邻居 <code>BeforeP</code> 和新排前面的 <code>AfterP</code> 双向拉手，大功告成！记住口诀：<b>右外一对 → 中间一对 → 左外一对</b>！",
+        vis: () => boxChainHtml("✅ 6 条指针全部闭合：BeforeP ⇄ AfterP ⇄ P ⇄ X", [
+          { v: "BeforeP", hl: "ok" }, { v: "AfterP", hl: "ok", arrTxt: "⇄", arrChg: true }, { v: "P", hl: "ok", arrTxt: "⇄", arrChg: true }, { v: "X", hl: "ok", arrTxt: "⇄", arrChg: true }
+        ]) }
+    ]
+  },
+  {
+    id: "fast_slow",
+    name: "③ 快慢指针找倒数第 k 个",
+    tplId: "T04",
+    code: [
+      "int SearchK(LinkList L, int k) {",
+      "    LNode *fast = L->next, *slow = L->next;",
+      "    for (int i = 0; i < k; i++) {   // 1. fast 先走 k 步",
+      "        if (fast == NULL) return 0; // 表长不足 k",
+      "        fast = fast->next;",
+      "    }",
+      "    while (fast != NULL) {          // 2. 双指针同步右滑",
+      "        fast = fast->next;",
+      "        slow = slow->next;",
+      "    }",
+      "    printf(\"%d\", slow->data); return 1;",
+      "}"
+    ],
+    steps: [
+      { ln: [1], note: "<b>初始状态（2025 压轴真题 2025.3.0）：</b>求倒数第 <code>k = 2</code> 个结点（应为 <code>44</code>）。起手让 <code>fast</code>、<code>slow</code> 都站在首元 <code>11</code>。",
+        vis: () => boxChainHtml("目标：一趟扫描找倒数第 k=2 个结点", [
+          { v: "L" }, { v: "11", hl: "cur", ptrs: [{ t: "slow", c: "g" }, { t: "fast", c: "b" }] }, { v: "22" }, { v: "33" }, { v: "44" }, { v: "55" }, { v: "NULL", dim: true }
+        ]) },
+      { ln: [2, 3, 4], note: "<b>第 1 步（拉开标尺）：</b><code>fast</code> 独自先走 <code>k = 2</code> 步到达 <code>33</code>。此时 <code>slow</code> 与 <code>fast</code> 之间形成了<b>固定间距为 2 的刚性卡尺</b>！",
+        vis: () => boxChainHtml("卡尺成型：slow 与 fast 相距恰好 k=2 格！", [
+          { v: "L" }, { v: "11", hl: "ok", ptrs: [{ t: "slow", c: "g" }] }, { v: "22" }, { v: "33", hl: "cur", ptrs: [{ t: "fast (+2)", c: "b" }] }, { v: "44" }, { v: "55" }, { v: "NULL", dim: true }
+        ]) },
+      { ln: [6, 7, 8], note: "<b>第 2 步（同步平移 2 次）：</b>两人每次各迈 1 步，卡尺间距始终保持 2：<code>slow → 33</code>，<code>fast → 55</code>。",
+        vis: () => boxChainHtml("卡尺同步右滑中（间距仍为 2）", [
+          { v: "L" }, { v: "11" }, { v: "22" }, { v: "33", hl: "ok", ptrs: [{ t: "slow", c: "g" }] }, { v: "44" }, { v: "55", hl: "cur", ptrs: [{ t: "fast", c: "b" }] }, { v: "NULL", dim: true }
+        ]) },
+      { ln: [6, 7, 8, 10], note: "<b>第 3 步（触底命中！）：</b>再迈 1 步，<code>fast</code> 踏入 <code>NULL</code> 触发循环结束，此时落后 2 步的 <code>slow</code> <b>精准停在倒数第 2 个结点 <code>44</code></b>！",
+        vis: () => boxChainHtml("✅ fast==NULL 停机，slow 精准命中倒数第 2 个（44）！", [
+          { v: "L" }, { v: "11" }, { v: "22" }, { v: "33" }, { v: "44", hl: "ok", ptrs: [{ t: "🎯 slow 命中!", c: "g" }] }, { v: "55" }, { v: "NULL", hl: "cur", ptrs: [{ t: "fast", c: "b" }] }
+        ]) }
+    ]
+  },
+  {
+    id: "list_inter",
+    name: "④ 有序链表交集与封尾",
+    tplId: "T05",
+    code: [
+      "void Intersection(LinkList &A, LinkList &B) {",
+      "    LNode *pa = A->next, *pb = B->next, *pc = A, *tmp;",
+      "    while (pa != NULL && pb != NULL) {",
+      "        if (pa->data == pb->data) {     // 相等：尾插保留 pa",
+      "            pc->next = pa; pc = pa; pa = pa->next;",
+      "            tmp = pb; pb = pb->next; free(tmp);",
+      "        } else if (pa->data < pb->data) { // 小者出局释放",
+      "            tmp = pa; pa = pa->next; free(tmp);",
+      "        } else { tmp = pb; pb = pb->next; free(tmp); }",
+      "    }",
+      "    while (pa) { tmp = pa; pa = pa->next; free(tmp); }",
+      "    while (pb) { tmp = pb; pb = pb->next; free(tmp); }",
+      "    pc->next = NULL; free(B);           // 必考：封尾防野指针！",
+      "}"
+    ],
+    steps: [
+      { ln: [1, 2], note: "<b>初始状态（2026 真题第 3 题）：</b>递增表 <code>A: 1→3→5</code>，<code>B: 2→3→5→8</code>。用 <code>pc = A</code> 当结果表尾指针。",
+        vis: () => boxChainHtml("表 A", [{ v: "A", ptrs: [{ t: "pc", c: "g" }] }, { v: "1", ptrs: [{ t: "pa", c: "b" }] }, { v: "3" }, { v: "5" }]) +
+                   boxChainHtml("表 B", [{ v: "B" }, { v: "2", ptrs: [{ t: "pb", c: "o" }] }, { v: "3" }, { v: "5" }, { v: "8" }]) },
+      { ln: [6, 7, 8], note: "<b>比小追赶：</b>先比 <code>1 &lt; 2</code>，释放 A 的 <code>1</code>（<code>pa→3</code>）；再比 <code>3 &gt; 2</code>，释放 B 的 <code>2</code>（<code>pb→3</code>），两指针追平在 <code>3</code>！",
+        vis: () => boxChainHtml("表 A（1 已 free）", [{ v: "A", ptrs: [{ t: "pc", c: "g" }] }, { v: "3", hl: "cur", ptrs: [{ t: "pa", c: "b" }] }, { v: "5" }]) +
+                   boxChainHtml("表 B（2 已 free）", [{ v: "3", hl: "cur", ptrs: [{ t: "pb", c: "o" }] }, { v: "5" }, { v: "8" }]) },
+      { ln: [3, 4, 5], note: "<b>命中交集（3 == 3 和 5 == 5）：</b>执行尾插两连招 <code>pc-&gt;next = pa; pc = pa;</code> 把 <code>3</code>、<code>5</code> 串进结果表，同时释放 B 的同名结点，<code>pa</code> 走到 <code>NULL</code> 退出主循环！",
+        vis: () => boxChainHtml("结果链 C（借用 A 空间）", [{ v: "A" }, { v: "3", hl: "ok", arrChg: true }, { v: "5", hl: "ok", arrChg: true, ptrs: [{ t: "pc", c: "g" }] }]) +
+                   boxChainHtml("剩余表 B（pa 已为 NULL）", [{ v: "8", hl: "warn", ptrs: [{ t: "pb 待清理", c: "o" }] }]) },
+      { ln: [10, 11, 12], note: "<b>收尾清理 + 致命封尾：</b><code>while(pb)</code> 释放剩余的 <code>8</code>，最后<b>必须执行 <code>pc-&gt;next = NULL;</code> 封尾</b>！否则 <code>5</code> 的 <code>next</code> 可能指着已被释放的内存！",
+        vis: () => boxChainHtml("✅ 交集完成并安全封尾：A → 3 → 5 → NULL", [{ v: "A", hl: "ok" }, { v: "3", hl: "ok" }, { v: "5", hl: "ok", ptrs: [{ t: "pc", c: "g" }] }, { v: "NULL", hl: "cur", arrChg: true }]) }
+    ]
+  },
+  {
+    id: "tw_stack",
+    name: "⑤ 共享栈对向增长与判满",
+    tplId: "T08",
+    code: [
+      "// 栈 0 初值 top[0] = -1；栈 1 初值 top[1] = m (此处 m=5)",
+      "bool Push(TwStack &S, int i, int x) {",
+      "    if (S.top[0] + 1 == S.top[1]) return false; // 紧挨即满！",
+      "    if (i == 0) S.data[++S.top[0]] = x;         // 先 +1 再存",
+      "    else        S.data[--S.top[1]] = x;         // 先 -1 再存",
+      "    return true;",
+      "}",
+      "bool Pop(TwStack &S, int i, int &x) {",
+      "    if (i == 0 && S.top[0] == -1) return false;",
+      "    if (i == 0) x = S.data[S.top[0]--];         // 先取再 -1",
+      "    else        x = S.data[S.top[1]++];         // 先取再 +1",
+      "    return true;",
+      "}"
+    ],
+    steps: [
+      { ln: [0], note: "<b>初始状态（2026 真题第 2 题，设数组长 m=5）：</b><code>top[0] = -1</code> 停在左界外，<code>top[1] = 5</code> 停在右界外，中间 5 格全空。",
+        vis: () => '<div class="av-zone"><div class="av-ztitle">共享数组 data[0..4]（m = 5）</div><div class="av-arr-boxes">' +
+          '<div class="av-cell out"><span class="av-ptr b">top[0]=-1</span><i>左界外</i></div>' +
+          [0,1,2,3,4].map(i => '<div class="av-cell"><b>空</b><i>[' + i + ']</i></div>').join("") +
+          '<div class="av-cell out"><span class="av-ptr o">top[1]=5</span><i>右界外</i></div></div></div>' },
+      { ln: [3, 4], note: "<b>两端入栈（前置自增/自减）：</b><code>Push(0, 11)</code> 执行 <code>++top[0]</code> 变 0 存入；<code>Push(1, 99)</code>、<code>Push(1, 88)</code> 依次 <code>--top[1]</code> 存入下标 4、3！",
+        vis: () => '<div class="av-zone"><div class="av-ztitle">入栈后：栈 0 向右涨 → ， ← 栈 1 向左涨</div><div class="av-arr-boxes">' +
+          '<div class="av-cell s0"><span class="av-ptr b">top[0]=0</span><b>11</b><i>[0]</i></div>' +
+          '<div class="av-cell"><b>空</b><i>[1]</i></div><div class="av-cell"><b>空</b><i>[2]</i></div>' +
+          '<div class="av-cell s1"><span class="av-ptr o">top[1]=3</span><b>88</b><i>[3]</i></div>' +
+          '<div class="av-cell s1"><b>99</b><i>[4]</i></div></div></div>' },
+      { ln: [2], note: "<b>栈满临界时刻：</b>栈 0 再进两个元素到 <code>top[0] = 2</code>，此时 <code>top[0] = 2</code> 与 <code>top[1] = 3</code> <b>面对面贴死，中间 0 空位</b>！所以判满必写 <code>S.top[0] + 1 == S.top[1]</code>！",
+        vis: () => '<div class="av-zone"><div class="av-ztitle">⚠️ 栈满状态：top[0](2) + 1 == top[1](3)！</div><div class="av-arr-boxes">' +
+          '<div class="av-cell s0"><b>11</b><i>[0]</i></div><div class="av-cell s0"><b>22</b><i>[1]</i></div>' +
+          '<div class="av-cell s0 hit"><span class="av-ptr b">top[0]=2</span><b>33</b><i>[2]</i></div>' +
+          '<div class="av-cell s1 hit"><span class="av-ptr o">top[1]=3</span><b>88</b><i>[3]</i></div>' +
+          '<div class="av-cell s1"><b>99</b><i>[4]</i></div></div></div>' },
+      { ln: [9, 10], note: "<b>出栈（后置自减/自增）：</b><code>Pop(0, x)</code> 必须<b>先把当前格 <code>data[2]=33</code> 取出赋给 x，随后 <code>top[0]</code> 才退回 1</b>，所以用后置 <code>S.top[0]--</code>（栈 1 用 <code>S.top[1]++</code>）！",
+        vis: () => '<div class="av-zone"><div class="av-ztitle">Pop(0) 后：取出 33，top[0] 退回 1</div><div class="av-arr-boxes">' +
+          '<div class="av-cell s0"><b>11</b><i>[0]</i></div>' +
+          '<div class="av-cell s0"><span class="av-ptr b">top[0]=1</span><b>22</b><i>[1]</i></div>' +
+          '<div class="av-cell"><b>(已弹出33)</b><i>[2]</i></div>' +
+          '<div class="av-cell s1"><span class="av-ptr o">top[1]=3</span><b>88</b><i>[3]</i></div>' +
+          '<div class="av-cell s1"><b>99</b><i>[4]</i></div></div></div>' }
+    ]
+  },
+  {
+    id: "tree_avl",
+    name: "⑥ 二叉树后序递归栈(判AVL)",
+    tplId: "T09",
+    code: [
+      "bool isBalanced(BiTree T, int &depth) {",
+      "    if (T == NULL) { depth = 0; return true; }  // 触底返0",
+      "    int hl, hr;",
+      "    if (!isBalanced(T->lchild, hl)) return false; // 1. 查左子树",
+      "    if (!isBalanced(T->rchild, hr)) return false; // 2. 查右子树",
+      "    if (hl - hr > 1 || hr - hl > 1) return false; // 3. 判高度差",
+      "    depth = (hl > hr ? hl : hr) + 1;              // 4. 汇总当前高",
+      "    return true;",
+      "}"
+    ],
+    steps: [
+      { ln: [0, 3], note: "<b>第 1 步（一路向左压调用栈）：</b>从根 <code>A</code> 出发，先递归调左孩子 <code>B</code>，再调左叶子 <code>D</code>。注意右边「系统调用栈」一层层往上垒！",
+        vis: () => '<div class="av-split2">' +
+          '<div class="av-tree-card"><div class="av-ztitle">二叉树（后序：左 → 右 → 根）</div>' +
+            '<div class="av-t-lvl"><span class="av-tnode cur">A (待算)</span></div>' +
+            '<div class="av-t-lvl"><span class="av-tnode cur">B (待算)</span><span class="av-tnode">C</span></div>' +
+            '<div class="av-t-lvl"><span class="av-tnode hit">👉 D (当前)</span><span class="av-tnode" style="visibility:hidden">-</span></div></div>' +
+          '<div class="av-stack-card"><div class="av-ztitle">函数调用栈（后进先出）</div>' +
+            '<div class="av-sframe top">isBalanced(D) ← 栈顶运行中</div><div class="av-sframe">isBalanced(B) 暂停等待 hl</div><div class="av-sframe">isBalanced(A) 暂停等待 hl</div></div></div>' },
+      { ln: [1, 6, 7], note: "<b>第 2 步（叶子触底反弹）：</b><code>D</code> 的左右空孩子命中第 2 行返回 <code>depth=0</code>，于是 <code>D</code> 算出 <code>hl=0, hr=0, |0-0|&lt;=1</code>，向上汇报 <code>depth = 1, true</code> 并出栈！",
+        vis: () => '<div class="av-split2">' +
+          '<div class="av-tree-card"><div class="av-ztitle">叶子 D 汇报高度 h=1</div>' +
+            '<div class="av-t-lvl"><span class="av-tnode cur">A</span></div>' +
+            '<div class="av-t-lvl"><span class="av-tnode hit">👉 B (收到 hl=1)</span><span class="av-tnode">C</span></div>' +
+            '<div class="av-t-lvl"><span class="av-tnode ok">D ✓ h=1</span><span class="av-tnode" style="visibility:hidden">-</span></div></div>' +
+          '<div class="av-stack-card"><div class="av-ztitle">D 弹出，控制权回到 B</div>' +
+            '<div class="av-sframe top">isBalanced(B): hl=1, hr=0</div><div class="av-sframe">isBalanced(A) 暂停等待 hl</div></div></div>' },
+      { ln: [5, 6, 7], note: "<b>第 3 步（回溯汇总 B 与右子树 C）：</b><code>B</code> 无右孩子（<code>hr=0</code>），<code>|1-0|=1 &lt;= 1</code> 平衡，汇报 <code>h=2</code> 给根 <code>A</code>；接着 <code>A</code> 查右孩子 <code>C</code> 得到 <code>hr=1</code>。",
+        vis: () => '<div class="av-split2">' +
+          '<div class="av-tree-card"><div class="av-ztitle">左子树 B(h=2)、右子树 C(h=1) 均已算出</div>' +
+            '<div class="av-t-lvl"><span class="av-tnode hit">👉 A (hl=2, hr=1)</span></div>' +
+            '<div class="av-t-lvl"><span class="av-tnode ok">B ✓ h=2</span><span class="av-tnode ok">C ✓ h=1</span></div>' +
+            '<div class="av-t-lvl"><span class="av-tnode ok">D ✓ h=1</span><span class="av-tnode" style="visibility:hidden">-</span></div></div>' +
+          '<div class="av-stack-card"><div class="av-ztitle">只剩栈底根结点 A</div>' +
+            '<div class="av-sframe top">isBalanced(A): hl=2, hr=1</div></div></div>' },
+      { ln: [5, 6, 7], note: "<b>第 4 步（根结点裁决）：</b>根 <code>A</code> 检查 <code>|2 - 1| = 1 &lt;= 1</code>，更新全树高度 <code>depth = max(2,1)+1 = 3</code>，返回 <code>true</code>！<b>这就是「自底向上后序递归」的全部本质</b>！",
+        vis: () => '<div class="av-split2">' +
+          '<div class="av-tree-card"><div class="av-ztitle">✅ 全树判定平衡！depth = 3</div>' +
+            '<div class="av-t-lvl"><span class="av-tnode ok">A ✓ h=3 (BF=+1)</span></div>' +
+            '<div class="av-t-lvl"><span class="av-tnode ok">B ✓ h=2 (BF=+1)</span><span class="av-tnode ok">C ✓ h=1 (BF=0)</span></div>' +
+            '<div class="av-t-lvl"><span class="av-tnode ok">D ✓ h=1 (BF=0)</span><span class="av-tnode" style="visibility:hidden">-</span></div></div>' +
+          '<div class="av-stack-card"><div class="av-ztitle">调用栈清空，返回 true</div>' +
+            '<div class="av-sframe ok">返回值：true（平衡），depth = 3</div></div></div>' }
+    ]
+  },
+  {
+    id: "graph_bfs",
+    name: "⑦ 图邻接表 BFS 广度遍历",
+    tplId: "T14",
+    code: [
+      "void BFS(ALGraph G, int v) {",
+      "    visited[v] = true; EnQueue(Q, v);     // 1. 起点标记并入队",
+      "    while (!IsEmpty(Q)) {",
+      "        DeQueue(Q, u); visit(u);          // 2. 队头出队访问",
+      "        for (p = G.vertices[u].firstarc; p != NULL; p = p->nextarc) {",
+      "            int w = p->adjvex;",
+      "            if (!visited[w]) {            // 3. 未访问邻居立刻标记入队！",
+      "                visited[w] = true;",
+      "                EnQueue(Q, w);",
+      "            }",
+      "        }",
+      "    }",
+      "}"
+    ],
+    steps: [
+      { ln: [1], note: "<b>第 1 步（起点入队 · 2027 头号押题）：</b>图边为 <code>0—1, 0—2, 1—3, 2—3, 3—4</code>。起点 <code>0</code> 先置 <code>visited[0]=T</code> 并入队 <code>Q=[0]</code>。",
+        vis: () => '<div class="av-split2">' +
+          '<div class="av-zone"><div class="av-ztitle">顶点状态（边：0-1, 0-2, 1-3, 2-3, 3-4）</div><div class="av-g-nodes">' +
+            '<span class="av-gn q">V0 (队中)</span><span class="av-gn">V1</span><span class="av-gn">V2</span><span class="av-gn">V3</span><span class="av-gn">V4</span></div></div>' +
+          '<div class="av-zone"><div class="av-ztitle">队列 Q &amp; visited[]</div><div class="av-q-line">队列 Q：<code>[ 0 ]</code></div><div class="av-q-line">visited：<code>[T, F, F, F, F]</code></div></div></div>' },
+      { ln: [3, 4, 6, 7, 8], note: "<b>第 2 步（第 1 层扩散）：</b><code>0</code> 出队，顺着 <code>G.vertices[0].firstarc</code> 扫出邻居 <code>1, 2</code>，<b>入队同时立刻置 <code>visited=T</code></b>（防止待会儿重复入队）！",
+        vis: () => '<div class="av-split2">' +
+          '<div class="av-zone"><div class="av-ztitle">V0 访问完毕，邻居 V1、V2 入队</div><div class="av-g-nodes">' +
+            '<span class="av-gn ok">V0 ✓</span><span class="av-gn q">V1 (第1层)</span><span class="av-gn q">V2 (第1层)</span><span class="av-gn">V3</span><span class="av-gn">V4</span></div></div>' +
+          '<div class="av-zone"><div class="av-ztitle">队列 Q &amp; visited[]</div><div class="av-q-line">队列 Q：<code>[ 1, 2 ]</code></div><div class="av-q-line">visited：<code>[T, T, T, F, F]</code></div></div></div>' },
+      { ln: [3, 4, 6, 7, 8], note: "<b>第 3 步（防重入队关键演示）：</b><code>1</code> 出队把邻居 <code>3</code> 入队并标 <code>T</code>；紧接着 <code>2</code> 出队也看到邻居 <code>3</code>，但因 <code>visited[3]</code> 已是 <code>T</code>，直接跳过不重入队！",
+        vis: () => '<div class="av-split2">' +
+          '<div class="av-zone"><div class="av-ztitle">V1、V2 出队，V3 只入队 1 次！</div><div class="av-g-nodes">' +
+            '<span class="av-gn ok">V0 ✓</span><span class="av-gn ok">V1 ✓</span><span class="av-gn ok">V2 ✓</span><span class="av-gn q">V3 (第2层)</span><span class="av-gn">V4</span></div></div>' +
+          '<div class="av-zone"><div class="av-ztitle">队列 Q &amp; visited[]</div><div class="av-q-line">队列 Q：<code>[ 3 ]</code></div><div class="av-q-line">visited：<code>[T, T, T, T, F]</code></div></div></div>' },
+      { ln: [2, 3, 8], note: "<b>第 4 步（水波纹推到终点）：</b><code>3</code> 出队拉入 <code>4</code>，<code>4</code> 出队后队列变空，遍历结束！顺序 <code>0 → 1,2 → 3 → 4</code> 天然按<b>最短边数（层号）</b>由近及远扩展！",
+        vis: () => '<div class="av-split2">' +
+          '<div class="av-zone"><div class="av-ztitle">✅ BFS 完成：0 → 1 → 2 → 3 → 4</div><div class="av-g-nodes">' +
+            '<span class="av-gn ok">V0(0层)</span><span class="av-gn ok">V1(1层)</span><span class="av-gn ok">V2(1层)</span><span class="av-gn ok">V3(2层)</span><span class="av-gn ok">V4(3层)</span></div></div>' +
+          '<div class="av-zone"><div class="av-ztitle">队列为空，循环结束</div><div class="av-q-line">队列 Q：<code>[ 空 ]</code></div><div class="av-q-line">复杂度：<code>O(|V| + |E|)</code></div></div></div>' }
+    ]
+  },
+  {
+    id: "qsort_part",
+    name: "⑧ 快排 Partition 挖坑法",
+    tplId: "T16",
+    code: [
+      "int Partition(int A[], int low, int high) {",
+      "    int pivot = A[low];                         // 1. 首元素存 pivot，挖出左坑",
+      "    while (low < high) {",
+      "        while (low < high && A[high] >= pivot) high--;",
+      "        A[low] = A[high];                       // 2. 右边找小填左坑",
+      "        while (low < high && A[low] <= pivot) low++;",
+      "        A[high] = A[low];                       // 3. 左边找大填右坑",
+      "    }",
+      "    A[low] = pivot;                             // 4. 相遇处填入 pivot 归位",
+      "    return low;",
+      "}"
+    ],
+    steps: [
+      { ln: [1], note: "<b>第 1 步（挖首坑）：</b>数组 <code>[49, 38, 65, 97, 13, 27]</code>。把 <code>A[0]=49</code> 抱出来存进 <code>pivot</code>，<code>low=0</code> 变成空坑！",
+        vis: () => '<div class="av-zone"><div class="av-ztitle">暂存 pivot = <b>49</b>（口诀：挖左坑 → 右找小填左 → 左找大填右）</div><div class="av-arr-boxes">' +
+          '<div class="av-cell hit"><span class="av-ptr b">low(坑)</span><b>🕳️</b><i>[0]</i></div>' +
+          '<div class="av-cell"><b>38</b><i>[1]</i></div><div class="av-cell"><b>65</b><i>[2]</i></div><div class="av-cell"><b>97</b><i>[3]</i></div><div class="av-cell"><b>13</b><i>[4]</i></div>' +
+          '<div class="av-cell s1"><span class="av-ptr o">high</span><b>27</b><i>[5]</i></div></div></div>' },
+      { ln: [3, 4], note: "<b>第 2 步（右找小填左坑）：</b><code>high</code> 在 <code>[5]</code> 一眼看到 <code>27 &lt; 49</code>，直接把 <code>27</code> 扔进 <code>[0]</code> 号坑，<code>[5]</code> 变成新坑！",
+        vis: () => '<div class="av-zone"><div class="av-ztitle">pivot = 49 ｜ 27 填入 [0]，[5] 变新坑</div><div class="av-arr-boxes">' +
+          '<div class="av-cell s0"><span class="av-ptr b">low</span><b>27</b><i>[0]</i></div>' +
+          '<div class="av-cell"><b>38</b><i>[1]</i></div><div class="av-cell"><b>65</b><i>[2]</i></div><div class="av-cell"><b>97</b><i>[3]</i></div><div class="av-cell"><b>13</b><i>[4]</i></div>' +
+          '<div class="av-cell hit"><span class="av-ptr o">high(坑)</span><b>🕳️</b><i>[5]</i></div></div></div>' },
+      { ln: [5, 6], note: "<b>第 3 步（左找大填右坑 + 右找小填左坑）：</b><code>low</code> 右移过 <code>38</code> 在 <code>[2]</code> 抓到 <code>65 &gt; 49</code> 填进 <code>[5]</code>；随后 <code>high</code> 左移在 <code>[4]</code> 抓到 <code>13 &lt; 49</code> 填进 <code>[2]</code>！",
+        vis: () => '<div class="av-zone"><div class="av-ztitle">pivot = 49 ｜ 65 填 [5]，13 填 [2]，[4] 变坑</div><div class="av-arr-boxes">' +
+          '<div class="av-cell s0"><b>27</b><i>[0]</i></div><div class="av-cell s0"><b>38</b><i>[1]</i></div>' +
+          '<div class="av-cell s0"><span class="av-ptr b">low</span><b>13</b><i>[2]</i></div>' +
+          '<div class="av-cell"><b>97</b><i>[3]</i></div>' +
+          '<div class="av-cell hit"><span class="av-ptr o">high(坑)</span><b>🕳️</b><i>[4]</i></div>' +
+          '<div class="av-cell s1"><b>65</b><i>[5]</i></div></div></div>' },
+      { ln: [5, 6, 8, 9], note: "<b>第 4 步（相遇归位）：</b><code>low</code> 移到 <code>[3]</code> 把 <code>97</code> 填入 <code>[4]</code>，随后 <code>high--</code> 与 <code>low</code> 在 <code>[3]</code> 会师！把 <code>pivot=49</code> 放进 <code>A[3]</code>——左边全 <code>&lt;49</code>，右边全 <code>&gt;49</code>！",
+        vis: () => '<div class="av-zone"><div class="av-ztitle">✅ low==high==3，pivot=49 完美归位！</div><div class="av-arr-boxes">' +
+          '<div class="av-cell s0"><b>27</b><i>&lt;49</i></div><div class="av-cell s0"><b>38</b><i>&lt;49</i></div><div class="av-cell s0"><b>13</b><i>&lt;49</i></div>' +
+          '<div class="av-cell ok"><span class="av-ptr g">🎯 归位</span><b>49</b><i>[3]</i></div>' +
+          '<div class="av-cell s1"><b>97</b><i>&gt;49</i></div><div class="av-cell s1"><b>65</b><i>&gt;49</i></div></div></div>' }
+    ]
+  }
+];
+
+let curAnimIdx = 0, curStepIdx = 0, animTimer = null;
+function stopAnimPlay() {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; }
+  const pb = $("#animPlay");
+  if (pb) { pb.textContent = "▶ 自动播放"; pb.classList.remove("playing"); }
+}
+function renderAnimStage() {
+  const alg = ANIM_ALGOS[curAnimIdx];
+  const st = alg.steps[curStepIdx];
+  document.querySelectorAll("#animPicker button[data-ai]").forEach((b, i) => b.classList.toggle("on", i === curAnimIdx));
+  const tt = $("#animTitle"), sb = $("#animStepBadge"), cv = $("#animCanvas"), nt = $("#animNote"), cb = $("#animCodeBox"), dt = $("#animDots");
+  if (tt) tt.textContent = alg.name;
+  if (sb) sb.textContent = "步骤 " + (curStepIdx + 1) + " / " + alg.steps.length;
+  if (cv) {
+    cv.classList.remove("av-fade");
+    void cv.offsetWidth;
+    cv.classList.add("av-fade");
+    cv.innerHTML = st.vis();
+  }
+  if (nt) nt.innerHTML = st.note;
+  if (cb) {
+    const hlSet = new Set(st.ln || []);
+    cb.innerHTML = alg.code.map((line, li) =>
+      '<div class="anim-ln' + (hlSet.has(li) ? " on" : "") + '"><span class="ln-no">' + (li + 1) + '</span><code>' + codeHtml(line) + '</code></div>'
+    ).join("");
+  }
+  if (dt) {
+    dt.innerHTML = alg.steps.map((_, si) =>
+      '<button class="anim-dot' + (si === curStepIdx ? " on" : "") + '" data-si="' + si + '" aria-label="第' + (si + 1) + '步"></button>'
+    ).join("");
+  }
+  const prevB = $("#animPrev"), nextB = $("#animNext");
+  if (prevB) prevB.disabled = curStepIdx === 0;
+  if (nextB) nextB.disabled = curStepIdx === alg.steps.length - 1;
+}
+function openAnimById(aid) {
+  const idx = ANIM_ALGOS.findIndex(x => x.id === aid);
+  if (idx < 0) return;
+  stopAnimPlay();
+  curAnimIdx = idx; curStepIdx = 0;
+  switchCwTab("cw-anim", true);
+  renderAnimStage();
+}
+(function initAnimWorkbench() {
+  const pk = $("#animPicker");
+  if (!pk) return;
+  pk.innerHTML = ANIM_ALGOS.map((a, i) => '<button data-ai="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>' + escT(a.name) + '</button>').join("");
+  pk.addEventListener("click", function (e) {
+    const b = e.target.closest("button[data-ai]"); if (!b) return;
+    stopAnimPlay();
+    curAnimIdx = +b.dataset.ai; curStepIdx = 0;
+    renderAnimStage();
+  });
+  $("#animReset").addEventListener("click", function () { stopAnimPlay(); curStepIdx = 0; renderAnimStage(); });
+  $("#animPrev").addEventListener("click", function () { stopAnimPlay(); if (curStepIdx > 0) { curStepIdx--; renderAnimStage(); } });
+  $("#animNext").addEventListener("click", function () {
+    stopAnimPlay();
+    if (curStepIdx < ANIM_ALGOS[curAnimIdx].steps.length - 1) { curStepIdx++; renderAnimStage(); }
+  });
+  $("#animPlay").addEventListener("click", function () {
+    if (animTimer) { stopAnimPlay(); return; }
+    const alg = ANIM_ALGOS[curAnimIdx];
+    if (curStepIdx >= alg.steps.length - 1) curStepIdx = 0;
+    renderAnimStage();
+    this.textContent = "⏸ 暂停播放"; this.classList.add("playing");
+    const iv = +($("#animSpeed").value || 1500);
+    animTimer = setInterval(function () {
+      if (curStepIdx < ANIM_ALGOS[curAnimIdx].steps.length - 1) {
+        curStepIdx++; renderAnimStage();
+      } else {
+        stopAnimPlay();
+      }
+    }, iv);
+  });
+  $("#animDots").addEventListener("click", function (e) {
+    const d = e.target.closest("button[data-si]"); if (!d) return;
+    stopAnimPlay(); curStepIdx = +d.dataset.si; renderAnimStage();
+  });
+  $("#animToRecite").addEventListener("click", function () {
+    const tplId = ANIM_ALGOS[curAnimIdx].tplId;
+    openReciteById(tplId);
+  });
+  renderAnimStage();
+})();
+
+/* ================= 模块 ③：16 套必背母题挖空背诵器（Part A: T01-T08） ================= */
+const RECITE_TPLS_A = [
+  { id: "T01", cat: "链表", badge: "考过 5 次！", title: "单链表头插法就地逆置", anim: "rev_head", tag: "头插法逆置",
+    qids: ["2012.4.0", "2017.3.0", "2020.3.0", "2021.3.1", "2023.3.0"],
+    mantra: "头结点先断尾置空，抓稳后继 r 再头插两连招，最后 p=r 推进",
+    steps: ["设工作指针 p=L->next 与后继备份指针 r，先把 L->next 置 NULL 断尾；", "循环当 p!=NULL 时：先 r=p->next 保后继，再 p->next=L->next、L->next=p 头插；", "执行 p=r 处理下一结点，时间 O(n)、空间 O(1)。"],
+    lines: [
+      { c: "void Reverse(LinkList L) {" },
+      { c: "    if (L == NULL || L->next == NULL) return;", m: "空表或无元素特判" },
+      { c: "    LNode *p = L->next, *r;", m: "p 扫原表，r 防断链" },
+      { c: "    L->next = NULL;", m: "头结点先断尾变空表（漏写必死循环！）", z: 1 },
+      { c: "    while (p != NULL) {" },
+      { c: "        r = p->next;", m: "第1句：先抓牢后继结点", z: 1 },
+      { c: "        p->next = L->next;", m: "第2句：新结点接原首元", z: 1 },
+      { c: "        L->next = p;", m: "第3句：头结点改指新首元", z: 1 },
+      { c: "        p = r;", m: "第4句：p 移到下一待摘结点", z: 1 },
+      { c: "    }" },
+      { c: "}" }
+    ]
+  },
+  { id: "T02", cat: "链表", badge: "无头结点通杀", title: "单链表三指针就地逆置（pre / cur / nxt）", anim: "rev_head", tag: "三指针",
+    qids: ["2012.4.0", "2024.0.2"],
+    mantra: "pre 初值 NULL，存 nxt → 掉头指 pre → pre/cur 齐步右移",
+    steps: ["定义 pre=NULL, cur=head, nxt=NULL；", "当 cur!=NULL：先 nxt=cur->next 备份，再 cur->next=pre 反转箭头；", "pre=cur, cur=nxt 同步后移，结束返回 pre 为新表头。"],
+    lines: [
+      { c: "LNode* ReverseNoHead(LNode *head) {" },
+      { c: "    LNode *pre = NULL, *cur = head, *nxt = NULL;", m: "三指针标准起手", z: 1 },
+      { c: "    while (cur != NULL) {" },
+      { c: "        nxt = cur->next;", m: "先备份右邻", z: 1 },
+      { c: "        cur->next = pre;", m: "箭头原地向左掉头", z: 1 },
+      { c: "        pre = cur; cur = nxt;", m: "双指针整体右移一格", z: 1 },
+      { c: "    }" },
+      { c: "    return pre;", m: "pre 即反转后的新头指针", z: 1 },
+      { c: "}" }
+    ]
+  },
+  { id: "T03", cat: "链表", badge: "23/25 连考两遍！", title: "双链表插入 & 相邻结点四指针交换", anim: "dll_swap", tag: "双向链表",
+    qids: ["2012.2.0", "2023.0.3", "2025.0.1"],
+    mantra: "插入：先连新结点 s 两臂，再改 p->next->prior，最后改 p->next；交换：右外→中间→左外",
+    steps: ["在 p 后插 s：s->prior=p; s->next=p->next; p->next->prior=s; p->next=s；", "交换相邻 P 与 AfterP：先存 BeforeP=P->prior, AfterP=P->next；", "按『P⇄右邻 → AfterP⇄P → BeforeP⇄AfterP』顺序改齐 6 条指针。"],
+    lines: [
+      { c: "void SwapWithNext(DLinkNode *P) {" },
+      { c: "    DLinkNode *BeforeP = P->prior, *AfterP = P->next;" },
+      { c: "    P->next = AfterP->next;", m: "1. P 右连右邻 X", z: 1 },
+      { c: "    if (AfterP->next) AfterP->next->prior = P;", m: "2. X 左回指 P", z: 1 },
+      { c: "    AfterP->next = P;", m: "3. AfterP 右连 P", z: 1 },
+      { c: "    P->prior = AfterP;", m: "4. P 左回指 AfterP", z: 1 },
+      { c: "    BeforeP->next = AfterP;", m: "5. 左邻右连 AfterP", z: 1 },
+      { c: "    AfterP->prior = BeforeP;", m: "6. AfterP 左回指左邻", z: 1 },
+      { c: "}" }
+    ]
+  },
+  { id: "T04", cat: "链表", badge: "2025 压轴原题", title: "单链表快慢指针找倒数第 k 个结点", anim: "fast_slow", tag: "快慢指针",
+    qids: ["2025.3.0"],
+    mantra: "fast 先走 k 步判越界，再与 slow 等距滑到底",
+    steps: ["fast 与 slow 均初始化指向首元结点 L->next；", "for 循环让 fast 先走 k 步，若中途 fast==NULL 说明表长不足 k 返回 0；", "while(fast!=NULL) 两指针同步后移，结束时 slow 即倒数第 k 个。"],
+    lines: [
+      { c: "int FindKthFromEnd(LinkList L, int k) {" },
+      { c: "    if (L == NULL || k <= 0) return 0;" },
+      { c: "    LNode *fast = L->next, *slow = L->next;", m: "双指针同起点" },
+      { c: "    for (int i = 0; i < k; i++) {", m: "fast 先走 k 步拉开标尺", z: 1 },
+      { c: "        if (fast == NULL) return 0;", m: "长度不足 k 提前返回", z: 1 },
+      { c: "        fast = fast->next;" },
+      { c: "    }" },
+      { c: "    while (fast != NULL) {", m: "同步右滑直到 fast 出界", z: 1 },
+      { c: "        fast = fast->next; slow = slow->next;", z: 1 },
+      { c: "    }" },
+      { c: "    printf(\"%d\", slow->data); return 1;" },
+      { c: "}" }
+    ]
+  },
+  { id: "T05", cat: "链表", badge: "24/26 连考！", title: "有序链表归并 / 求交集（尾插正序 vs 头插逆序）", anim: "list_inter", tag: "归并",
+    qids: ["2022.3.0", "2024.0.2", "2025.0.3"],
+    mantra: "双表非空比大小，尾插保序记得 pc->next=NULL 封尾，头插自动变逆序",
+    steps: ["pa, pb 分别扫两表首元，pc=A 作结果表尾指针；", "while(pa && pb) 相等时尾插保留并推进，不等时释放较小者；", "收尾释放剩余结点，最后必须补 pc->next = NULL 封尾！"],
+    lines: [
+      { c: "void MergeIntersect(LinkList &A, LinkList &B) {" },
+      { c: "    LNode *pa = A->next, *pb = B->next, *pc = A, *tmp;" },
+      { c: "    while (pa != NULL && pb != NULL) {", m: "双表均未空（看后文收尾反推）", z: 1 },
+      { c: "        if (pa->data == pb->data) {" },
+      { c: "            pc->next = pa; pc = pa;", m: "尾插接链两连招", z: 1 },
+      { c: "            pa = pa->next; tmp = pb; pb = pb->next; free(tmp);" },
+      { c: "        } else if (pa->data < pb->data) {" },
+      { c: "            tmp = pa; pa = pa->next; free(tmp);" },
+      { c: "        } else { tmp = pb; pb = pb->next; free(tmp); }" },
+      { c: "    }" },
+      { c: "    while (pa) { tmp = pa; pa = pa->next; free(tmp); }" },
+      { c: "    while (pb) { tmp = pb; pb = pb->next; free(tmp); }" },
+      { c: "    pc->next = NULL; free(B);", m: "致命考点：尾插结束必封 NULL！", z: 1 },
+      { c: "}" }
+    ]
+  },
+  { id: "T06", cat: "栈与队列", badge: "2027 押题重点", title: "顺序循环队列入队 / 出队 / 判空满", anim: "", tag: "循环队列/共享空间",
+    qids: ["2019.1.10"],
+    mantra: "判空 front==rear，判满 (rear+1)%MaxSize==front，进出全靠 +1 取模",
+    steps: ["约定牺牲 1 个单元：front 指队头，rear 指队尾后一空位；", "入队先判 (rear+1)%MaxSize == front，存入 data[rear] 后 rear=(rear+1)%MaxSize；", "出队先判 front == rear，取出 data[front] 后 front=(front+1)%MaxSize。"],
+    lines: [
+      { c: "bool EnQueue(SqQueue &Q, ElemType x) {" },
+      { c: "    if ((Q.rear + 1) % MaxSize == Q.front) return false;", m: "牺牲1格判队满", z: 1 },
+      { c: "    Q.data[Q.rear] = x;" },
+      { c: "    Q.rear = (Q.rear + 1) % MaxSize;", m: "尾指针加1取模转圈", z: 1 },
+      { c: "    return true;" },
+      { c: "}" },
+      { c: "bool DeQueue(SqQueue &Q, ElemType &x) {" },
+      { c: "    if (Q.rear == Q.front) return false;", m: "判队空", z: 1 },
+      { c: "    x = Q.data[Q.front];" },
+      { c: "    Q.front = (Q.front + 1) % MaxSize;", m: "头指针加1取模", z: 1 },
+      { c: "    return true;" },
+      { c: "}" }
+    ]
+  },
+  { id: "T07", cat: "栈与队列", badge: "2025 真题原题", title: "循环单链表队列（仅设尾指针 rear）", anim: "", tag: "链式队列",
+    qids: ["2025.0.2"],
+    mantra: "rear->next 就是队首！入队先连队首再改尾，单元素出队必把 rear 置 NULL",
+    steps: ["空队入队：Q->rear = p; p->next = p 自成环；", "非空入队：p->next = Q->rear->next 连队首，Q->rear->next = p; Q->rear = p；", "出队取 p = Q->rear->next：若 Q->rear == p（仅1个结点）则 Q->rear = NULL。"],
+    lines: [
+      { c: "void EnQueue(LinkQueue *Q, LinkNode *p) {" },
+      { c: "    if (Q->rear == NULL) { Q->rear = p; p->next = p; }" },
+      { c: "    else {" },
+      { c: "        p->next = Q->rear->next;", m: "先让新尾连回原队首！", z: 1 },
+      { c: "        Q->rear->next = p; Q->rear = p;", m: "老尾接新尾并更新 rear", z: 1 },
+      { c: "    }" },
+      { c: "}" },
+      { c: "LinkNode* DeQueue(LinkQueue *Q) {" },
+      { c: "    if (Q->rear == NULL) return NULL;" },
+      { c: "    LinkNode *p = Q->rear->next;", m: "rear->next 即队首结点", z: 1 },
+      { c: "    if (Q->rear == p) Q->rear = NULL;", m: "单结点出队后变空队！", z: 1 },
+      { c: "    else Q->rear->next = p->next;" },
+      { c: "    return p;" },
+      { c: "}" }
+    ]
+  },
+  { id: "T08", cat: "栈与队列", badge: "2026 最新真题", title: "共享栈 Push/Pop & 栈操作序列合法判定", anim: "tw_stack", tag: "栈模拟",
+    qids: ["2019.2.2", "2020.2.0", "2021.2.0"],
+    mantra: "共享栈紧挨即满 top0+1==top1；入栈前置 ++/--，出栈后置 --/++；判 I/O 序列中途不小于 0 且终归 0",
+    steps: ["共享栈判满：S.top[0] + 1 == S.top[1]；入栈 ++top[0] / --top[1]，出栈 top[0]-- / top[1]++；", "判 I/O 序列合法：设 cnt=0，遇 I 加 1，遇 O 减 1，一旦 cnt<0 立即返 false；", "扫描结束返回 cnt == 0（终态栈必须为空）。"],
+    lines: [
+      { c: "bool JudgeIO(char A[]) {" },
+      { c: "    int cnt = 0;", m: "记录当前栈中元素个数" },
+      { c: "    for (int i = 0; A[i] != '\\0'; i++) {" },
+      { c: "        if (A[i] == 'I') cnt++;" },
+      { c: "        else if (A[i] == 'O') {" },
+      { c: "            cnt--;", m: "出栈减 1" },
+      { c: "            if (cnt < 0) return false;", m: "空栈下溢立即非法！", z: 1 },
+      { c: "        }" },
+      { c: "    }" },
+      { c: "    return cnt == 0;", m: "结束时栈必须恰好排空！", z: 1 },
+      { c: "}" }
+    ]
+  }
+];
+
+/* ================= 模块 ③：16 套必背母题挖空背诵器（Part B: T09-T16） ================= */
+const RECITE_TPLS_B = [
+  { id: "T09", cat: "树与二叉树", badge: "14/17/26 三考！", title: "后序递归判平衡二叉树 AVL（顺带求树高）", anim: "tree_avl", tag: "平衡因子",
+    qids: ["2014.3.0", "2017.3.1", "2025.3.1"],
+    mantra: "空树高 0 返 true，左右递归拿 hl/hr，差值绝对值 <=1 更新 max+1",
+    steps: ["递归出口：T==NULL 时置 depth=0 并返回 true；", "后序先递归查左子树得 hl、查右子树得 hr，任一不平衡直接返 false；", "判 |hl - hr| <= 1：满足则置 depth = max(hl,hr)+1 返 true，否则返 false。"],
+    lines: [
+      { c: "bool isBalanced(BiTree T, int &depth) {" },
+      { c: "    if (T == NULL) { depth = 0; return true; }", m: "空树高度为0且平衡", z: 1 },
+      { c: "    int hl, hr;" },
+      { c: "    if (!isBalanced(T->lchild, hl) || !isBalanced(T->rchild, hr))", m: "左右子树须均平衡", z: 1 },
+      { c: "        return false;" },
+      { c: "    if (hl - hr > 1 || hr - hl > 1) return false;", m: "平衡因子绝对值不得超1", z: 1 },
+      { c: "    depth = (hl > hr ? hl : hr) + 1;", m: "向上汇报当前子树高度", z: 1 },
+      { c: "    return true;" },
+      { c: "}" }
+    ]
+  },
+  { id: "T10", cat: "树与二叉树", badge: "15/24 大题 + 27 押题", title: "中序递归判二叉排序树 BST（维护前驱 pre）", anim: "", tag: "中序判 BST",
+    qids: ["2015.3.1", "2016.3.1", "2022.2.0", "2024.3.0"],
+    mantra: "BST 充要条件是中序严格递增！左递归 → 比 T->data <= pre → 更新 pre → 右递归",
+    steps: ["设全局或引用变量 pre = INT_MIN 记录中序前驱值；", "递归判左子树，若为 false 直接返回 false；", "若当前 T->data <= pre 则违反严格递增返回 false，否则更新 pre = T->data 并递归右子树。"],
+    lines: [
+      { c: "int pre = -32768; // 记录中序前驱关键字" },
+      { c: "bool isBST(BiTree T) {" },
+      { c: "    if (T == NULL) return true;", m: "空树是 BST" },
+      { c: "    if (!isBST(T->lchild)) return false;", m: "1. 左：先查左子树", z: 1 },
+      { c: "    if (T->data <= pre) return false;", m: "2. 根：不递增即非 BST！", z: 1 },
+      { c: "    pre = T->data;", m: "关键：立刻更新前驱值！", z: 1 },
+      { c: "    return isBST(T->rchild);", m: "3. 右：再查右子树", z: 1 },
+      { c: "}" }
+    ]
+  },
+  { id: "T11", cat: "树与二叉树", badge: "13/18/19/24 四考", title: "二叉树递归统计叶子数 / 交换左右子树 / 最长路径", anim: "", tag: "叶子/结点计数",
+    qids: ["2013.3.0", "2018.3.0", "2019.2.1", "2024.0.4", "2025.3.1"],
+    mantra: "空树返 0，无左无右是叶子返 1，否则返回左叶数 + 右叶数",
+    steps: ["统计叶子：T==NULL 返 0；!T->lchild && !T->rchild 返 1；否则返 Leaf(左)+Leaf(右)；", "BST 镜像变降序（2013.3.0）：递归交换每个结点的 lchild 与 rchild 指针；", "根到叶最长路径（2025.3.1）：用 path[len] 记录当前栈路径，遇叶子比 maxLen 更新最优数组。"],
+    lines: [
+      { c: "int LeafCount(BiTree T) {" },
+      { c: "    if (T == NULL) return 0;", m: "空结点返回 0", z: 1 },
+      { c: "    if (T->lchild == NULL && T->rchild == NULL)", m: "左右均空即为叶子", z: 1 },
+      { c: "        return 1;" },
+      { c: "    return LeafCount(T->lchild) + LeafCount(T->rchild);", m: "分治汇总左右叶子数", z: 1 },
+      { c: "}" }
+    ]
+  },
+  { id: "T12", cat: "树与二叉树", badge: "2024 压轴原题", title: "二叉树按层遍历（求每层结点数与繁杂度）", anim: "", tag: "层序遍历",
+    qids: ["2024.3.2"],
+    mantra: "队列装结点，内层 for 循环锁死本层长度 size = rear - front，逐层累加",
+    steps: ["用数组模拟队列 Q[MaxSize]，根入队，level = 1；", "外层 while(front < rear) 每次先算本层结点数 size = rear - front，累加 level * size；", "内层循环 size 次弹出本层结点并将其非空左右孩子入队，结束后 level++。"],
+    lines: [
+      { c: "int Complexity(BiTree root) {" },
+      { c: "    if (root == NULL) return 0;" },
+      { c: "    BiTree Q[1000]; int front = 0, rear = 0, level = 1, ans = 0;" },
+      { c: "    Q[rear++] = root;", m: "根结点入队" },
+      { c: "    while (front < rear) {" },
+      { c: "        int size = rear - front;", m: "锁死当前层的结点个数！", z: 1 },
+      { c: "        ans += level * size;", m: "累加：层号 × 该层结点数", z: 1 },
+      { c: "        for (int i = 0; i < size; i++) {" },
+      { c: "            BiTree p = Q[front++];" },
+      { c: "            if (p->lchild) Q[rear++] = p->lchild;", z: 1 },
+      { c: "            if (p->rchild) Q[rear++] = p->rchild;" },
+      { c: "        }" },
+      { c: "        level++;" },
+      { c: "    }" },
+      { c: "    return ans;" },
+      { c: "}" }
+    ]
+  },
+  { id: "T13", cat: "图", badge: "24/25/26 三连考！", title: "邻接表 DFS 遍历 & 长度为 k 简单路径回溯", anim: "", tag: "路径回溯",
+    qids: ["2024.3.1", "2025.3.2"],
+    mantra: "进门标 visited=1，扫 firstarc->nextarc，简单路径死路退回必写 visited[u]=0 还原现场！",
+    steps: ["命中终点判定：u == j && k == 0 时找到合法路径返回 true；若 k <= 0 返回 false；", "标记 visited[u] = 1，遍历 u 的所有未访问邻接点 w，递归 ExistPath(G, w, j, k-1)；", "若所有分支均未走通，返回 false 前必须执行 visited[u] = 0 回溯解锁！"],
+    lines: [
+      { c: "bool ExistPathLenK(ALGraph G, int u, int j, int k) {" },
+      { c: "    if (u == j && k == 0) return true;", m: "走到终点且步数恰为 k", z: 1 },
+      { c: "    if (k <= 0) return false;" },
+      { c: "    visited[u] = 1;", m: "进点加锁防成环", z: 1 },
+      { c: "    for (ArcNode *p = G.vertices[u].firstarc; p != NULL; p = p->nextarc) {", z: 1 },
+      { c: "        int w = p->adjvex;" },
+      { c: "        if (!visited[w] && ExistPathLenK(G, w, j, k - 1))", m: "剩余步数 k-1 递归", z: 1 },
+      { c: "            return true;" },
+      { c: "    }" },
+      { c: "    visited[u] = 0;", m: "灵魂回溯：退出前解锁允许别的路径经过 u！", z: 1 },
+      { c: "    return false;" },
+      { c: "}" }
+    ]
+  },
+  { id: "T14", cat: "图", badge: "22/23 大题 + 27 押题王", title: "邻接表 BFS 广度优先遍历 & 最短距离", anim: "graph_bfs", tag: "BFS",
+    qids: ["2022.3.1", "2023.3.1"],
+    mantra: "入队同时标 visited=true、dist[w]=dist[u]+1，绝不等出队才标！",
+    steps: ["初始化 visited[]=false, dist[]=-1；起点置 visited[s]=true, dist[s]=0 并入队；", "while 队列非空弹出 u，for 扫 G.vertices[u].firstarc 链表；", "遇 !visited[w] 立刻置 visited[w]=true、dist[w]=dist[u]+1 并入队。"],
+    lines: [
+      { c: "void BFS_MinDist(ALGraph G, int s, int dist[]) {" },
+      { c: "    for (int i = 0; i < G.vexnum; i++) { visited[i] = false; dist[i] = -1; }" },
+      { c: "    int Q[MaxVertexNum], front = 0, rear = 0;" },
+      { c: "    visited[s] = true; dist[s] = 0; Q[rear++] = s;", m: "起点标记并入队", z: 1 },
+      { c: "    while (front < rear) {" },
+      { c: "        int u = Q[front++];" },
+      { c: "        for (ArcNode *p = G.vertices[u].firstarc; p != NULL; p = p->nextarc) {", z: 1 },
+      { c: "            int w = p->adjvex;" },
+      { c: "            if (!visited[w]) {" },
+      { c: "                visited[w] = true; dist[w] = dist[u] + 1;", m: "入队时立即标记+算距离！", z: 1 },
+      { c: "                Q[rear++] = w;", z: 1 },
+      { c: "            }" },
+      { c: "        }" },
+      { c: "    }" },
+      { c: "}" }
+    ]
+  },
+  { id: "T15", cat: "图", badge: "2024 真题原题", title: "邻接表拓扑排序（入度数组 + 栈判有向环）", anim: "", tag: "入度表+栈",
+    qids: ["2024.0.3"],
+    mantra: "入度 0 全入栈 → 弹栈计数 count++ → 邻居 --indegree 归 0 再入栈 → count < vexnum 有环",
+    steps: ["扫所有顶点把 indegree[i]==0 者压入栈 S，初始化输出计数 count=0；", "栈非空时 Pop(S, i)，count++，扫 i 的所有出边邻居 v；", "若 --indegree[v] == 0 则 Push(S, v)；最终返回 count == G.vexnum。"],
+    lines: [
+      { c: "bool TopologicalSort(ALGraph G, int indegree[]) {" },
+      { c: "    InitStack(S);" },
+      { c: "    for (int i = 0; i < G.vexnum; i++)" },
+      { c: "        if (indegree[i] == 0) Push(S, i);", m: "初始入度0顶点全入栈", z: 1 },
+      { c: "    int count = 0;" },
+      { c: "    while (!IsEmpty(S)) {", m: "栈非空持续摘点", z: 1 },
+      { c: "        int i; Pop(S, i); count++;", z: 1 },
+      { c: "        for (ArcNode *p = G.vertices[i].firstarc; p != NULL; p = p->nextarc) {", z: 1 },
+      { c: "            int v = p->adjvex;" },
+      { c: "            if (--indegree[v] == 0) Push(S, v);", m: "入度减为0立刻入栈", z: 1 },
+      { c: "        }" },
+      { c: "    }" },
+      { c: "    return count == G.vexnum;", m: "顶点数不够说明存在有向环！", z: 1 },
+      { c: "}" }
+    ]
+  },
+  { id: "T16", cat: "查找与排序", badge: "数组大题通杀", title: "首尾双指针划分 / 三次逆置循环右移 / 快排划分", anim: "qsort_part", tag: "首尾双指针",
+    qids: ["2013.3.1", "2015.3.0", "2016.3.0", "2019.3.1", "2021.3.0"],
+    mantra: "循环右移 k 位 = 前 n-k 逆置 + 后 k 逆置 + 整体逆置；快排划分 = 挖左坑→右找小→左找大→归位",
+    steps: ["数组原地逆置函数 Rev(A, l, r)：while(l<r) 交换 A[l++] 与 A[r--]；", "循环右移 k 位（2016.3.0）：k %= n；调三次 Rev(0, n-k-1)、Rev(n-k, n-1)、Rev(0, n-1)；", "正负划分/快排 Partition（2015.3.0/2019.3.1）：low/high 向中间夹逼填坑，O(n) 时间、O(1) 空间。"],
+    lines: [
+      { c: "void Rev(int A[], int l, int r) {" },
+      { c: "    while (l < r) { int t = A[l]; A[l++] = A[r]; A[r--] = t; }", m: "原地O(1)逆置子区间", z: 1 },
+      { c: "}" },
+      { c: "void RotateRight(int A[], int n, int k) { // 循环右移 k 位" },
+      { c: "    k %= n; if (k == 0) return;" },
+      { c: "    Rev(A, 0, n - k - 1);", m: "1. 前半段逆置", z: 1 },
+      { c: "    Rev(A, n - k, n - 1);", m: "2. 后半段逆置", z: 1 },
+      { c: "    Rev(A, 0, n - 1);", m: "3. 全数组逆置即完成右移！", z: 1 },
+      { c: "}" }
+    ]
+  }
+];
+
+/* ================= 模块 ③ 控制器 + 下方 56 道真题打卡训练场 ================= */
+const RECITE_TPLS = RECITE_TPLS_A.concat(RECITE_TPLS_B);
+const Q_TO_TPL = {};
+RECITE_TPLS.forEach(function (tp) {
+  (tp.qids || []).forEach(function (qid) { if (!Q_TO_TPL[qid]) Q_TO_TPL[qid] = tp; });
+});
+/* 按标签兜底关联母题 */
+const TAG_TO_TPL = {};
+RECITE_TPLS.forEach(function (tp) { if (tp.tag && !TAG_TO_TPL[tp.tag]) TAG_TO_TPL[tp.tag] = tp; });
+function findTplForQ(q) {
+  if (Q_TO_TPL[q.id]) return Q_TO_TPL[q.id];
+  const ts = q.tags || [];
+  for (let i = 0; i < ts.length; i++) if (TAG_TO_TPL[ts[i]]) return TAG_TO_TPL[ts[i]];
+  return null;
+}
+
+let reciteMode = "cloze", reciteCat = "全部", maskPoints = false;
+let selTags = new Set(), tagMode = "any", codeQText = "", codeType = "all", codeMast = "all", codeYearsCollapsed = false;
+
+function updateProgressUI() {
+  const tDone = RECITE_TPLS.filter(t => tplMast[t.id] === "done").length;
+  const qDone = CODEQ.filter(q => qMast[q.id] === "done").length;
+  const tTxt = $("#tplProgTxt"), tFill = $("#tplProgFill"), qTxt = $("#qProgTxt"), qFill = $("#qProgFill");
+  if (tTxt) tTxt.textContent = tDone + " / " + RECITE_TPLS.length + " 套";
+  if (tFill) tFill.style.width = Math.round(tDone / RECITE_TPLS.length * 100) + "%";
+  if (qTxt) qTxt.textContent = qDone + " / " + CODEQ.length + " 道";
+  if (qFill) qFill.style.width = Math.round(qDone / CODEQ.length * 100) + "%";
+}
+
+function renderReciteCats() {
+  const cats = ["全部", "链表", "栈与队列", "树与二叉树", "图", "查找与排序", "未背熟"];
+  const box = $("#reciteCats"); if (!box) return;
+  box.innerHTML = cats.map(function (c) {
+    const cnt = c === "全部" ? RECITE_TPLS.length
+      : c === "未背熟" ? RECITE_TPLS.filter(t => tplMast[t.id] !== "done").length
+      : RECITE_TPLS.filter(t => t.cat === c).length;
+    return '<button class="chip' + (reciteCat === c ? ' on' : '') + '" data-rc="' + escT(c) + '">' + escT(c) + ' (' + cnt + ')</button>';
+  }).join("");
+}
+
+function renderReciteList() {
+  renderReciteCats();
+  const box = $("#reciteList"); if (!box) return;
+  const list = RECITE_TPLS.filter(function (tp) {
+    if (reciteCat === "全部") return true;
+    if (reciteCat === "未背熟") return tplMast[tp.id] !== "done";
+    return tp.cat === reciteCat;
+  });
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">🎉 太棒了！该分类下的必背母题你已全部标记为「已背熟」！</div>';
+    return;
+  }
+  box.innerHTML = list.map(function (tp) {
+    const st = tplMast[tp.id] || "todo";
+    const linesHtml = tp.lines.map(function (ln, li) {
+      const cmt = ln.m ? '<span class="rc-cmt">// ' + escT(ln.m) + '</span>' : '';
+      if (reciteMode === "cloze" && ln.z) {
+        const indent = (ln.c.match(/^\s*/) || [""])[0];
+        const body = ln.c.slice(indent.length);
+        return '<div class="rc-ln is-cloze"><span class="ln-no">' + (li + 1) + '</span>' +
+          '<span class="rc-ind">' + escT(indent) + '</span>' +
+          '<button class="cloze-btn" type="button">' +
+            '<span class="cz-cover">🔒 点击翻牌默背' + (ln.m ? ' · 提示：' + escT(ln.m) : '') + '</span>' +
+            '<span class="cz-code"><code>' + codeHtml(body) + '</code>' + cmt + '</span>' +
+          '</button></div>';
+      }
+      return '<div class="rc-ln"><span class="ln-no">' + (li + 1) + '</span><code>' + codeHtml(ln.c) + '</code>' + cmt + '</div>';
+    }).join("");
+
+    const skelOpen = reciteMode === "skeleton" ? "" : " open";
+    return '<div class="rc-card st-' + st + '" id="tpl-' + tp.id + '">' +
+      '<div class="rc-head">' +
+        '<span class="rc-id">' + tp.id + ' · ' + escT(tp.cat) + '</span>' +
+        '<span class="rc-badge">' + escT(tp.badge) + '</span>' +
+        '<h4 class="rc-title">' + escT(tp.title) + '</h4>' +
+        '<div class="mast-grp" data-tid="' + tp.id + '">' +
+          '<button class="' + (st === "todo" ? "on" : "") + '" data-ms="todo">未背</button>' +
+          '<button class="fz ' + (st === "fuzzy" ? "on" : "") + '" data-ms="fuzzy">模糊</button>' +
+          '<button class="dn ' + (st === "done" ? "on" : "") + '" data-ms="done">✅ 已背熟</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rc-mantra"><b>🔑 一句口诀：</b>' + escT(tp.mantra) + '</div>' +
+      '<div class="rc-steps"><b>📝 三步默写提纲：</b><ol>' + tp.steps.map(s => '<li>' + escT(s) + '</li>').join("") + '</ol></div>' +
+      '<details class="rc-code-wrap"' + skelOpen + '>' +
+        '<summary class="rc-skel-bar">' + (reciteMode === "skeleton" ? "👀 我已在脑中/纸上默写完，点此展开标准 C 代码核对" : "💻 标准可运行 C 代码模板（点击可收起）") + '</summary>' +
+        '<div class="rc-code">' + linesHtml + '</div>' +
+      '</details>' +
+      '<div class="rc-foot">' +
+        (tp.anim ? '<button class="sp-jump rc-go-anim" data-aid="' + tp.anim + '">🎬 看分步动态图解</button>' : '') +
+        (tp.tag ? '<button class="sp-jump rc-go-tag" data-tag="' + escT(tp.tag) + '">👇 刷下方「' + escT(tp.tag) + '」真题</button>' : '') +
+        (tp.qids && tp.qids.length ? '<span class="rc-qlinks">对应真题：' + tp.qids.map(qid => '<button class="sp-jump" data-qid="' + qid + '">' + qid + '</button>').join("") + '</span>' : '') +
+      '</div></div>';
+  }).join("");
+}
+
+function openReciteById(tid) {
+  reciteCat = "全部";
+  switchCwTab("cw-recite", false);
+  renderReciteList();
+  const el = document.getElementById("tpl-" + tid);
+  if (el) {
+    el.classList.add("jump-hit");
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: "smooth" });
+    setTimeout(() => el.classList.remove("jump-hit"), 2400);
+  }
+}
+
+function jumpToCodeCard(qid) {
+  if (!document.getElementById("q-" + qid)) {
+    selTags.clear(); codeQText = ""; codeType = "all"; codeMast = "all"; codeYearsCollapsed = false;
+    const cq = $("#cQ"); if (cq) cq.value = "";
+    document.querySelectorAll("#cType .chip").forEach(x => x.classList.toggle("on", x.dataset.ct === "all"));
+    document.querySelectorAll("#cMast .chip").forEach(x => x.classList.toggle("on", x.dataset.cm === "all"));
+    const ty = $("#cToggleYears"); if (ty) ty.textContent = "折叠全部年份";
+    renderCode();
+  }
+  const card = document.getElementById("q-" + qid);
+  if (!card) return;
+  const yb = card.closest(".yearblock");
+  if (yb) yb.classList.remove("collapsed");
+  document.querySelectorAll("#codeList .qcard.jump-hit").forEach(el => el.classList.remove("jump-hit"));
+  card.classList.add("jump-hit");
+  window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 78, behavior: "smooth" });
+  setTimeout(function () { card.classList.remove("jump-hit"); }, 2600);
+}
+
+(function initReciteEvents() {
+  const rm = $("#reciteModes"), rc = $("#reciteCats"), rl = $("#reciteList");
+  if (rm) rm.addEventListener("click", function (e) {
+    const b = e.target.closest("button[data-rm]"); if (!b) return;
+    reciteMode = b.dataset.rm;
+    rm.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    renderReciteList();
+  });
+  if (rc) rc.addEventListener("click", function (e) {
+    const b = e.target.closest("button[data-rc]"); if (!b) return;
+    reciteCat = b.dataset.rc;
+    renderReciteList();
+  });
+  $("#reciteRevealAll").addEventListener("click", function () {
+    document.querySelectorAll("#reciteList .cloze-btn").forEach(b => b.classList.add("open"));
+    document.querySelectorAll("#reciteList details.rc-code-wrap").forEach(d => d.open = true);
+  });
+  $("#reciteCoverAll").addEventListener("click", function () {
+    document.querySelectorAll("#reciteList .cloze-btn").forEach(b => b.classList.remove("open"));
+    if (reciteMode === "skeleton") document.querySelectorAll("#reciteList details.rc-code-wrap").forEach(d => d.open = false);
+  });
+  if (rl) rl.addEventListener("click", function (e) {
+    const cz = e.target.closest(".cloze-btn");
+    if (cz) { cz.classList.toggle("open"); return; }
+    const mb = e.target.closest(".mast-grp button[data-ms]");
+    if (mb) {
+      const tid = mb.parentElement.dataset.tid;
+      tplMast[tid] = mb.dataset.ms;
+      saveStore(LS_TPL_KEY, tplMast);
+      updateProgressUI();
+      renderReciteList();
+      return;
+    }
+    const ga = e.target.closest(".rc-go-anim");
+    if (ga) { openAnimById(ga.dataset.aid); return; }
+    const gt = e.target.closest(".rc-go-tag");
+    if (gt) {
+      selTags.clear(); selTags.add(gt.dataset.tag);
+      renderCode();
+      const bc = $("#codeListCard");
+      if (bc) window.scrollTo({ top: bc.getBoundingClientRect().top + window.scrollY - 68, behavior: "smooth" });
+      return;
+    }
+    const jq = e.target.closest(".sp-jump[data-qid]");
+    if (jq) jumpToCodeCard(jq.dataset.qid);
+  });
+  renderReciteList();
+})();
+
+/* ================= 下方 56 道真题训练场与模块 ④ 事件绑定 ================= */
 $("#codeTotal").textContent = CODEQ.length + " 道";
 $("#plainTotal").textContent = PLAINQ.length + " 道";
 const mtEl = $("#methodTotal"); if (mtEl) mtEl.textContent = METHOD_ORDER.length;
@@ -1957,11 +3540,42 @@ $("#cType").addEventListener("click", function (e) {
   document.querySelectorAll("#cType .chip").forEach(x => x.classList.toggle("on", x.dataset.ct === codeType));
   renderCode();
 });
+const cMastEl = $("#cMast");
+if (cMastEl) {
+  cMastEl.addEventListener("click", function (e) {
+    const b = e.target.closest(".chip[data-cm]"); if (!b) return;
+    codeMast = b.dataset.cm;
+    document.querySelectorAll("#cMast .chip").forEach(x => x.classList.toggle("on", x.dataset.cm === codeMast));
+    renderCode();
+  });
+}
+const maskBtn = $("#cMaskPoints");
+if (maskBtn) {
+  maskBtn.addEventListener("click", function () {
+    maskPoints = !maskPoints;
+    this.classList.toggle("active-btn", maskPoints);
+    this.textContent = maskPoints ? "👀 显示考点提示" : "🙈 隐藏考点提示自测";
+    document.getElementById("codeList").classList.toggle("mask-points", maskPoints);
+  });
+}
 $("#cToggleYears").addEventListener("click", function () {
   codeYearsCollapsed = !codeYearsCollapsed;
   document.querySelectorAll("#codeList .yearblock").forEach(el => el.classList.toggle("collapsed", codeYearsCollapsed));
   this.textContent = codeYearsCollapsed ? "展开全部年份" : "折叠全部年份";
 });
+
+function syncCodeMastChips() {
+  const counts = { all: CODEQ.length, todo: 0, review: 0, done: 0 };
+  CODEQ.forEach(function (q) {
+    const st = qMast[q.id] || "todo";
+    counts[st] = (counts[st] || 0) + 1;
+  });
+  const labels = { all: "全部状态", todo: "待攻克", review: "⭐ 需重背", done: "✅ 已拿下" };
+  document.querySelectorAll("#cMast .chip[data-cm]").forEach(function (b) {
+    const k = b.dataset.cm;
+    b.textContent = labels[k] + " (" + counts[k] + ")";
+  });
+}
 
 function codeBarHtml(rows) {
   const tagN = new Set(rows.flatMap(r => r.tags || [])).size;
@@ -1973,10 +3587,14 @@ function codeBarHtml(rows) {
 }
 
 function renderCode() {
+  updateProgressUI();
+  syncCodeMastChips();
   document.querySelectorAll("#tagIndex .tagbtn").forEach(b => b.classList.toggle("on", selTags.has(b.dataset.tag)));
   const kw = codeQText.toLowerCase();
   const rows = CODEQ.filter(function (q) {
     if (codeType !== "all" && classifyCodeSec(q.sec) !== codeType) return false;
+    const mst = qMast[q.id] || "todo";
+    if (codeMast !== "all" && mst !== codeMast) return false;
     if (selTags.size) {
       const t = q.tags || [];
       const ok = tagMode === "any" ? [...selTags].some(x => t.indexOf(x) >= 0) : [...selTags].every(x => t.indexOf(x) >= 0);
@@ -1990,23 +3608,24 @@ function renderCode() {
   }).sort((a, b) => (b.year - a.year) || a.id.localeCompare(b.id));
 
   $("#codeBar").innerHTML = codeBarHtml(rows);
-  const hasFilter = selTags.size > 0 || codeType !== "all" || !!codeQText;
+  const hasFilter = selTags.size > 0 || codeType !== "all" || codeMast !== "all" || !!codeQText;
   $("#codeFiles").innerHTML = hasFilter
     ? (selTags.size ? "已选标签：<span class='cur'>" + [...selTags].map(escT).join(" ＋ ") + "</span>" : "") +
       (selTags.size ? '<button class="btn sm-btn" id="tagModeBtn">' + (tagMode === "any" ? "满足任一标签" : "必须全部满足") + "</button>" : "") +
       '<button class="btn sm-btn" id="tagClearBtn">清除筛选</button>'
-    : '<span style="color:var(--ink3)">未选条件：显示全部 ' + CODEQ.length + ' 道代码题。点击上方知识点标签或输入关键词开始筛选。</span>';
+    : '<span style="color:var(--ink3)">未选条件：显示全部 ' + CODEQ.length + ' 道代码题。点击上方知识点标签、熟练度或输入关键词开始筛选。</span>';
   const mb = $("#tagModeBtn"), cb = $("#tagClearBtn");
   if (mb) mb.addEventListener("click", function () { tagMode = tagMode === "any" ? "all" : "any"; renderCode(); });
   if (cb) cb.addEventListener("click", function () {
-    selTags.clear(); codeQText = ""; codeType = "all";
+    selTags.clear(); codeQText = ""; codeType = "all"; codeMast = "all";
     $("#cQ").value = "";
     document.querySelectorAll("#cType .chip").forEach(x => x.classList.toggle("on", x.dataset.ct === "all"));
+    document.querySelectorAll("#cMast .chip").forEach(x => x.classList.toggle("on", x.dataset.cm === "all"));
     renderCode();
   });
 
   if (!rows.length) {
-    $("#codeList").innerHTML = '<div class="empty">没有同时满足这些条件的代码题，试试放宽标签或清空搜索词</div>';
+    $("#codeList").innerHTML = '<div class="empty">没有同时满足这些条件的代码题，试试放宽筛选或清空搜索词</div>';
     return;
   }
   const byYear = {};
@@ -2026,10 +3645,17 @@ function renderCode() {
 function codeCard(q) {
   const sc = pullScore(q.stem !== undefined && q.stem !== "" ? q.stem : q.text);
   const no = q.id.split(".")[2] * 1 + 1;
-  let h = '<div class="qcard code" id="q-' + q.id + '">';
+  const mst = qMast[q.id] || "todo";
+  const tpl = findTplForQ(q);
+  let h = '<div class="qcard code qst-' + mst + '" id="q-' + q.id + '">';
   h += '<div class="qhead"><span class="qid">' + q.year + " · " + escT(SECSHORT(q.sec)) + " 第 " + no + " 题</span>" +
     (sc.score ? '<span class="qtag score">' + escT(sc.score) + "</span>" : "") +
-    '<span class="qtag ch" style="background:' + (CH_COLOR[q.ch] || "#8d99b0") + '1a;color:' + (CH_COLOR[q.ch] || "#8d99b0") + '">' + escT(q.ch) + "</span></div>";
+    '<span class="qtag ch" style="background:' + (CH_COLOR[q.ch] || "#8d99b0") + '1a;color:' + (CH_COLOR[q.ch] || "#8d99b0") + '">' + escT(q.ch) + "</span>" +
+    '<div class="q-mast" data-qid="' + q.id + '">' +
+      '<button class="' + (mst === "todo" ? "on" : "") + '" data-qm="todo">待刷</button>' +
+      '<button class="rv ' + (mst === "review" ? "on" : "") + '" data-qm="review">⭐重背</button>' +
+      '<button class="dn ' + (mst === "done" ? "on" : "") + '" data-qm="done">✅拿下</button>' +
+    '</div></div>';
   if (sc.rest.trim()) h += '<div class="qstem">' + stemHtml(sc.rest) + "</div>";
   if (q.code) {
     const ckName = { full: "完整代码", blank: "待补全代码", struct: "类型/结点定义" }[q.ck] || "";
@@ -2039,9 +3665,15 @@ function codeCard(q) {
       '<pre class="code"><code>' + codeHtml(q.code) + "</code></pre>" +
       (q.cn ? '<div class="codenote">' + escT(q.cn) + "</div>" : "") + "</div>";
   } else if (q.cn) {
-    h += '<div class="qpoint">' + escT(q.cn) + "</div>";
+    h += '<div class="qpoint cn-only">' + escT(q.cn) + "</div>";
   }
-  if (q.points) h += '<div class="qpoint"><b>考点</b>' + escT(q.points) + "</div>";
+  if (q.points) h += '<div class="qpoint maskable"><b>考点与破题</b><span class="qp-txt">' + escT(q.points) + "</span><span class=\"qp-mask-tip\">🔒 已遮住考点提示，点击此条临时偷看</span></div>";
+  if (tpl) {
+    h += '<div class="qbridge"><span class="qb-lbl">🔗 助背联动：</span>' +
+      '<button class="sp-jump qb-tpl" data-tid="' + tpl.id + '">🧠 背对应母题 ' + tpl.id + ' · ' + escT(tpl.title) + '</button>' +
+      (tpl.anim ? '<button class="sp-jump qb-anim" data-aid="' + tpl.anim + '">🎬 看动态指针图解</button>' : '') +
+      '</div>';
+  }
   if ((q.tags || []).length) {
     h += '<div class="qfoot"><span class="klabel">必备知识</span>' +
       q.tags.map(t => '<button class="tagbtn sm' + (selTags.has(t) ? " on" : "") + '" data-tag="' + escT(t) + '">' + escT(t) + "</button>").join("") + "</div>";
@@ -2049,18 +3681,32 @@ function codeCard(q) {
   return h + "</div>";
 }
 
-/* 卡片内的标签点击筛选 + 年份标题点击折叠展开 */
 $("#codeList").addEventListener("click", function (e) {
   const yt = e.target.closest(".ytitle");
   if (yt) { yt.parentElement.classList.toggle("collapsed"); return; }
+  const qmb = e.target.closest(".q-mast button[data-qm]");
+  if (qmb) {
+    const qid = qmb.parentElement.dataset.qid;
+    qMast[qid] = qmb.dataset.qm;
+    saveStore(LS_Q_KEY, qMast);
+    renderCode();
+    return;
+  }
+  const mp = e.target.closest(".qpoint.maskable");
+  if (mp && maskPoints) { mp.classList.toggle("peek"); return; }
+  const qt = e.target.closest(".qb-tpl");
+  if (qt) { openReciteById(qt.dataset.tid); return; }
+  const qa = e.target.closest(".qb-anim");
+  if (qa) { openAnimById(qa.dataset.aid); return; }
   const b = e.target.closest(".tagbtn"); if (!b) return;
   const t = b.dataset.tag;
   if (selTags.has(t)) selTags.delete(t); else selTags.add(t);
   renderCode();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const bc = $("#codeBankCard");
+  if (bc) window.scrollTo({ top: bc.getBoundingClientRect().top + window.scrollY - 68, behavior: "smooth" });
 });
 
-/* ---------- 20 天冲刺攻略：内部 Tab 切换 + 一键定位原题卡片 ---------- */
+/* 模块 ④（20 天冲刺攻略）内部 Tab 与题号跳转 */
 (function () {
   const spTabs = $("#spTabs");
   if (spTabs) {
@@ -2074,26 +3720,12 @@ $("#codeList").addEventListener("click", function (e) {
   const spRoot = $("#codeSprint");
   if (spRoot) {
     spRoot.addEventListener("click", function (e) {
-      const j = e.target.closest(".sp-jump[data-qid]"); if (!j) return;
-      const qid = j.dataset.qid;
-      if (!document.getElementById("q-" + qid)) {
-        selTags.clear(); codeQText = ""; codeType = "all"; codeYearsCollapsed = false;
-        const cq = $("#cQ"); if (cq) cq.value = "";
-        document.querySelectorAll("#cType .chip").forEach(x => x.classList.toggle("on", x.dataset.ct === "all"));
-        const ty = $("#cToggleYears"); if (ty) ty.textContent = "折叠全部年份";
-        renderCode();
-      }
-      const card = document.getElementById("q-" + qid);
-      if (!card) return;
-      const yb = card.closest(".yearblock");
-      if (yb) yb.classList.remove("collapsed");
-      document.querySelectorAll("#codeList .qcard.jump-hit").forEach(el => el.classList.remove("jump-hit"));
-      card.classList.add("jump-hit");
-      window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 78, behavior: "smooth" });
-      setTimeout(function () { card.classList.remove("jump-hit"); }, 2600);
+      const j = e.target.closest(".sp-jump[data-qid]");
+      if (j) jumpToCodeCard(j.dataset.qid);
     });
   }
 })();
+
 
 /* ================= 普通题视图 ================= */
 let selMethod = null, plainQ = "", allNotesOpen = false, allSubsOpen = false;

@@ -849,6 +849,83 @@ details.rc-code-wrap{border-radius:10px;overflow:hidden;background:#1b2437}
   .q-mast{margin-left:0}
 }
 
+/* ==================================================================
+   v6 减法精简：清爽主次层级、无嵌套折栏与 5 套极速伪代码样式
+   ================================================================== */
+.cw-shell-card{padding:15px 18px 14px;border:1px solid #d4e1fb;background:#fff}
+.cw-topstrip{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.cw-top-left{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.cw-top-title{margin:0;font-size:17px;font-weight:800;color:#172b69}
+.cw-top-sub{font-size:12.5px;color:var(--ink2)}
+.cw-mini-progs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cw-mp{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);background:#f6f9ff;
+  border:1px solid #dde7fb;border-radius:9px;padding:4px 10px}
+.cw-mp b{color:var(--brand-d);font-size:12.2px}
+.cw-mp .cw-prog-bar{width:54px;height:6px}
+.cw-nav{margin-bottom:0;background:#f1f5fd;border:1px solid #e1e9fa}
+.cw-step-dot{flex:0 0 24px;height:24px;line-height:24px;text-align:center;border-radius:50%;font-size:12.5px;
+  font-weight:800;background:#dde6f9;color:var(--brand-d);transition:.15s}
+.cw-nav button.on .cw-step-dot{background:var(--brand);color:#fff}
+
+/* 视图 ① 顶部主/辅切换胶囊 + 5 套极速伪代码 */
+.rc-top-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;padding:5px;
+  background:#f1f5fd;border-radius:11px;border:1px solid #e1e9fa}
+.rc-top-switch button{border:0;background:transparent;padding:9px 12px;border-radius:8px;font-size:13.2px;
+  font-weight:700;color:var(--ink2);font-family:inherit;cursor:pointer;transition:.15s}
+.rc-top-switch button.on{background:#fff;color:var(--brand-d);box-shadow:0 2px 6px rgba(25,45,110,.09)}
+.rc-subpane{display:none;animation:cwFade .2s ease-out}.rc-subpane.on{display:block}
+.ps-banner{font-size:13px;line-height:1.7;color:#1e3a8a;background:#f4f8ff;border:1px solid #cfe0ff;
+  border-radius:11px;padding:11px 14px;margin-bottom:13px}
+.ps-rules{display:flex;flex-direction:column;gap:5px;margin-top:7px;font-size:12.6px;color:var(--ink)}
+.ps-rules code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.8px;
+  background:#e6eeff;color:#1e3fb5;padding:1px 5px;border-radius:4px}
+.ps-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.ps-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;padding:12px 14px;background:#fff}
+.ps-card pre.sp-mini-code{max-width:100%;overflow-x:auto;box-sizing:border-box}
+.anim-workbench>div,.wk-fold,.wk-fold-body,.ptr-lab{min-width:0;max-width:100%}
+.ptr-stage,.anim-canvas,.anim-code-box{max-width:100%;overflow-x:auto;box-sizing:border-box}
+.ps-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.ps-head h4{margin:0;font-size:14.2px;font-weight:800;color:var(--ink)}
+.ps-tip{font-size:12.5px;color:var(--ink2);margin-bottom:8px;line-height:1.6}
+.ps-tip code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.8px;
+  background:#eef3fc;color:#1e3fb5;padding:1px 5px;border-radius:4px}
+
+/* 清晰单层区头 & 折叠折栏（替代二级嵌套 Tab） */
+.sec-bar{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sec-h{margin:0;font-size:15.5px;font-weight:800;color:var(--ink)}
+.sec-sub{font-size:12.4px;color:var(--ink3)}
+.wk-folds-card,.sp-folds-card{display:flex;flex-direction:column;gap:9px}
+details.wk-fold,details.tag-fold{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+details.wk-fold>summary,details.tag-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;
+  gap:8px;flex-wrap:wrap;padding:11px 14px;font-size:13.4px;color:var(--ink);user-select:none;background:#fafcff}
+details.wk-fold>summary::-webkit-details-marker,details.tag-fold>summary::-webkit-details-marker{display:none}
+details.wk-fold>summary::before,details.tag-fold>summary::before{content:"▸";font-size:11px;color:var(--brand);
+  transition:.15s;display:inline-block}
+details.wk-fold[open]>summary::before,details.tag-fold[open]>summary::before{transform:rotate(90deg)}
+details.wk-fold[open]>summary,details.tag-fold[open]>summary{border-bottom:1px dashed var(--line);background:#f3f7ff;color:var(--brand-d)}
+details.wk-fold>summary i{font-style:normal;font-size:11.8px;color:var(--ink3);margin-left:auto}
+.wk-fold-body{padding:13px 14px 14px}
+details.tag-fold{margin-top:10px}
+details.tag-fold>summary{font-size:12.8px;font-weight:700;padding:9px 12px}
+details.tag-fold #tagIndex{padding:10px 12px 6px}
+
+@media(max-width:900px){
+  .cw-shell-card{padding:11px 11px 10px}
+  .cw-topstrip{gap:8px;margin-bottom:9px}
+  .cw-top-title{font-size:15.5px}
+  .cw-top-sub{display:none}
+  .cw-mini-progs{width:100%;gap:6px}
+  .cw-mp{flex:1 1 calc(50% - 4px);justify-content:space-between;padding:4px 8px}
+  .cw-mp .cw-prog-bar{width:38px}
+  .cw-step-dot{flex:0 0 20px;height:20px;line-height:20px;font-size:11px}
+  .rc-top-switch{grid-template-columns:1fr;gap:5px}
+  .rc-top-switch button{font-size:12.5px;padding:8px 10px}
+  details.wk-fold>summary{padding:10px 11px;font-size:12.8px}
+  details.wk-fold>summary i{display:none}
+  .wk-fold-body{padding:10px 10px 12px}
+  .ps-card{padding:10px 11px}
+}
+
 </style>
 </head>
 <body>
@@ -903,62 +980,223 @@ details.rc-code-wrap{border-radius:10px;overflow:hidden;background:#1b2437}
     <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
   </section>
 
-<!-- ============ 代码题（全流程复习 + 动画图解 + 挖空背诵 + 真题打卡） ============ -->
+<!-- ============ 代码题（主次分明 · 四大专注视图） ============ -->
   <section class="panel on" id="p-code">
-    <!-- 顶部全流程学习与背诵工作台 -->
-    <div class="card cw-studio-card" id="cwStudioCard">
-      <details class="cw-studio" id="cwStudioWrap" open>
-        <summary class="cw-hero">
-          <div class="cw-hero-main">
-            <div class="cw-badges">
-              <span class="cw-pill hot">零基础捡起代码</span>
-              <span class="cw-pill anim">交互动画图解</span>
-              <span class="cw-pill memo">挖空默写神器</span>
-            </div>
-            <h2 class="cw-title">802 代码题 · 完整复习与辅助背诵工作台</h2>
-            <p class="cw-sub">好久没碰代码忘光了？按 <b>① 语法唤醒 → ② 看指针/递归动画 → ③ 挖空背熟 16 套母题 → ④ 刷 56 道真题打卡</b> 顺序推进，考前快速找回手感并背牢全部核心模板。</p>
-          </div>
-          <div class="cw-progress-box" id="cwProgressBox">
-            <div class="cw-prog-item">
-              <div class="cw-prog-lbl"><span>🧠 必背母题掌握</span><b id="tplProgTxt">0 / 16 套</b></div>
-              <div class="cw-prog-bar"><i id="tplProgFill" style="width:0%"></i></div>
-            </div>
-            <div class="cw-prog-item">
-              <div class="cw-prog-lbl"><span>✅ 历年真题攻克</span><b id="qProgTxt">0 / 56 道</b></div>
-              <div class="cw-prog-bar ok"><i id="qProgFill" style="width:0%"></i></div>
-            </div>
-            <span class="cw-fold-hint">点击收起 / 展开工作台</span>
-          </div>
-        </summary>
+    <!-- 顶部极简状态条 + 四大专注视图导航（单层，无嵌套混乱） -->
+    <div class="card cw-shell-card" id="cwStudioCard">
+      <div class="cw-topstrip">
+        <div class="cw-top-left">
+          <h2 class="cw-top-title">代码题主攻工作台</h2>
+          <span class="cw-top-sub">推荐路线：<b>① 背母题与伪代码</b> → 卡壳看 <b>② 动画与语法</b> → <b>③ 押题</b> → <b>④ 刷真题打卡</b></span>
+        </div>
+        <div class="cw-mini-progs">
+          <div class="cw-mp"><span>母题</span><b id="tplProgTxt">0 / 17 套</b><div class="cw-prog-bar"><i id="tplProgFill" style="width:0%"></i></div></div>
+          <div class="cw-mp"><span>真题</span><b id="qProgTxt">0 / 56 道</b><div class="cw-prog-bar ok"><i id="qProgFill" style="width:0%"></i></div></div>
+        </div>
+      </div>
 
-        <div class="cw-body">
-          <!-- 四大核心工作台切换栏 -->
-          <div class="cw-nav" id="cwNav">
-            <button class="on" data-cw="cw-wakeup">
-              <span class="cw-ic">🔋</span>
-              <span><b>① 语法与结构体唤醒</b><i>忘光 C 指针/结构体先看这</i></span>
-            </button>
-            <button data-cw="cw-anim">
-              <span class="cw-ic">🎬</span>
-              <span><b>② 8 大算法动画演练</b><i>指针改链·递归栈·BFS 分步动图</i></span>
-            </button>
-            <button data-cw="cw-recite">
-              <span class="cw-ic">🧠</span>
-              <span><b>③ 16 套母题挖空背诵</b><i>点击翻牌默背 · 填空大题通杀</i></span>
-            </button>
-            <button data-cw="cw-sprint">
-              <span class="cw-ic">🔥</span>
-              <span><b>④ 应试偷分与 26/27 押题</b><i>2026 真题拆解 · 5 步抢分攻略</i></span>
-            </button>
-          </div>
+      <div class="cw-nav" id="cwNav">
+        <button class="on" data-cw="cw-recite">
+          <span class="cw-step-dot">1</span>
+          <span><b>背母题 &amp; 伪代码</b><i>主攻核心 · 17 套模板 + 5 套救命壳</i></span>
+        </button>
+        <button data-cw="cw-learn">
+          <span class="cw-step-dot">2</span>
+          <span><b>动画 &amp; 语法急救</b><i>忘光补底 · 8 大动图 + 指针/结构体</i></span>
+        </button>
+        <button data-cw="cw-sprint">
+          <span class="cw-step-dot">3</span>
+          <span><b>26真题 &amp; 27押题</b><i>填空冲刺 · 11 题拆解 + 6 大押题</i></span>
+        </button>
+        <button data-cw="cw-bank">
+          <span class="cw-step-dot">4</span>
+          <span><b>56道真题刷题场</b><i>实战打卡 · 熟练度与知识点筛选</i></span>
+        </button>
+      </div>
+    </div>
 
-          <!-- ==================== 模块 ①：零基础语法与结构体唤醒 ==================== -->
-          <div class="cw-pane on" id="cw-wakeup">
-            <div class="wk-intro">
-              <b>💡 30 分钟代码急救指南：</b>考研数据结构代码题<b>只用到了 C 语言最核心的 5% 语法</b>（指针、结构体、数组、循环、递归）。把下面这页过一遍，所有代码立刻就能看懂！
+    <!-- ==================== 视图 ①（默认主攻）：背母题 & 极速伪代码 ==================== -->
+    <div class="cw-pane on" id="cw-recite">
+      <div class="card">
+        <div class="rc-top-switch" id="rcSubNav">
+          <button class="on" data-rsub="rcSubTpl">🧠 17 套必背 C 模板（挖空翻牌 · 填空大题通杀）</button>
+          <button data-rsub="rcSubPseudo">⚡ 时间不够救命 · 5 套极速伪代码万能壳</button>
+        </div>
+
+        <div id="rcSubTpl" class="rc-subpane on">
+          <div class="recite-toolbar">
+            <div class="recite-modes" id="reciteModes">
+              <button data-rm="full">📖 精讲全码</button>
+              <button class="on" data-rm="cloze">🎯 挖空点击背诵</button>
+              <button data-rm="skeleton">🔥 只看思路默全码</button>
             </div>
+            <div class="recite-acts">
+              <button class="btn sm-btn" id="reciteCoverAll">🙈 全部遮住</button>
+              <button class="btn sm-btn" id="reciteRevealAll">👀 全部翻开</button>
+            </div>
+          </div>
+          <div class="recite-cats" id="reciteCats"></div>
+          <div id="reciteList"></div>
+        </div>
 
-            <!-- 交互式微动画：一眼分清 p=q 与 p->next=q -->
+<div id="rcSubPseudo" class="rc-subpane">
+  <div class="ps-banner">
+    <b>⚡ 考场时间不够 · 阅卷采分铁律（30 分 = 3 题 × 10 分）：</b>
+    重邮 802 压轴程序设计题人工踩点给分、不上机编译！写「<b>清晰思路 + 规范类 C 伪代码</b>」就能稳拿 <b>7–8/10 分</b>：
+    <div class="ps-rules">
+      <span>✅ <b>绝对不能省：</b>① 3 句设计思想(3–4分)；② 首行判空 <code>if(!T) return</code>；③ 核心循环/递归/回溯主干；④ 末尾 1 行时间/空间复杂度。</span>
+      <span>⏩ <b>时间紧可直接省：</b>手写 <code>typedef</code> 结构体、栈/队列底层实现（直接调 <code>Push/Pop/EnQueue/DeQueue/Empty</code>）、数组拷贝细节（写中文注释即可）。</span>
+      <span>🔥 <b>防交白卷铁律：</b>宁可 3 道题各花 5 分钟写全壳（7+7+7=<b>21分</b>），绝不死磕 1 道耗光 25 分钟导致后两道空白！</span>
+    </div>
+  </div>
+
+  <div class="ps-grid">
+    <div class="ps-card">
+      <div class="ps-head"><span class="rc-id">伪代码壳 1 · 链表大题</span><h4>链表万能壳（快慢 / 头插 / 删除 / 暴力救命）</h4></div>
+      <div class="ps-tip">适用：2025.3.0 倒数第 k、单链表逆置/拆链/去重/按条件删。想不出原地 O(1) 就用下方「辅助数组暴力救命法」稳拿 6–7 分！</div>
+      <pre class="sp-mini-code"><code>int LinkSolve(LinkList L) {
+    if (L == NULL || L-&gt;next == NULL) return 0;   // ① 判空必写先拿分
+    LNode *pre = L, *p = L-&gt;next;
+    // 【按题意三选一】
+    // A. 倒数第k/中点：fast先走k步(或每次走2步)，while(fast){ fast=fast-&gt;next; slow=slow-&gt;next; }
+    // B. 原地逆置：L-&gt;next=NULL; while(p){ r=p-&gt;next; p-&gt;next=L-&gt;next; L-&gt;next=p; p=r; }
+    // C. 条件删除：while(p){ if(需删){ pre-&gt;next=p-&gt;next; free(p); p=pre-&gt;next; }
+    //                        else{ pre=p; p=p-&gt;next; } }
+}
+// ★ 暴力救命（3行拿6+分）：把链表data全抄进数组A[0..n-1] → 在A上排序/逆置/删除 → 填回链表</code></pre>
+    </div>
+
+    <div class="ps-card">
+      <div class="ps-head"><span class="rc-id">伪代码壳 2 · 二叉树后序</span><h4>二叉树「后序汇总」万能壳（树高 / 叶子 / 判 AVL）</h4></div>
+      <div class="ps-tip">适用：2014/2017/2026 判平衡二叉树、求树高、数叶子、求结点总数。只需改最后 2 行！</div>
+      <pre class="sp-mini-code"><code>int TreeSolve(BiTree T) {
+    if (T == NULL) return 0;                      // ① 空树出口必写
+    int L = TreeSolve(T-&gt;lchild);                 // ② 递归算左子树
+    int R = TreeSolve(T-&gt;rchild);                 // ③ 递归算右子树
+    // 【按题意改这里】
+    // · 求树高：return max(L, R) + 1;
+    // · 数叶子：if (!T-&gt;lchild &amp;&amp; !T-&gt;rchild) return 1;  return L + R;
+    // · 判AVL：if (L==-1 || R==-1 || abs(L-R)&gt;1) return -1;  return max(L,R)+1;
+}  // 时间 O(n)，空间 O(h)</code></pre>
+    </div>
+
+    <div class="ps-card">
+      <div class="ps-head"><span class="rc-id">伪代码壳 3 · 二叉树路径</span><h4>二叉树「根到叶路径记录」万能壳（专杀 2025.3.1！）</h4></div>
+      <div class="ps-tip">适用：输出根到叶最长路径、求某路径和、打印所有根到叶路径。<b>秘诀：len 用值传递，自动回溯免减 1！</b></div>
+      <pre class="sp-mini-code"><code>int bestPath[MAX], bestLen = 0;
+void FindPath(BiTree T, int path[], int len) {
+    if (T == NULL) return;
+    path[len++] = T-&gt;data;                        // ① 当前结点记入路径
+    if (!T-&gt;lchild &amp;&amp; !T-&gt;rchild) {               // ② 到叶子：更新最优解
+        if (len &gt; bestLen) {
+            bestLen = len;
+            将 path[0..len-1] 复制到 bestPath[];   // 考场伪代码直接写中文！
+        }
+        return;
+    }
+    FindPath(T-&gt;lchild, path, len);               // ③ 递归左右(len值传递自动回溯)
+    FindPath(T-&gt;rchild, path, len);
+}  // 时间 O(n)，空间 O(h)</code></pre>
+    </div>
+
+    <div class="ps-card">
+      <div class="ps-head"><span class="rc-id">伪代码壳 4 · 二叉树层序</span><h4>二叉树「按层统计」万能壳（专杀 2024.3.2 繁杂度！）</h4></div>
+      <div class="ps-tip">适用：求繁杂度（层号×本层结点数）、求树宽、每层最大值、判完全二叉树。直接调队列伪代码！</div>
+      <pre class="sp-mini-code"><code>int LevelSolve(BiTree root) {
+    if (root == NULL) return 0;
+    InitQueue(Q); EnQueue(Q, root);
+    int level = 1, ans = 0;
+    while (!Empty(Q)) {
+        int size = QueueSize(Q);                  // ① 锁死本层结点数！
+        ans += level * size;                      // ② 繁杂度(求树宽改 max(ans,size))
+        for (int i = 0; i &lt; size; i++) {
+            DeQueue(Q, p);
+            if (p-&gt;lchild) EnQueue(Q, p-&gt;lchild);
+            if (p-&gt;rchild) EnQueue(Q, p-&gt;rchild);
+        }
+        level++;
+    }
+    return ans;
+}  // 时间 O(n)，空间 O(n)</code></pre>
+    </div>
+
+    <div class="ps-card">
+      <div class="ps-head"><span class="rc-id">伪代码壳 5 · 图邻接表</span><h4>图「DFS 路径回溯 &amp; BFS 最短路」万能壳（2024/2025 连考！）</h4></div>
+      <div class="ps-tip">适用：长度=k 的简单路径、u 到 v 经 k 路径、无权最短距离、最小半径生成树。DFS 退栈必写 <code>visited[u]=false</code>！</div>
+      <pre class="sp-mini-code"><code>// A. 简单路径（长度=k / 经顶点k）
+bool DFS_Path(ALGraph G, int u, int target, int path[], int len) {
+    visited[u] = true; path[len++] = u;
+    if (u == target &amp;&amp; 满足题意条件) { 打印 path[0..len-1]; return true; }
+    for (p = G.vertices[u].firstarc; p != NULL; p = p-&gt;nextarc) {
+        int w = p-&gt;adjvex;
+        if (!visited[w] &amp;&amp; DFS_Path(G, w, target, path, len)) return true;
+    }
+    visited[u] = false;                           // ★ 灵魂回溯：退出必解锁！
+    return false;
+}
+// B. 无权最短距离（BFS）
+void BFS_Dist(ALGraph G, int s) {
+    置 visited[]=false, dist[]=-1; visited[s]=true; dist[s]=0; EnQueue(Q, s);
+    while (!Empty(Q)) {
+        DeQueue(Q, u);
+        for (p = G.vertices[u].firstarc; p != NULL; p = p-&gt;nextarc)
+            if (!visited[p-&gt;adjvex]) { visited[w]=true; dist[w]=dist[u]+1; EnQueue(Q, w); }
+    }
+}  // 时间 O(|V|+|E|)，空间 O(|V|)</code></pre>
+    </div>
+  </div>
+</div>
+
+      </div>
+    </div>
+
+    <!-- ==================== 视图 ②：8 大算法动画 + 语法与结构体急救 ==================== -->
+    <div class="cw-pane" id="cw-learn">
+      <div class="card">
+        <div class="sec-bar">
+          <h3 class="sec-h">🎬 8 大核心算法分步动画演练台</h3>
+          <span class="sec-sub">先看懂指针怎么动、递归怎么压栈，再回去背代码事半功倍</span>
+        </div>
+            <div class="anim-picker" id="animPicker"></div>
+            <div class="anim-workbench">
+              <div class="anim-left">
+                <div class="anim-canvas-head">
+                  <span class="anim-title" id="animTitle">—</span>
+                  <span class="anim-step-badge" id="animStepBadge">步骤 1 / 1</span>
+                </div>
+                <div class="anim-canvas" id="animCanvas"></div>
+                <div class="anim-note" id="animNote"></div>
+                <div class="anim-controls">
+                  <button class="btn sm-btn" id="animReset" title="回到初始状态">⏮ 重置</button>
+                  <button class="btn sm-btn" id="animPrev">◀ 上一步</button>
+                  <button class="btn sm-btn anim-play-btn" id="animPlay">▶ 自动播放</button>
+                  <button class="btn sm-btn" id="animNext">下一步 ▶</button>
+                  <select id="animSpeed" class="anim-speed" aria-label="动画播放速度">
+                    <option value="1500">正常速度 (1x)</option>
+                    <option value="2300">慢速细看 (0.6x)</option>
+                    <option value="900">快速浏览 (1.6x)</option>
+                  </select>
+                </div>
+                <div class="anim-dots" id="animDots"></div>
+              </div>
+              <div class="anim-right">
+                <div class="anim-code-bar">
+                  <span class="lang">C 核心代码（当前执行行实时高亮）</span>
+                  <button class="sp-jump" id="animToRecite">🧠 去挖空背这套模板 →</button>
+                </div>
+                <div class="anim-code-box" id="animCodeBox"></div>
+              </div>
+            </div>
+      </div>
+
+      <div class="card wk-folds-card">
+        <div class="sec-bar">
+          <h3 class="sec-h">🔋 久未看代码 · C 语法与结构体急救包</h3>
+          <span class="sec-sub">按需点开，不占屏幕空间</span>
+        </div>
+        <details class="wk-fold" open>
+          <summary><b>1. 交互微动画：一眼分清 <code>p = q</code>（改手）和 <code>p-&gt;next = q</code>（改链）</b></summary>
+          <div class="wk-fold-body"><!-- 交互式微动画：一眼分清 p=q 与 p->next=q -->
             <div class="wk-section">
               <h3 class="wk-h3">1. 灵魂区分：点一下按钮，亲眼看「改指针变量」和「改链表连线」到底差在哪</h3>
               <div class="ptr-lab" id="ptrLab">
@@ -972,9 +1210,11 @@ details.rc-code-wrap{border-radius:10px;overflow:hidden;background:#1b2437}
                 <div class="ptr-stage" id="ptrStage"></div>
                 <div class="ptr-explain" id="ptrExplain"></div>
               </div>
-            </div>
-
-            <!-- C 语法 6 大失忆急救卡 -->
+            </div></div>
+        </details>
+        <details class="wk-fold">
+          <summary><b>2. 6 张 C/C++ 失忆急救卡 &amp; 5 大考研结构体积木图鉴</b><i>点号/箭头、&amp;引用、malloc、邻接表 ALGraph</i></summary>
+          <div class="wk-fold-body"><!-- C 语法 6 大失忆急救卡 -->
             <div class="wk-section">
               <h3 class="wk-h3">2. 久未看代码必背 · 6 张 C/C++ 语法急救卡</h3>
               <div class="wk-grid6">
@@ -1037,9 +1277,11 @@ details.rc-code-wrap{border-radius:10px;overflow:hidden;background:#1b2437}
                 <button data-st="arr">⑤ 顺序表 / 数组模板</button>
               </div>
               <div class="st-viewer" id="structViewer"></div>
-            </div>
-
-            <!-- 15 分压轴算法大题万能保底外壳 -->
+            </div></div>
+        </details>
+        <details class="wk-fold">
+          <summary><b>3. 15 分算法设计大题「三问万能保底得分外壳」</b><i>思想 / 代码踩点 / 复杂度模板</i></summary>
+          <div class="wk-fold-body"><!-- 15 分压轴算法大题万能保底外壳 -->
             <div class="wk-section">
               <h3 class="wk-h3">4. 压轴 15 分算法设计大题 · 「三问保底拿分万能外壳」（就算想不出最优解也能稳拿 10+ 分！）</h3>
               <div class="wk-grid3">
@@ -1068,78 +1310,18 @@ details.rc-code-wrap{border-radius:10px;overflow:hidden;background:#1b2437}
               </div>
             </div>
           </div>
+        </details>
+      </div>
+    </div>
 
-          <!-- ==================== 模块 ②：8 大核心算法交互动画演练 ==================== -->
-          <div class="cw-pane" id="cw-anim">
-            <div class="wk-intro">
-              <b>🎬 交互式指针与算法动画演练台：</b>死看文字代码最容易晕指针！选下方任一高频算法，点击 <b>「▶ 自动播放」</b> 或 <b>「下一步 ▶」</b>，一边看<b>结点与指针箭头动态改链/压栈</b>，一边对照右侧<b>同步高亮的 C 代码行</b>，看两遍直接印进脑子里！
-            </div>
-            <div class="anim-picker" id="animPicker"></div>
-            <div class="anim-workbench">
-              <div class="anim-left">
-                <div class="anim-canvas-head">
-                  <span class="anim-title" id="animTitle">—</span>
-                  <span class="anim-step-badge" id="animStepBadge">步骤 1 / 1</span>
-                </div>
-                <div class="anim-canvas" id="animCanvas"></div>
-                <div class="anim-note" id="animNote"></div>
-                <div class="anim-controls">
-                  <button class="btn sm-btn" id="animReset" title="回到初始状态">⏮ 重置</button>
-                  <button class="btn sm-btn" id="animPrev">◀ 上一步</button>
-                  <button class="btn sm-btn anim-play-btn" id="animPlay">▶ 自动播放</button>
-                  <button class="btn sm-btn" id="animNext">下一步 ▶</button>
-                  <select id="animSpeed" class="anim-speed" aria-label="动画播放速度">
-                    <option value="1500">正常速度 (1x)</option>
-                    <option value="2300">慢速细看 (0.6x)</option>
-                    <option value="900">快速浏览 (1.6x)</option>
-                  </select>
-                </div>
-                <div class="anim-dots" id="animDots"></div>
-              </div>
-              <div class="anim-right">
-                <div class="anim-code-bar">
-                  <span class="lang">C 核心代码（当前执行行实时高亮）</span>
-                  <button class="sp-jump" id="animToRecite">🧠 去挖空背这套模板 →</button>
-                </div>
-                <div class="anim-code-box" id="animCodeBox"></div>
-              </div>
-            </div>
+    <!-- ==================== 视图 ③：2026 真题拆解 & 2027 押题预测（彻底扁平化，零嵌套） ==================== -->
+    <div class="cw-pane" id="cw-sprint">
+      <div id="codeSprint">
+        <div class="card">
+          <div class="sec-bar">
+            <h3 class="sec-h">📊 2023–2026 程序阅读题考情全景与 3 条铁律</h3>
+            <span class="sec-sub">一眼看清 20 分填空题出题规律，点击题号直达视图 ④ 原题</span>
           </div>
-
-          <!-- ==================== 模块 ③：16 套必背母题挖空背诵器 ==================== -->
-          <div class="cw-pane" id="cw-recite">
-            <div class="wk-intro">
-              <b>🧠 辅助背代码神器（16 套母题通杀填空 + 压轴大题）：</b>看懂 ≠ 背会！切到 <b>「🎯 挖空点击背诵」</b>，所有关键语句会变成琥珀色遮罩——<b>先在脑子里默念这行该写什么，再点遮罩翻牌核对</b>；背熟一套打勾一套，考前把这 16 套全部点绿就稳了！
-            </div>
-            <div class="recite-toolbar">
-              <div class="recite-modes" id="reciteModes">
-                <button data-rm="full">📖 精讲全码（带逐行批注）</button>
-                <button class="on" data-rm="cloze">🎯 挖空点击背诵（推荐！）</button>
-                <button data-rm="skeleton">🔥 只看思路默全码（大题冲刺）</button>
-              </div>
-              <div class="recite-acts">
-                <button class="btn sm-btn" id="reciteCoverAll">🙈 全部重新遮住</button>
-                <button class="btn sm-btn" id="reciteRevealAll">👀 全部翻开核对</button>
-              </div>
-            </div>
-            <div class="recite-cats" id="reciteCats"></div>
-            <div id="reciteList"></div>
-          </div>
-
-          <!-- ==================== 模块 ④：应试偷分攻略 & 2026/2027 押题 ==================== -->
-          <div class="cw-pane" id="cw-sprint">
-            <div id="codeSprint">
-              <div class="sprint-body" style="padding:0">
-                <div class="sp-tabs" id="spTabs">
-            <button class="on" data-sp="sp-roi">① 考情解剖 (23–26)</button>
-            <button data-sp="sp-tricks">② 5 步暴力偷分法</button>
-            <button data-sp="sp-plan">③ 20 天冲刺日程</button>
-            <button data-sp="sp-cases">④ 2026+历年拆解 (11题)</button>
-            <button data-sp="sp-pred">⑤ 2027 押题与必背骨架</button>
-          </div>
-
-          <!-- 面板 1：考情解剖与铁律 -->
-          <div class="sp-pane on" id="sp-roi">
             <div class="sp-lead">
               <b>纯功利定位：</b>2023–2026 试卷第一大题固定为「程序阅读题」（约 <b>20 分</b>，4–5 小题），外加填空/综合里的代码补全。
               它和压轴「算法设计大题」完全不同——<b>你根本不需要从零会写完整算法</b>，只靠「经典骨架 + 顺着上下文反推空位 + 代小数据推输出/复杂度」，20 天完全可以把这 20 分抢到 <b>16–19 分</b>！
@@ -1196,145 +1378,12 @@ details.rc-code-wrap{border-radius:10px;overflow:hidden;background:#1b2437}
                 <p>近 4 年年年必考读代码算复杂度（2026 改为递归回溯打印+算 <code>O(n)</code>）；2024 年 3 道填空还在题尾附问复杂度，写了就白捡步骤分。</p>
               </div>
             </div>
-          </div>
+        </div>
 
-          <!-- 面板 2：5 步暴力偷分法 -->
-          <div class="sp-pane" id="sp-tricks">
-            <div class="sp-grid">
-              <div class="sp-box">
-                <h4>绝招 1 · 指针填空「画 4 框消箭头法」</h4>
-                <ul>
-                  <li><b>步骤：</b>草稿纸画 3–4 个方框标好 <code>BeforeP / P / AfterP / X</code>，先画原链的双向箭头，再画目标链箭头。</li>
-                  <li><b>消元：</b>把题目<b>已给出的赋值语句</b>逐条在目标图上划掉——<b>剩哪条箭头没连、哪个指针还没改，空里就填哪条！</b></li>
-                  <li><b>顺序铁律：</b>凡是要覆盖 <code>p-&gt;next</code> 或 <code>q-&gt;prior</code>，必须在覆盖前先把它赋给别人（先保后继，再改当前）。</li>
-                </ul>
-              </div>
-              <div class="sp-box">
-                <h4>绝招 2 · 循环/判断「上下文抄写三板斧」</h4>
-                <ul>
-                  <li><b>锁死变量名与 API：</b>先看 <code>struct</code> 成员（<code>prior/next</code>、<code>firstarc/nextarc</code>、<code>lchild/rchild</code>）与后文函数调用（如出现 <code>Push(S, v)</code> 就照抄 <code>Push(S, i)</code>；出现 <code>DFSTree(G, i)</code> 就照抄 <code>DFSTree(G, p-&gt;adjvex)</code>）。</li>
-                  <li><b><code>while (___)</code> 空：</b>90% 填 <code>p != NULL</code>、<code>!IsEmpty(S)</code>、<code>pa &amp;&amp; pb</code>（后文有收尾双 <code>while</code> 时铁定是它！）、<code>*p != '@'</code>。</li>
-                  <li><b><code>if (___)</code> 空：</b>90% 填判空/判满、判重（<code>min != p</code>）、大小比较（<code>La-&gt;data &lt;= Lb-&gt;data</code>）或引用递归调用（2026 判 AVL）。</li>
-                  <li><b>循环最后一行空：</b>90% 填指针推进 <code>p = p-&gt;next</code> 或 <code>p++</code>！</li>
-                </ul>
-              </div>
-              <div class="sp-box">
-                <h4>绝招 3 · 边界与骨架 8 句直背表</h4>
-                <ul>
-                  <li>带头结点单链表起手：<b><code>p = L-&gt;next;</code></b></li>
-                  <li>尾插法建表/求交集收尾封尾：<b><code>pc-&gt;next = NULL;</code></b>（2026 刚考！）</li>
-                  <li>循环链队尾插先连队首：<b><code>p-&gt;next = Q-&gt;rear-&gt;next;</code></b>；单结点出队：<b><code>Q-&gt;rear = NULL;</code></b></li>
-                  <li>共享栈判满（<code>top[0]=-1, top[1]=m</code>）：<b><code>S.top[0] + 1 == S.top[1]</code></b></li>
-                  <li>共享栈压栈先移动：<b><code>++S.top[0]</code></b> / <b><code>--S.top[1]</code></b>；弹栈先取数：<b><code>S.top[0]--</code></b> / <b><code>S.top[1]++</code></b></li>
-                  <li>邻接表取首弧：<b><code>G.vertices[v].firstarc</code></b>，遍历条件：<b><code>p != NULL</code></b></li>
-                  <li>共享循环队列 <code>i</code> 判满：<b><code>Q-&gt;rear[i] == Q-&gt;front[1 - i]</code></b></li>
-                  <li>二叉树引用参数递归：看到未赋值局部变量下句就用（如 <code>deepleft-deepright</code>），立刻填左右子树递归调用！</li>
-                </ul>
-              </div>
-              <div class="sp-box">
-                <h4>绝招 4 · 完整代码读功能/输出「小样本硬代法」</h4>
-                <ul>
-                  <li><b>数值循环（如快速幂）：</b>直接代 <b><code>m=2, n=5</code></b> 列表跑 4 步，看返回值 <code>32 = 2^5</code> 秒破功能！</li>
-                  <li><b>递归打印顺序（2026 新考点！）：</b>紧盯 <code>printf</code> 在递归调用<b>之前还是之后</b>——之前 = 正序边走边打；<b>之后 = 一路压到底再回溯反着打</b>！</li>
-                  <li><b>链表模拟：</b>拿题给序列用双手指 <code>p, q</code> 一步步划。</li>
-                  <li><b>二叉树递归：</b>画一棵只有 <b>3 个结点（根 + 左叶 + 右叶）</b>的最小树，自底向上写返回值！</li>
-                </ul>
-              </div>
-              <div class="sp-box">
-                <h4>绝招 5 · 复杂度 6 大秒杀模板</h4>
-                <ul>
-                  <li><code>k</code> 重嵌套循环到 <code>N</code> → <b><code>O(N^k)</code></b>；<code>N</code> 扩 <code>r</code> 倍，耗时乘 <b><code>r^k</code></b></li>
-                  <li><code>while (n &gt; 0) n /= 2;</code> → <b><code>O(log n)</code></b></li>
-                  <li><code>while (x &lt; n) x *= x;</code>（每次平方）→ <b><code>O(log log n)</code></b></li>
-                  <li><code>while (s &lt; n) { i++; s += i; }</code> → <b><code>O(√n)</code></b></li>
-                  <li><code>T(n) = T(n-1) + O(1)</code>（2026 <code>riddle1/2</code>）→ <b><code>O(n)</code></b>；<code>+ O(n)</code>（递归冒泡）→ <b><code>O(n^2)</code></b></li>
-                  <li><code>T(n) = 2T(n-1) + O(1)</code>（汉诺塔）→ <b><code>O(2^n)</code></b></li>
-                </ul>
-              </div>
-              <div class="sp-box warn-box">
-                <h4>考场 6 大白给雷区（考前必扫一眼）</h4>
-                <ul>
-                  <li><b>漏看空外有没有分号：</b>空后已有 <code>;</code> 就别多写，空后没 <code>;</code> 必须补 <code>;</code>。</li>
-                  <li><b>头结点 vs 首元结点：</b>题干出现「带头结点」，起手必写 <code>p = L-&gt;next</code>。</li>
-                  <li><b>尾插忘记封尾：</b>复用原结点并 <code>free</code> 剩余链表后，末尾必补 <code>pc-&gt;next = NULL</code>！</li>
-                  <li><b><code>++top</code> 与 <code>top++</code> 写反：</b>记住口诀「<b>入栈先动指针（前置），出栈先取数据（后置）</b>」。</li>
-                  <li><b>结构体字段名凭感觉乱写：</b>先瞄一眼结构体，别把 <code>prior</code> 写成 <code>prev</code>，把 <code>nextarc</code> 写成 <code>next</code>。</li>
-                  <li><b>忘记顺手答复杂度：</b>只要题干末尾有「并分析时间复杂度」，单起一行写大 O 与理由。</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- 面板 3：20 天倒计时日程 -->
-          <div class="sp-pane" id="sp-plan">
-            <div class="sp-lead">
-              <b>执行原则（已融入 2026 最新真题 + 2027 押题骨架）：</b>每天 <b>35–45 分钟</b>，按 ROI 从高到低刷完 <b>20 道核心真题 + 6 段 2027 押题骨架</b>。<b>点击题号直接跳到下方原题卡片。</b>
-            </div>
-            <div class="sp-timeline">
-              <div class="sp-stage">
-                <div class="sp-day">Day 1–5</div>
-                <div class="sp-scont">
-                  <h4>保底 10 分：吃透「复杂度/递归模板」+「双/单链表画框消元」</h4>
-                  <p><b>Day 1–2（复杂度 6 模板 + 递归回溯）：</b>刷完 6 道历年真题 + 2026 题 4（看面板④）：
-                    <button class="sp-jump" data-qid="2023.0.0">2023.0.0</button>
-                    <button class="sp-jump" data-qid="2024.0.0">2024.0.0</button>
-                    <button class="sp-jump" data-qid="2025.0.0">2025.0.0</button>
-                    <button class="sp-jump" data-qid="2025.1.0">2025.1.0</button>
-                    <button class="sp-jump" data-qid="2022.2.1">2022.2.1</button>
-                    <button class="sp-jump" data-qid="2021.2.1">2021.2.1</button>
-                  </p>
-                  <p><b>Day 3–5（指针画框消元 + 链表归并/交集）：</b>练熟 5 道链表填空 + 2026 题 3（交集尾插）：
-                    <button class="sp-jump" data-qid="2023.0.3">2023.0.3</button>
-                    <button class="sp-jump" data-qid="2025.0.1">2025.0.1</button>
-                    <button class="sp-jump" data-qid="2024.0.1">2024.0.1</button>
-                    <button class="sp-jump" data-qid="2024.0.2">2024.0.2</button>
-                    <button class="sp-jump" data-qid="2025.0.3">2025.0.3</button>
-                  </p>
-                </div>
-              </div>
-              <div class="sp-stage">
-                <div class="sp-day">Day 6–12</div>
-                <div class="sp-scont">
-                  <h4>冲上 16 分：攻克「栈队列 + 图邻接表 + 树递归」全家桶填空</h4>
-                  <p><b>Day 6–8（栈与队列）：</b>2026 题 2（共享栈）+ 4 道历年经典填空：
-                    <button class="sp-jump" data-qid="2025.0.2">2025.0.2</button>
-                    <button class="sp-jump" data-qid="2019.1.10">2019.1.10</button>
-                    <button class="sp-jump" data-qid="2020.2.0">2020.2.0</button>
-                    <button class="sp-jump" data-qid="2021.2.0">2021.2.0</button>
-                  </p>
-                  <p><b>Day 9–12（图邻接表 + 二叉树递归）：</b>2026 题 1（DFS 生成树）+ 2026 题 5（判 AVL）+
-                    <button class="sp-jump" data-qid="2024.0.3">2024.0.3</button>
-                    <button class="sp-jump" data-qid="2024.0.4">2024.0.4</button>
-                    <button class="sp-jump" data-qid="2022.2.0">2022.2.0</button>，并把所有填空遮空默填一遍。
-                  </p>
-                </div>
-              </div>
-              <div class="sp-stage">
-                <div class="sp-day">Day 13–17</div>
-                <div class="sp-scont">
-                  <h4>冲刺 18+ 分：背熟「2027 押题 TOP 6 必背骨架」+ 练读码硬代法</h4>
-                  <p><b>Day 13–15（默写 6 段押题骨架，见面板⑤）：</b>图邻接表 BFS、中序判 BST、层序遍历/树高、单链表逆置/快慢指针、快排 Partition/折半查找、顺序循环队列。</p>
-                  <p><b>Day 16–17（完整代码硬代追踪）：</b>
-                    <button class="sp-jump" data-qid="2023.0.1">2023.0.1</button>
-                    <button class="sp-jump" data-qid="2023.0.2">2023.0.2</button>
-                    <button class="sp-jump" data-qid="2019.2.1">2019.2.1</button>
-                    <button class="sp-jump" data-qid="2019.2.5">2019.2.5</button>
-                  </p>
-                </div>
-              </div>
-              <div class="sp-stage">
-                <div class="sp-day">Day 18–20</div>
-                <div class="sp-scont">
-                  <h4>考前封箱：2023–2026 四套第一大题限时 15 分钟闭卷模拟</h4>
-                  <p><b>Day 18：</b>2023 + 2024 第一大题；<b>Day 19：</b>2025 + 2026 第一大题；<b>Day 20：</b>只过错空 +「边界 8 句」+「考场 6 大雷区」，轻松上考场！</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 面板 4：2026 最新 5 题 + 历年 6 道实战拆解 -->
-          <div class="sp-pane" id="sp-cases">
-            <div class="sp-lead">
+        <div class="card sp-folds-card">
+          <details class="wk-fold" id="sp-cases" open>
+            <summary><b>🔥 2026 最新 5 题 + 2023–2025 经典 6 题逐空拆解（共 11 题）</b><i>含原码与考场反推过程</i></summary>
+            <div class="wk-fold-body">            <div class="sp-lead">
               <b>全套实战（共 11 题）：</b>前 5 道为 <b>2026 最新程序阅读真题完整收录与逐空拆解</b>，后 6 道为 2023–2025 最高频母题拆解。每题示范如何「不靠死背，顺着上下文 60 秒反推出答案」。
             </div>
 
@@ -1603,10 +1652,10 @@ while (____②) {
               </div>
             </details>
           </div>
-
-          <!-- 面板 5：2027 押题预测与 TOP 6 必背骨架 -->
-          <div class="sp-pane" id="sp-pred">
-            <div class="sp-lead">
+          </details>
+          <details class="wk-fold" id="sp-pred">
+            <summary><b>🎯 2027 押题预测表 &amp; TOP 6 必背标准骨架</b><i>BFS / 判 BST / 层序 / 逆置 / 快排 / 循环队列</i></summary>
+            <div class="wk-fold-body">            <div class="sp-lead">
               <b>2027 命题轮动逻辑（2023–2026 四年全盘推演）：</b>
               ① 图已考「拓扑(24) + DFS(26)」，<b>独缺 BFS</b>；
               ② 树刚把压轴大题「判 AVL(26)」下放填空，<b>2027 极可能下放「判 BST / 层序 / 树高」</b>；
@@ -1781,52 +1830,184 @@ bool DeQueue(SqQueue &amp;Q, ElemType &amp;x) {
               </div>
             </details>
           </div>
-        </div>
+          </details>
+          <details class="wk-fold" id="sp-tricks">
+            <summary><b>⚡ 考场 5 步暴力偷分法 &amp; 6 大白给雷区</b><i>画 4 框消箭头 · 上下文抄写 · 6 大复杂度模板</i></summary>
+            <div class="wk-fold-body">            <div class="sp-grid">
+              <div class="sp-box">
+                <h4>绝招 1 · 指针填空「画 4 框消箭头法」</h4>
+                <ul>
+                  <li><b>步骤：</b>草稿纸画 3–4 个方框标好 <code>BeforeP / P / AfterP / X</code>，先画原链的双向箭头，再画目标链箭头。</li>
+                  <li><b>消元：</b>把题目<b>已给出的赋值语句</b>逐条在目标图上划掉——<b>剩哪条箭头没连、哪个指针还没改，空里就填哪条！</b></li>
+                  <li><b>顺序铁律：</b>凡是要覆盖 <code>p-&gt;next</code> 或 <code>q-&gt;prior</code>，必须在覆盖前先把它赋给别人（先保后继，再改当前）。</li>
+                </ul>
+              </div>
+              <div class="sp-box">
+                <h4>绝招 2 · 循环/判断「上下文抄写三板斧」</h4>
+                <ul>
+                  <li><b>锁死变量名与 API：</b>先看 <code>struct</code> 成员（<code>prior/next</code>、<code>firstarc/nextarc</code>、<code>lchild/rchild</code>）与后文函数调用（如出现 <code>Push(S, v)</code> 就照抄 <code>Push(S, i)</code>；出现 <code>DFSTree(G, i)</code> 就照抄 <code>DFSTree(G, p-&gt;adjvex)</code>）。</li>
+                  <li><b><code>while (___)</code> 空：</b>90% 填 <code>p != NULL</code>、<code>!IsEmpty(S)</code>、<code>pa &amp;&amp; pb</code>（后文有收尾双 <code>while</code> 时铁定是它！）、<code>*p != '@'</code>。</li>
+                  <li><b><code>if (___)</code> 空：</b>90% 填判空/判满、判重（<code>min != p</code>）、大小比较（<code>La-&gt;data &lt;= Lb-&gt;data</code>）或引用递归调用（2026 判 AVL）。</li>
+                  <li><b>循环最后一行空：</b>90% 填指针推进 <code>p = p-&gt;next</code> 或 <code>p++</code>！</li>
+                </ul>
+              </div>
+              <div class="sp-box">
+                <h4>绝招 3 · 边界与骨架 8 句直背表</h4>
+                <ul>
+                  <li>带头结点单链表起手：<b><code>p = L-&gt;next;</code></b></li>
+                  <li>尾插法建表/求交集收尾封尾：<b><code>pc-&gt;next = NULL;</code></b>（2026 刚考！）</li>
+                  <li>循环链队尾插先连队首：<b><code>p-&gt;next = Q-&gt;rear-&gt;next;</code></b>；单结点出队：<b><code>Q-&gt;rear = NULL;</code></b></li>
+                  <li>共享栈判满（<code>top[0]=-1, top[1]=m</code>）：<b><code>S.top[0] + 1 == S.top[1]</code></b></li>
+                  <li>共享栈压栈先移动：<b><code>++S.top[0]</code></b> / <b><code>--S.top[1]</code></b>；弹栈先取数：<b><code>S.top[0]--</code></b> / <b><code>S.top[1]++</code></b></li>
+                  <li>邻接表取首弧：<b><code>G.vertices[v].firstarc</code></b>，遍历条件：<b><code>p != NULL</code></b></li>
+                  <li>共享循环队列 <code>i</code> 判满：<b><code>Q-&gt;rear[i] == Q-&gt;front[1 - i]</code></b></li>
+                  <li>二叉树引用参数递归：看到未赋值局部变量下句就用（如 <code>deepleft-deepright</code>），立刻填左右子树递归调用！</li>
+                </ul>
+              </div>
+              <div class="sp-box">
+                <h4>绝招 4 · 完整代码读功能/输出「小样本硬代法」</h4>
+                <ul>
+                  <li><b>数值循环（如快速幂）：</b>直接代 <b><code>m=2, n=5</code></b> 列表跑 4 步，看返回值 <code>32 = 2^5</code> 秒破功能！</li>
+                  <li><b>递归打印顺序（2026 新考点！）：</b>紧盯 <code>printf</code> 在递归调用<b>之前还是之后</b>——之前 = 正序边走边打；<b>之后 = 一路压到底再回溯反着打</b>！</li>
+                  <li><b>链表模拟：</b>拿题给序列用双手指 <code>p, q</code> 一步步划。</li>
+                  <li><b>二叉树递归：</b>画一棵只有 <b>3 个结点（根 + 左叶 + 右叶）</b>的最小树，自底向上写返回值！</li>
+                </ul>
+              </div>
+              <div class="sp-box">
+                <h4>绝招 5 · 复杂度 6 大秒杀模板</h4>
+                <ul>
+                  <li><code>k</code> 重嵌套循环到 <code>N</code> → <b><code>O(N^k)</code></b>；<code>N</code> 扩 <code>r</code> 倍，耗时乘 <b><code>r^k</code></b></li>
+                  <li><code>while (n &gt; 0) n /= 2;</code> → <b><code>O(log n)</code></b></li>
+                  <li><code>while (x &lt; n) x *= x;</code>（每次平方）→ <b><code>O(log log n)</code></b></li>
+                  <li><code>while (s &lt; n) { i++; s += i; }</code> → <b><code>O(√n)</code></b></li>
+                  <li><code>T(n) = T(n-1) + O(1)</code>（2026 <code>riddle1/2</code>）→ <b><code>O(n)</code></b>；<code>+ O(n)</code>（递归冒泡）→ <b><code>O(n^2)</code></b></li>
+                  <li><code>T(n) = 2T(n-1) + O(1)</code>（汉诺塔）→ <b><code>O(2^n)</code></b></li>
+                </ul>
+              </div>
+              <div class="sp-box warn-box">
+                <h4>考场 6 大白给雷区（考前必扫一眼）</h4>
+                <ul>
+                  <li><b>漏看空外有没有分号：</b>空后已有 <code>;</code> 就别多写，空后没 <code>;</code> 必须补 <code>;</code>。</li>
+                  <li><b>头结点 vs 首元结点：</b>题干出现「带头结点」，起手必写 <code>p = L-&gt;next</code>。</li>
+                  <li><b>尾插忘记封尾：</b>复用原结点并 <code>free</code> 剩余链表后，末尾必补 <code>pc-&gt;next = NULL</code>！</li>
+                  <li><b><code>++top</code> 与 <code>top++</code> 写反：</b>记住口诀「<b>入栈先动指针（前置），出栈先取数据（后置）</b>」。</li>
+                  <li><b>结构体字段名凭感觉乱写：</b>先瞄一眼结构体，别把 <code>prior</code> 写成 <code>prev</code>，把 <code>nextarc</code> 写成 <code>next</code>。</li>
+                  <li><b>忘记顺手答复杂度：</b>只要题干末尾有「并分析时间复杂度」，单起一行写大 O 与理由。</li>
+                </ul>
+              </div>
             </div>
           </div>
+          </details>
+          <details class="wk-fold" id="sp-plan">
+            <summary><b>📅 考前冲刺刷题日程表</b><i>按 ROI 从高到低排好每日刷题清单</i></summary>
+            <div class="wk-fold-body">            <div class="sp-lead">
+              <b>执行原则（已融入 2026 最新真题 + 2027 押题骨架）：</b>每天 <b>35–45 分钟</b>，按 ROI 从高到低刷完 <b>20 道核心真题 + 6 段 2027 押题骨架</b>。<b>点击题号直接跳到下方原题卡片。</b>
+            </div>
+            <div class="sp-timeline">
+              <div class="sp-stage">
+                <div class="sp-day">Day 1–5</div>
+                <div class="sp-scont">
+                  <h4>保底 10 分：吃透「复杂度/递归模板」+「双/单链表画框消元」</h4>
+                  <p><b>Day 1–2（复杂度 6 模板 + 递归回溯）：</b>刷完 6 道历年真题 + 2026 题 4（看面板④）：
+                    <button class="sp-jump" data-qid="2023.0.0">2023.0.0</button>
+                    <button class="sp-jump" data-qid="2024.0.0">2024.0.0</button>
+                    <button class="sp-jump" data-qid="2025.0.0">2025.0.0</button>
+                    <button class="sp-jump" data-qid="2025.1.0">2025.1.0</button>
+                    <button class="sp-jump" data-qid="2022.2.1">2022.2.1</button>
+                    <button class="sp-jump" data-qid="2021.2.1">2021.2.1</button>
+                  </p>
+                  <p><b>Day 3–5（指针画框消元 + 链表归并/交集）：</b>练熟 5 道链表填空 + 2026 题 3（交集尾插）：
+                    <button class="sp-jump" data-qid="2023.0.3">2023.0.3</button>
+                    <button class="sp-jump" data-qid="2025.0.1">2025.0.1</button>
+                    <button class="sp-jump" data-qid="2024.0.1">2024.0.1</button>
+                    <button class="sp-jump" data-qid="2024.0.2">2024.0.2</button>
+                    <button class="sp-jump" data-qid="2025.0.3">2025.0.3</button>
+                  </p>
+                </div>
+              </div>
+              <div class="sp-stage">
+                <div class="sp-day">Day 6–12</div>
+                <div class="sp-scont">
+                  <h4>冲上 16 分：攻克「栈队列 + 图邻接表 + 树递归」全家桶填空</h4>
+                  <p><b>Day 6–8（栈与队列）：</b>2026 题 2（共享栈）+ 4 道历年经典填空：
+                    <button class="sp-jump" data-qid="2025.0.2">2025.0.2</button>
+                    <button class="sp-jump" data-qid="2019.1.10">2019.1.10</button>
+                    <button class="sp-jump" data-qid="2020.2.0">2020.2.0</button>
+                    <button class="sp-jump" data-qid="2021.2.0">2021.2.0</button>
+                  </p>
+                  <p><b>Day 9–12（图邻接表 + 二叉树递归）：</b>2026 题 1（DFS 生成树）+ 2026 题 5（判 AVL）+
+                    <button class="sp-jump" data-qid="2024.0.3">2024.0.3</button>
+                    <button class="sp-jump" data-qid="2024.0.4">2024.0.4</button>
+                    <button class="sp-jump" data-qid="2022.2.0">2022.2.0</button>，并把所有填空遮空默填一遍。
+                  </p>
+                </div>
+              </div>
+              <div class="sp-stage">
+                <div class="sp-day">Day 13–17</div>
+                <div class="sp-scont">
+                  <h4>冲刺 18+ 分：背熟「2027 押题 TOP 6 必背骨架」+ 练读码硬代法</h4>
+                  <p><b>Day 13–15（默写 6 段押题骨架，见面板⑤）：</b>图邻接表 BFS、中序判 BST、层序遍历/树高、单链表逆置/快慢指针、快排 Partition/折半查找、顺序循环队列。</p>
+                  <p><b>Day 16–17（完整代码硬代追踪）：</b>
+                    <button class="sp-jump" data-qid="2023.0.1">2023.0.1</button>
+                    <button class="sp-jump" data-qid="2023.0.2">2023.0.2</button>
+                    <button class="sp-jump" data-qid="2019.2.1">2019.2.1</button>
+                    <button class="sp-jump" data-qid="2019.2.5">2019.2.5</button>
+                  </p>
+                </div>
+              </div>
+              <div class="sp-stage">
+                <div class="sp-day">Day 18–20</div>
+                <div class="sp-scont">
+                  <h4>考前封箱：2023–2026 四套第一大题限时 15 分钟闭卷模拟</h4>
+                  <p><b>Day 18：</b>2023 + 2024 第一大题；<b>Day 19：</b>2025 + 2026 第一大题；<b>Day 20：</b>只过错空 +「边界 8 句」+「考场 6 大雷区」，轻松上考场！</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </details>
         </div>
-      </details>
+      </div>
     </div>
 
-    <!-- 下方：42 个必备知识点标签索引 + 56 道真题打卡训练场 -->
-    <div class="card" id="codeBankCard">
-      <div class="cb-head">
-        <div>
-          <h2 class="sec">历年代码真题训练场 · 必备知识点索引与熟练度打卡</h2>
-          <p class="sub" style="margin-bottom:10px">
-            全部 <b id="codeTotal">0</b> 代码题（2012–2025 原卷真题），每题标注 2–6 个<b>必备知识点</b>，并关联上方<b>动画演练与必背母题</b>。<br>
-            用法：点知识点标签筛同类题，刷完顺手在卡片右上角标记 <b>「⭐ 需重背 / ✅ 已拿下」</b>（进度自动保存在本机浏览器）。
-          </p>
+    <!-- ==================== 视图 ④：56 道历年代码真题刷题与打卡场 ==================== -->
+    <div class="cw-pane" id="cw-bank">
+      <div class="card" id="codeBankCard">
+        <div class="sec-bar">
+          <h3 class="sec-h">📝 历年代码真题训练场（共 <b id="codeTotal">0</b>）</h3>
+          <span class="sec-sub">刷完顺手点卡片右上角「⭐重背 / ✅拿下」，进度自动保存</span>
         </div>
+        <div class="code-tools" style="margin-top:0;padding-top:0;border-top:0">
+          <input type="search" id="cQ" placeholder=" 搜索代码题题干、考点或代码关键词，如「链表」「逆置」「DFS」「快慢」">
+          <div class="ctypechips" id="cType">
+            <button class="chip on" data-ct="all">全部题型</button>
+            <button class="chip" data-ct="read">程序阅读</button>
+            <button class="chip" data-ct="design">算法/程序设计</button>
+            <button class="chip" data-ct="other">综合/问答/填空</button>
+          </div>
+          <div class="ctypechips cmastchips" id="cMast">
+            <button class="chip on" data-cm="all">全部状态</button>
+            <button class="chip" data-cm="todo">待攻克</button>
+            <button class="chip" data-cm="review">⭐ 需重背</button>
+            <button class="chip" data-cm="done">✅ 已拿下</button>
+          </div>
+        </div>
+        <details class="tag-fold" id="tagFold">
+          <summary>🏷️ 按 42 个必备知识点标签精准筛题（点击展开 / 收起标签面板）</summary>
+          <div id="tagIndex" style="padding-top:10px"></div>
+        </details>
+        <div class="codefiles" id="codeFiles"></div>
       </div>
-      <div id="tagIndex"></div>
-      <div class="code-tools">
-        <input type="search" id="cQ" placeholder=" 搜索代码题题干、考点或代码关键词，如「链表」「逆置」「DFS」「快慢」">
-        <div class="ctypechips" id="cType">
-          <button class="chip on" data-ct="all">全部题型</button>
-          <button class="chip" data-ct="read">程序阅读</button>
-          <button class="chip" data-ct="design">算法/程序设计</button>
-          <button class="chip" data-ct="other">综合/问答/填空</button>
-        </div>
-        <div class="ctypechips cmastchips" id="cMast">
-          <button class="chip on" data-cm="all">全部状态</button>
-          <button class="chip" data-cm="todo">待攻克</button>
-          <button class="chip" data-cm="review">⭐ 需重背</button>
-          <button class="chip" data-cm="done">✅ 已拿下</button>
-        </div>
-      </div>
-      <div class="codefiles" id="codeFiles"></div>
-    </div>
 
-    <div class="card" id="codeListCard">
-      <div class="resulthead">
-        <div class="resultbar" id="codeBar"></div>
-        <div class="resultacts">
-          <button class="btn sm-btn" id="cMaskPoints" title="隐藏卡片上的考点提示，测试自己能否独立看出思路">🙈 隐藏考点提示自测</button>
-          <button class="btn sm-btn" id="cToggleYears">折叠全部年份</button>
+      <div class="card" id="codeListCard">
+        <div class="resulthead">
+          <div class="resultbar" id="codeBar"></div>
+          <div class="resultacts">
+            <button class="btn sm-btn" id="cMaskPoints" title="隐藏卡片上的考点提示，测试自己能否独立看出思路">🙈 隐藏考点提示自测</button>
+            <button class="btn sm-btn" id="cToggleYears">折叠全部年份</button>
+          </div>
         </div>
+        <div id="codeList"></div>
       </div>
-      <div id="codeList"></div>
     </div>
   </section>
 
@@ -2441,14 +2622,13 @@ function saveStore(k, obj) {
 let tplMast = loadStore(LS_TPL_KEY); // id -> "todo" | "fuzzy" | "done"
 let qMast = loadStore(LS_Q_KEY);     // qid -> "todo" | "review" | "done"
 
-function switchCwTab(paneId, scrollStudio) {
-  const wrap = $("#cwStudioWrap");
-  if (wrap && !wrap.open) wrap.open = true;
+function switchCwTab(paneId, scrollTop) {
   document.querySelectorAll("#cwNav button[data-cw]").forEach(b => b.classList.toggle("on", b.dataset.cw === paneId));
-  document.querySelectorAll("#cwStudioWrap .cw-pane").forEach(p => p.classList.toggle("on", p.id === paneId));
-  if (paneId !== "cw-anim" && typeof stopAnimPlay === "function") stopAnimPlay();
-  if (scrollStudio && wrap) {
-    window.scrollTo({ top: wrap.getBoundingClientRect().top + window.scrollY - 68, behavior: "smooth" });
+  document.querySelectorAll("#p-code > .cw-pane").forEach(p => p.classList.toggle("on", p.id === paneId));
+  if (paneId !== "cw-learn" && typeof stopAnimPlay === "function") stopAnimPlay();
+  const card = $("#cwStudioCard");
+  if (scrollTop && card) {
+    window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 64, behavior: "smooth" });
   }
 }
 const cwNavEl = $("#cwNav");
@@ -2982,7 +3162,7 @@ function openAnimById(aid) {
   if (idx < 0) return;
   stopAnimPlay();
   curAnimIdx = idx; curStepIdx = 0;
-  switchCwTab("cw-anim", true);
+  switchCwTab("cw-learn", true);
   renderAnimStage();
 }
 (function initAnimWorkbench() {
@@ -3325,6 +3505,27 @@ const RECITE_TPLS_B = [
       { c: "    Rev(A, 0, n - 1);", m: "3. 全数组逆置即完成右移！", z: 1 },
       { c: "}" }
     ]
+  },
+  { id: "T17", cat: "树与二叉树", badge: "2025 压轴原题！", title: "二叉树根到叶最长路径（值传递自动回溯）", anim: "tree_avl", tag: "树高/最长路径",
+    qids: ["2025.3.1"],
+    mantra: "path[len++] 记当前点，遇叶子更新 bestPath，len 用值传递递归返回自动回溯！",
+    steps: ["全局维护 bestPath[] 与 bestLen=0，递归参数传当前路径 path[] 与长度 len（值传递！）；", "进入结点先把 T->data 存入 path[len++]，若为叶子且 len>bestLen 则拷贝更新最优路径；", "继续递归左右子树 FindPath(T->lchild, path, len) 与 rchild，结束即得最长路径与长度。"],
+    lines: [
+      { c: "int bestPath[1000], bestLen = 0;" },
+      { c: "void LongestPath(BiTree T, int path[], int len) {" },
+      { c: "    if (T == NULL) return;" },
+      { c: "    path[len++] = T->data;", m: "1. 当前结点加入路径（len值传递免减1！）", z: 1 },
+      { c: "    if (T->lchild == NULL && T->rchild == NULL) {", m: "2. 到达叶子结点", z: 1 },
+      { c: "        if (len > bestLen) {", m: "更长则更新全局最优解", z: 1 },
+      { c: "            bestLen = len;" },
+      { c: "            for (int i = 0; i < len; i++) bestPath[i] = path[i];", z: 1 },
+      { c: "        }" },
+      { c: "        return;" },
+      { c: "    }" },
+      { c: "    LongestPath(T->lchild, path, len);", m: "3. 递归左、右子树", z: 1 },
+      { c: "    LongestPath(T->rchild, path, len);" },
+      { c: "}" }
+    ]
   }
 ];
 
@@ -3426,6 +3627,8 @@ function renderReciteList() {
 function openReciteById(tid) {
   reciteCat = "全部";
   switchCwTab("cw-recite", false);
+  const subBtn = document.querySelector('#rcSubNav button[data-rsub="rcSubTpl"]');
+  if (subBtn) subBtn.click();
   renderReciteList();
   const el = document.getElementById("tpl-" + tid);
   if (el) {
@@ -3436,6 +3639,7 @@ function openReciteById(tid) {
 }
 
 function jumpToCodeCard(qid) {
+  switchCwTab("cw-bank", false);
   if (!document.getElementById("q-" + qid)) {
     selTags.clear(); codeQText = ""; codeType = "all"; codeMast = "all"; codeYearsCollapsed = false;
     const cq = $("#cQ"); if (cq) cq.value = "";
@@ -3455,6 +3659,13 @@ function jumpToCodeCard(qid) {
 }
 
 (function initReciteEvents() {
+  const rsn = $("#rcSubNav");
+  if (rsn) rsn.addEventListener("click", function (e) {
+    const b = e.target.closest("button[data-rsub]"); if (!b) return;
+    const id = b.dataset.rsub;
+    rsn.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#cw-recite .rc-subpane").forEach(p => p.classList.toggle("on", p.id === id));
+  });
   const rm = $("#reciteModes"), rc = $("#reciteCats"), rl = $("#reciteList");
   if (rm) rm.addEventListener("click", function (e) {
     const b = e.target.closest("button[data-rm]"); if (!b) return;
@@ -3491,6 +3702,7 @@ function jumpToCodeCard(qid) {
     if (ga) { openAnimById(ga.dataset.aid); return; }
     const gt = e.target.closest(".rc-go-tag");
     if (gt) {
+      switchCwTab("cw-bank", false);
       selTags.clear(); selTags.add(gt.dataset.tag);
       renderCode();
       const bc = $("#codeListCard");

@@ -943,6 +943,8 @@ details.tag-fold #tagIndex{padding:10px 12px 6px}
   box-shadow:0 2px 7px rgba(15,23,42,.03);min-width:0;overflow:hidden}
 .hot-card.src-26{border-left:4px solid #ef4444;background:linear-gradient(180deg,#fffafa 0%,#fff 46px)}
 .hot-card.src-yt{border-left:4px solid #2f5bea}
+.hot-card.src-pred{border-left:4px solid #8b5cf6;background:linear-gradient(180deg,#faf7ff 0%,#fff 46px)}
+.hot-card.src-pred .hot-badge{background:#ede9fe;color:#6d28d9}
 .hot-card.src-zt{border-left:4px solid #0ea5e9}
 .hot-card.hst-done{border-left-color:#10b981}
 .hot-card.hst-review{border-left-color:#f59e0b}
@@ -1079,7 +1081,7 @@ details.qcard-ans>summary::before{content:"🔑 ";font-size:12px}
           <span class="cw-top-sub">考前 7 天策略：<b>主攻 ①② 吃透前面 25 分代码阅读/填空</b> → <b>③ 压轴大题背 3 句话稳混 15+ 分（不强求满分）</b></span>
         </div>
         <div class="cw-mini-progs">
-          <div class="cw-mp"><span>填空实战</span><b id="hotProgTxt">0 / 38 题</b><div class="cw-prog-bar"><i id="hotProgFill" style="width:0%"></i></div></div>
+          <div class="cw-mp"><span>填空实战</span><b id="hotProgTxt">0 / 44 题</b><div class="cw-prog-bar"><i id="hotProgFill" style="width:0%"></i></div></div>
           <div class="cw-mp"><span>必背母题</span><b id="tplProgTxt">0 / 21 套</b><div class="cw-prog-bar"><i id="tplProgFill" style="width:0%"></i></div></div>
           <div class="cw-mp"><span>历年全库</span><b id="qProgTxt">0 / 56 道</b><div class="cw-prog-bar ok"><i id="qProgFill" style="width:0%"></i></div></div>
         </div>
@@ -1088,7 +1090,7 @@ details.qcard-ans>summary::before{content:"🔑 ";font-size:12px}
       <div class="cw-nav" id="cwNav">
         <button class="on" data-cw="cw-hot">
           <span class="cw-step-dot">1</span>
-          <span><b>26真题 + 3套押题实战</b><i>头号主攻 · 38道原码点击翻牌填空</i></span>
+          <span><b>26真题 + 押题 + 27预测</b><i>头号主攻 · 44道短平快原码翻牌</i></span>
         </button>
         <button data-cw="cw-recite">
           <span class="cw-step-dot">2</span>
@@ -1109,9 +1111,18 @@ details.qcard-ans>summary::before{content:"🔑 ";font-size:12px}
     <div class="cw-pane on" id="cw-hot">
       <div class="card">
         <div class="hot-notice">
-          🎯 <b>最后 7 天头号抢分区（专攻试卷开头的程序阅读与代码填空题）：</b>
-          完整逐字收录 <b>2026 最新真题全 5 题（首题即共享栈 <code>TwStack</code> 的 <code>++S.top[0] / --S.top[1] / S.top[0]-- / S.top[1]++</code> 完整原码！）</b>、<b>桌面「押题」文件夹全部 3 套卷共 15 道程序阅读题</b>，以及 <b>18 道历年真题代码填空与阅读题</b>。点击代码里的黄色虚线框即可逐空自测核对！
+          🎯 <b>最后 7 天极简抓大放小策略（只盯 10–15 行短平快基础代码！）：</b>
+          2026 新题风非常明确——<b>不考长难怪题，专考严蔚敏课本最简单的基本操作挖空（如共享栈 Push/Pop、DFS 生成树）+ 往年大题下放填空（如 14/17 判 AVL 大题下放为第 5 题）</b>！本页已精筛：<b>2026 真题 5 题 + 3 套押题 15 题 + 6 道同段位高概率简单预测 + 18 道历年重考高频母题</b>。
         </div>
+        <details class="wk-fold" style="margin-bottom:11px">
+          <summary><b>🔁 以前考过的还会再考吗？（点开看重邮 802「原题重考 &amp; 大题下放填空」5 条铁证）</b></summary>
+          <div class="wk-fold-body" style="font-size:12.8px;line-height:1.72;color:var(--ink)">
+            <b>不仅会考，而且近三年重考率极高！命题组最爱干两件事：</b><br>
+            1️⃣ <b>隔年微调原题重考：</b><code>2023 阅读第4题</code> 刚考双链表交换 P 与后继，<code>2025 阅读第2题</code> 直接改成交换 p 与前驱重考；双链表后插更是在 <code>2012 / 2019 / 2020</code> 连考 3 次！<br>
+            2️⃣ <b>把早年压轴大题“降维”成第一大题代码填空：</b><code>2014 / 2017</code> 压轴大题「判平衡二叉树」→ 直接变成 <b><code>2026 阅读第5题（2空）</code></b>；<code>2018</code> 大题「求叶子数」→ 变成 <b><code>2024 阅读第5题</code></b>！<br>
+            3️⃣ <b>按这个规律，2027 最可能重考/下放的 6 个极简代码（已全部放进下方「🎯 27高概率简单预测」按钮）：</b>① <b>中序判 BST</b>（15/24 两考大题，最像今年判 AVL 下放！）；② <b>带头结点链队入队出队</b>（25考循环链队、26考共享栈，同章姊妹题）；③ <b>折半查找 10 行迭代</b>（26查找填空轮空）；④ <b>单链表头插逆置</b>（考过5次大题尚未考单题填空）；⑤ <b>顺序表插删移位</b>；⑥ <b>中序线索化 / 哨兵直接插入排序</b>（19考过读码，26排序轮空）。
+          </div>
+        </details>
         <div class="hot-toolbar">
           <input type="search" id="hotQ" placeholder="🔍 搜代码语句、函数名或考点（如 top[0] / TwStack / reorder / nextGreater / 队列 / 拓扑…）">
           <div class="hot-acts">
@@ -2984,6 +2995,130 @@ const HOT_BANK = [
       "🧮 <b>模拟 <code>a = [4, 2, 6, 3, 5]<\/code>：<\/b>从右往左算：5→-1，3→5，6→-1，2→6，4→6，故 <b><code>ans = [6, 6, -1, 5, -1]<\/code><\/b>。每个下标最多进栈 1 次、出栈 1 次，<b>时间复杂度 <code>O(n)<\/code><\/b>，辅助栈<b>额外空间复杂度 <code>O(n)<\/code><\/b>。"
     ],
     "tplId": "T03"
+  },
+  {
+    "id": "P27-1",
+    "grp": "27高概率预测",
+    "badge": "🎯 2027高概率简单填空 · 预测1",
+    "cat": "查找与排序",
+    "score": "3 空 · 10行极简",
+    "title": "有序顺序表折半查找（二分查找 Binary_Search）",
+    "stem": "【预测理由：2026 整卷未考查找代码填空，严蔚敏教材最经典 10 行短代码！】在升序顺序表 L 中折半查找关键字 key，找到返回下标，否则返回 -1。",
+    "code": "int Binary_Search(SqList L, ElemType key) {\n    int low = 0, high = L.length - 1, mid;\n    while ({{0}}) {\n        mid = (low + high) / 2;\n        if (L.data[mid] == key) return mid;\n        else if (L.data[mid] > key) {{1}};\n        else                        {{2}};\n    }\n    return -1;\n}",
+    "blanks": [
+      "low <= high",
+      "high = mid - 1",
+      "low = mid + 1"
+    ],
+    "explain": [
+      "① <b><code>low &lt;= high<\/code><\/b>：⚠️ 必带等号 <code>&lt;=<\/code>！当只剩 1 个元素（<code>low == high<\/code>）时仍需比较最后一次，写成 <code>&lt;<\/code> 会漏查边界元素！",
+      "② <b><code>high = mid - 1<\/code><\/b>（中间值偏大，去左半区找）　③ <b><code>low = mid + 1<\/code><\/b>（中间值偏小，去右半区找）。时间复杂度 <code>O(log n)<\/code>。"
+    ],
+    "tplId": ""
+  },
+  {
+    "id": "P27-2",
+    "grp": "27高概率预测",
+    "badge": "🎯 2027高概率简单填空 · 预测2",
+    "cat": "栈与队列",
+    "score": "3 空 · 共享栈同级",
+    "title": "带头结点链式队列 EnQueue / DeQueue（单结点出队复原尾指针！）",
+    "stem": "【预测理由：2025 考循环链队、2026 考共享栈，同章唯一未考的课本标准 12 行代码！】Q 为带头结点的链式队列，front 指头结点，rear 指队尾结点，补全入队与出队。",
+    "code": "void InitQueue(LinkQueue &Q) {\n    Q.front = Q.rear = (LinkNode*)malloc(sizeof(LinkNode));\n    Q.front->next = NULL;\n}\nvoid EnQueue(LinkQueue &Q, ElemType x) {\n    LinkNode *s = (LinkNode*)malloc(sizeof(LinkNode));\n    s->data = x; s->next = NULL;\n    {{0}};\n    Q.rear = s;\n}\nbool DeQueue(LinkQueue &Q, ElemType &x) {\n    if (Q.front == Q.rear) return false;\n    LinkNode *p = Q.front->next;\n    x = p->data;\n    Q.front->next = p->next;\n    if ({{1}}) {{2}};\n    free(p);\n    return true;\n}",
+    "blanks": [
+      "Q.rear->next = s",
+      "Q.rear == p",
+      "Q.rear = Q.front"
+    ],
+    "explain": [
+      "① <b><code>Q.rear->next = s<\/code><\/b>：新结点挂到原队尾之后，紧接着下一行更新 <code>Q.rear = s<\/code>。",
+      "② <b><code>Q.rear == p<\/code><\/b>　③ <b><code>Q.rear = Q.front<\/code><\/b>：⚠️ 课本头号易错点！当队列仅剩最后 1 个元素 <code>p<\/code> 被删后变空队，必须把 <code>Q.rear<\/code> 拉回指向头结点 <code>Q.front<\/code>，否则 <code>Q.rear<\/code> 变成悬空野指针！"
+    ],
+    "tplId": "T06"
+  },
+  {
+    "id": "P27-3",
+    "grp": "27高概率预测",
+    "badge": "🎯 2027高概率简单填空 · 预测3",
+    "cat": "链表",
+    "score": "4 空 · 下标基本功",
+    "title": "顺序表插入 ListInsert（倒序后移）& 删除 ListDelete（正序前移）",
+    "stem": "【预测理由：与 2026 共享栈同属“纯下标移动简单题”，严蔚敏第 2 章开篇母题！】位序 i 从 1 开始（对应数组下标 i-1），补全顺序表插入与删除核心代码。",
+    "code": "bool ListInsert(SqList &L, int i, ElemType e) {\n    if (i < 1 || i > L.length + 1 || L.length >= MaxSize) return false;\n    for (int j = L.length; {{0}}; j--)\n        L.data[j] = {{1}};\n    L.data[i - 1] = e;\n    L.length++;\n    return true;\n}\nbool ListDelete(SqList &L, int i, ElemType &e) {\n    if (i < 1 || i > L.length) return false;\n    e = L.data[i - 1];\n    for (int j = i; {{2}}; j++)\n        L.data[j - 1] = {{3}};\n    L.length--;\n    return true;\n}",
+    "blanks": [
+      "j >= i",
+      "L.data[j - 1]",
+      "j < L.length",
+      "L.data[j]"
+    ],
+    "explain": [
+      "①② <b>插入必倒着往后挪<\/b>（从表尾起）：<b><code>j &gt;= i<\/code><\/b>，<b><code>L.data[j - 1]<\/code><\/b>（把下标 <code>i-1 .. length-1<\/code> 依次右移到 <code>i .. length<\/code>，防止覆盖）。",
+      "③④ <b>删除必正着往前挪<\/b>（从被删后一位起）：<b><code>j &lt; L.length<\/code><\/b>，<b><code>L.data[j]<\/code><\/b>。两者平均时间复杂度均为 <code>O(n)<\/code>。"
+    ],
+    "tplId": ""
+  },
+  {
+    "id": "P27-4",
+    "grp": "27高概率预测",
+    "badge": "🎯 2027高概率简单填空 · 预测4（往年大题下放！）",
+    "cat": "树与二叉树",
+    "score": "3 空 · 15/24两考大题",
+    "title": "中序递归判断二叉排序树 isBST（仿 2026 将判 AVL 大题下放填空！）",
+    "stem": "【预测理由：2026 第 5 题刚把 2014/2017 大题“判 AVL”下放成 2 空填空；2015/2024 考过两次大题的“判 BST”是 2027 大题下放头号种子！】利用中序前驱 pre 判断 T 是否为严格递增的二叉排序树。",
+    "code": "int pre = -32768; // 全局变量，保存当前中序前驱结点的值\nbool isBST(BiTree T) {\n    if (T == NULL) return true;\n    if ({{0}}) return false;\n    if ({{1}}) return false;\n    {{2}};\n    return isBST(T->rchild);\n}",
+    "blanks": [
+      "!isBST(T->lchild)",
+      "T->data <= pre",
+      "pre = T->data"
+    ],
+    "explain": [
+      "① <b><code>!isBST(T->lchild)<\/code><\/b>（先递归检查左子树是否为 BST）。",
+      "② <b><code>T->data &lt;= pre<\/code><\/b>（BST 中序序列必须严格递增，若当前值 <code>&lt;=<\/code> 前驱值直接返回 false）。",
+      "③ <b><code>pre = T->data<\/code><\/b>（⚠️ 极易漏！去右子树前必须把当前结点值更新为新的中序前驱 <code>pre<\/code>！）。"
+    ],
+    "tplId": "T15"
+  },
+  {
+    "id": "P27-5",
+    "grp": "27高概率预测",
+    "badge": "🎯 2027高概率简单填空 · 预测5",
+    "cat": "树与二叉树",
+    "score": "3 空 · 严蔚敏经典",
+    "title": "二叉树中序递归线索化 InThread（pre 指针双向穿线）",
+    "stem": "【预测理由：重邮每年必考中序线索树画图，其课本构造代码仅 10 行且对称工整，极适合出阅读填空！】ltag/rtag 为 0 表示指向孩子，为 1 表示指向前驱/后继线索。",
+    "code": "void InThread(ThreadTree &p, ThreadTree &pre) {\n    if (p != NULL) {\n        InThread(p->lchild, pre);\n        if (p->lchild == NULL) {\n            {{0}};\n            p->ltag = 1;\n        }\n        if (pre != NULL && pre->rchild == NULL) {\n            {{1}};\n            pre->rtag = 1;\n        }\n        {{2}};\n        InThread(p->rchild, pre);\n    }\n}",
+    "blanks": [
+      "p->lchild = pre",
+      "pre->rchild = p",
+      "pre = p"
+    ],
+    "explain": [
+      "① <b><code>p->lchild = pre<\/code><\/b>（当前结点左空，左线索指向前驱 <code>pre<\/code>）。",
+      "② <b><code>pre->rchild = p<\/code><\/b>（前驱结点右空，前驱的右线索指向后继即当前结点 <code>p<\/code>！）。",
+      "③ <b><code>pre = p<\/code><\/b>（当前结点访问完毕，自身成为下一个结点的前驱，再递归右子树）。"
+    ],
+    "tplId": ""
+  },
+  {
+    "id": "P27-6",
+    "grp": "27高概率预测",
+    "badge": "🎯 2027高概率简单填空 · 预测6",
+    "cat": "查找与排序",
+    "score": "3 空 · 19真题同源",
+    "title": "带哨兵直接插入排序 InsertSort（2019 考过读码，2026 排序轮空！）",
+    "stem": "【预测理由：2019 真题考过完全相同的哨兵插入排序读码，2026 排序代码题轮空！】待排元素存于 A[1..n]，A[0] 用作哨兵，按升序排序。",
+    "code": "void InsertSort(ElemType A[], int n) {\n    int i, j;\n    for (i = 2; i <= n; i++) {\n        if (A[i] < A[i - 1]) {\n            {{0}};\n            for (j = i - 1; {{1}}; --j)\n                A[j + 1] = A[j];\n            {{2}};\n        }\n    }\n}",
+    "blanks": [
+      "A[0] = A[i]",
+      "A[0] < A[j]",
+      "A[j + 1] = A[0]"
+    ],
+    "explain": [
+      "① <b><code>A[0] = A[i]<\/code><\/b>（将待插元素暂存到哨兵位 <code>A[0]<\/code>，既备份了原值，又免去每轮判 <code>j &gt;= 1<\/code> 越界）。",
+      "② <b><code>A[0] &lt; A[j]<\/code><\/b>（⚠️ 注意严格小于号 <code>&lt;<\/code> 保证相等元素不后移，从而维持排序<b>稳定性<\/b>！这正是 2019.2.5 真题原问！）。",
+      "③ <b><code>A[j + 1] = A[0]<\/code><\/b>（内循环停在第一个 <code>&lt;= A[0]<\/code> 的 <code>j<\/code> 处，故插到 <code>j + 1<\/code> 位置）。"
+    ],
+    "tplId": ""
   },
   {
     "id": "Z25-1",
@@ -4994,6 +5129,7 @@ function renderHotFilters() {
     ["押题卷一", "📄 押题卷一"],
     ["押题卷二", "📄 押题卷二"],
     ["押题卷三", "📄 押题卷三"],
+    ["27高概率预测", "🎯 27高概率简单预测"],
     ["23-25真题", "📘 2023–2025真题"],
     ["早年经典填空", "⭐ 早年经典填空"],
     ["未掌握", "⏳ 未掌握"]
@@ -5034,7 +5170,7 @@ function renderHotList() {
   }
   box.innerHTML = rows.map(function (it) {
     const mst = hotMast[it.id] || "todo";
-    const srcCls = it.grp === "2026真题" ? "src-26" : (it.grp.indexOf("押题") === 0 ? "src-yt" : "src-zt");
+    const srcCls = it.grp === "2026真题" ? "src-26" : (it.grp === "27高概率预测" ? "src-pred" : (it.grp.indexOf("押题") === 0 ? "src-yt" : "src-zt"));
     const openNow = hotOpenAll || !!kw || it.id === "H26-2";
     const cNote = (it.blanks && it.blanks.length) ? ("共 " + it.blanks.length + " 空 · 点击代码内黄框翻开答案") : "读程序写结果 / 复杂度分析";
     return '<div class="hot-card ' + srcCls + ' hst-' + mst + '" id="hot-' + it.id + '">' +

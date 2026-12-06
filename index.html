@@ -1124,7 +1124,7 @@ details.qcard-ans>summary::before{content:"🔑 ";font-size:12px}
           </div>
         </details>
         <div class="hot-toolbar">
-          <input type="search" id="hotQ" placeholder="🔍 搜代码语句、函数名或考点（如 top[0] / TwStack / reorder / nextGreater / 队列 / 拓扑…）">
+          <input type="search" id="hotQ" placeholder="🔍 搜题号 Q01~Q44、代码语句或函数名（如 Q01 / Q21 / top[0] / reorder / nextGreater…）">
           <div class="hot-acts">
             <button class="btn sm-btn" id="hotCoverAll">🙈 全部遮住自测</button>
             <button class="btn sm-btn" id="hotRevealAll">👀 全部展开答案</button>
@@ -5105,7 +5105,14 @@ function updateProgressUI() {
   if (qFill) qFill.style.width = Math.round(qDone / CODEQ.length * 100) + "%";
 }
 
-/* ---------- 视图 ①：38 道 2026真题 + 3套押题 + 历年填空实战 ---------- */
+/* ---------- 视图 ①：44 道 2026真题 + 3套押题 + 27预测 + 历年填空实战 ---------- */
+HOT_BANK.forEach(function (it, idx) {
+  it.seq = "Q" + (idx + 1 < 10 ? "0" + (idx + 1) : (idx + 1));
+});
+DESIGN_9.forEach(function (d, idx) {
+  d.seq = "D" + (idx + 1 < 10 ? "0" + (idx + 1) : (idx + 1));
+});
+
 function renderHotCode(src, blanks, forceOpen) {
   let tmp = String(src || "");
   (blanks || []).forEach(function (_, idx) {
@@ -5154,7 +5161,7 @@ function renderHotList() {
     if (hotGrp === "未掌握") { if (hotMast[it.id] === "done") return false; }
     else if (hotGrp !== "全部" && it.grp !== hotGrp) return false;
     if (kw) {
-      const hay = (it.badge + " " + it.title + " " + it.stem + " " + it.code + " " +
+      const hay = (it.seq + " " + it.id + " " + it.badge + " " + it.cat + " " + it.title + " " + it.stem + " " + it.code + " " +
         (it.blanks || []).join(" ") + " " + (it.explain || []).join(" ")).toLowerCase();
       if (hay.indexOf(kw) < 0) return false;
     }
@@ -5175,8 +5182,8 @@ function renderHotList() {
     const cNote = (it.blanks && it.blanks.length) ? ("共 " + it.blanks.length + " 空 · 点击代码内黄框翻开答案") : "读程序写结果 / 复杂度分析";
     return '<div class="hot-card ' + srcCls + ' hst-' + mst + '" id="hot-' + it.id + '">' +
       '<div class="hot-head">' +
+        '<span class="rc-id">' + it.seq + ' · ' + escT(it.cat) + '</span>' +
         '<span class="hot-badge">' + escT(it.badge) + '</span>' +
-        '<span class="hot-cat">' + escT(it.cat) + '</span>' +
         '<span class="hot-score">' + escT(it.score) + '</span>' +
         '<div class="q-mast" data-hid="' + it.id + '">' +
           '<button class="' + (mst === "todo" ? "on" : "") + '" data-hm="todo">未刷</button>' +
@@ -5263,7 +5270,7 @@ function renderDesignList() {
   const rows = DESIGN_9.filter(d => dsPaper === "全部" || d.paper.indexOf(dsPaper) === 0);
   lbox.innerHTML = rows.map(function (d) {
     return '<div class="ds-card" id="ds-' + d.id + '">' +
-      '<div class="ds-head"><span class="ds-paper">' + escT(d.paper) + '</span><span class="hot-cat">' + escT(d.cat) + '</span></div>' +
+      '<div class="ds-head"><span class="rc-id">' + d.seq + ' · ' + escT(d.cat) + '</span><span class="ds-paper">' + escT(d.paper) + '</span></div>' +
       '<h4 class="ds-title">' + escT(d.title) + '</h4>' +
       '<div class="ds-quick">' +
         '<div class="ds-qrow"><b class="qlbl">✅ 第(1)问·基本思想（2分白捡）：</b>' + escT(d.idea) + '</div>' +

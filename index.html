@@ -988,6 +988,14 @@ details.hot-exp[open]>summary{border-bottom:1px dashed #cfe0ff;background:#eef5f
 .ds-cheat-box ul{margin:0;padding-left:17px;font-size:12.6px;line-height:1.68;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
 .ds-cheat-box code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.8px;background:#e8f0fe;color:#1d4ed8;padding:1px 5px;border-radius:4px}
 .ds-card{border:1px solid #dbe4f3;border-left:4px solid #6366f1;border-radius:12px;padding:13px 15px;background:#fff;margin-bottom:12px;min-width:0;overflow:hidden}
+.ds-card.ds-26{border-left:4px solid #ef4444;background:linear-gradient(180deg,#fffafa 0%,#fff 52px)}
+.ds-card.ds-26 .ds-paper{background:#fee2e2;color:#b91c1c}
+.ds-card.ds-real{border-left:4px solid #2563eb;background:linear-gradient(180deg,#f8fbff 0%,#fff 48px)}
+.ds-card.ds-real .ds-paper{background:#dbeafe;color:#1d4ed8}
+.ds-card.ds-pred{border-left:4px solid #8b5cf6;background:linear-gradient(180deg,#faf7ff 0%,#fff 48px)}
+.ds-card.ds-pred .ds-paper{background:#ede9fe;color:#6d28d9}
+.ds-card.ds-mock{border-left:4px solid #94a3b8}
+.ds-card.ds-mock .ds-paper{background:#f1f5f9;color:#475569}
 .ds-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .ds-paper{font-size:11.8px;font-weight:800;padding:2px 9px;border-radius:99px;background:#eef2ff;color:#4338ca}
 .ds-title{margin:0 0 8px;font-size:14.5px;font-weight:800;color:var(--ink)}
@@ -1098,7 +1106,7 @@ details.qcard-ans>summary::before{content:"🔑 ";font-size:12px}
         </button>
         <button data-cw="cw-design">
           <span class="cw-step-dot">3</span>
-          <span><b>压轴大题·保底混分包</b><i>不强求满分 · 稳混15分套话 + 押题9题</i></span>
+          <span><b>压轴大题·真题为本</b><i>23–26改革真题11道置顶 + 27预测 + 混分壳</i></span>
         </button>
         <button data-cw="cw-bank">
           <span class="cw-step-dot">4</span>
@@ -1159,98 +1167,121 @@ details.qcard-ans>summary::before{content:"🔑 ";font-size:12px}
       </div>
     </div>
 
-    <!-- ==================== 视图 ③：压轴程序设计大题 · 保底混分急救包 ==================== -->
+    <!-- ==================== 视图 ③：压轴程序设计大题（真题为本：2023–2026 改革真题 11 道置顶！） ==================== -->
     <div class="cw-pane" id="cw-design">
       <div class="card">
         <div class="sec-bar">
-          <h3 class="sec-h">🛟 压轴算法设计题（3 题 × 10 分 = 30 分）· 不强求满分「稳混 15–20 分」攻略</h3>
-          <span class="sec-sub">重邮 802 压轴题按小问踩点给分、不上机编译！哪怕核心代码不全会，按下面三步写也能稳拿一半分以上</span>
+          <h3 class="sec-h">🛟 压轴算法设计题（3 题 × 10 分 = 30 分）· 以 2023–2026 改革真题为本「稳抓 18–22 分」攻略</h3>
+          <span class="sec-sub">2026 压轴真题重大风向变化：简单遍历下放第一大题填空，压轴 3 题全面转向「王道/课本经典构造与模拟母题」（仅设思想/步骤 + C代码两问！）</span>
         </div>
         <div class="ps-banner">
-          <b>⚡ 考场最后 20 分钟抢分算账（对照押题卷真实赋分标准：每题 = 思想 2分 + 代码 6分 + 复杂度 2分）：</b>
+          <b>⚡ 结合 2026 最新真题的考场最后 25 分钟抢分铁律（1 链表 + 1 二叉树 + 1 邻接表图）：</b>
           <div class="ps-rules">
-            <span>1️⃣ <b>先把 3 道题的第 (1) 问和第 (3) 问全写上（白捡 4分 × 3 = 12分！）：</b>哪怕第 (2) 问代码一行没动，只要写出中文设计思想 + 时间/空间复杂度，12 分直接入袋！</span>
-            <span>2️⃣ <b>第 (2) 问代码只求踩步骤分（再混 2~4分 × 3 = 6~12分）：</b>必写 <b>函数头 + 首行判空 <code>if (!p) return 0;</code> + 外层遍历主循环 + 2 句中文注释</b>！链表/树题实在想不出原地 <code>O(1)</code> 解法，直接开辅助数组 <code>int A[1000]</code> 把元素抄进数组处理完再填回去，保底拿 4/6 分！</span>
-            <span>3️⃣ <b>铁律：</b>绝不为 1 道压轴题死磕 25 分钟！每题严格限时 5–6 分钟把「思想 + 判空循环壳 + 复杂度」铺满，总分远高于死磕一题交两道白卷！</span>
+            <span>1️⃣ <b>先把 3 道题的第 (1) 问「核心思想 / 实现步骤」全写满（保底先拿 3~4分 × 3 = 10~12分！）：</b>2025–2026 真题均取消单独第(3)问，仅设「(1) 简述思想/实现步骤 + (2) 编写 C 代码（关键处注释）」，在(1)末尾顺手附一句时间/空间复杂度最稳妥！</span>
+            <span>2️⃣ <b>看清 2026 新题风 + 动笔前必瞄卷面 <code>typedef</code> 字段名：</b>2026 考了「约瑟夫循环链表建环 + 先中序数组递归建二叉树 + 邻接表验证拓扑序列」——且 <b>2026 第3题原卷 <code>VNode</code> 用 <code>firstarc</code> 而 <code>ArcNode</code> 却用 <code>next</code>（2025 用 <code>first/next</code>）</b>，考场务必照抄卷面印的字段名！</span>
+            <span>3️⃣ <b>第 (2) 问代码按步骤踩点给分、不上机编译：</b>必写 <b>函数头 + 边界判空 + 主循环/递归结构 + 3 句中文关键注释</b>！每题限时 6–7 分钟铺满结构，绝不死磕一题交两道白卷！</span>
           </div>
         </div>
 
         <div class="ds-cheat-grid">
           <div class="ds-cheat-box">
-            <h4>📋 第 (1) 问 · 万金油「基本设计思想」套话（2 分直接抄）</h4>
+            <h4>📋 第 (1) 问 · 改革真题高频「核心思想 / 实现步骤」模板（直接套写）</h4>
             <ul>
-              <li><b>链表找倒数第 k / 中点：</b>设快慢指针 <code>fast, slow</code>，先让 <code>fast</code> 走 <code>k</code> 步判越界，再与 <code>slow</code> 同步后移至表尾定位目标及其前驱，修改指针完成操作。</li>
-              <li><b>链表分区 / 归并 / 差集：</b>设工作指针单趟扫描原链表，按条件将结点尾插挂接到结果链末尾（或相等时摘除并 <code>free</code>），最后封尾置 <code>NULL</code>。</li>
-              <li><b>二叉树路径 / 剪枝计数：</b>采用先序/后序递归遍历，空树直接返回；用数组 <code>path[len]</code> 记录根到当前结点路径（或利用 BST 左小右大剪枝），在叶子处更新/输出结果。</li>
-              <li><b>二叉树按层统计（最右结点/繁杂度）：</b>借辅助队列层序遍历，每层循环开头先取队列长度 <code>sz</code> 锁死本层结点数，内层出队 <code>sz</code> 次处理本层并将左右孩子入队。</li>
-              <li><b>无向图简单路径 / 判树：</b>用邻接表 DFS 搜索，<code>visited[]</code> 标记防重；判树检查“无回边且访问顶点数等于 n”；求简单路径在分支退回前将 <code>visited[u]=0</code> 回溯恢复。</li>
+              <li><b>循环单链表建环与模拟（26真题约瑟夫）：</b>尾插建立 <code>1..n</code> 不带头循环单链表（<code>tail-&gt;next=head</code>），维护当前指针 <code>p</code> 与紧邻前驱 <code>pre</code> 先走 <code>s-1</code> 步到起点，再循环 <code>n</code> 轮每轮走 <code>m-1</code> 步打印并执行 <code>pre-&gt;next=p-&gt;next; free(p)</code>。</li>
+              <li><b>链表快慢指针 / 折半重排（25真题/27预测）：</b>用快慢指针单趟定位倒数第 <code>k</code> 个结点或链表中点，拆出后半段用头插法原地逆置，再按题意拼接或交错合并。</li>
+              <li><b>遍历序列数组递归建二叉树（26真题先+中 / 27预测后+中）：</b>由先序首元素 <code>A[l1]</code>（或后序末元素 <code>C[h1]</code>）建立根结点，在中序 <code>B[l2..h2]</code> 查找根位置 <code>i</code> 得左子树结点数 <code>llen = i - l2</code>，划分左右子区间递归建立左、右子树。</li>
+              <li><b>邻接表拓扑序列验证 / 有向判环（26真题/27预测）：</b>先遍历邻接表统计各顶点初始入度 <code>indegree[]</code>；按给定序列依次检查当前顶点 <code>indegree[u] == 0</code>（否则非法返 0），并将其所有邻接点入度减 1。</li>
+              <li><b>邻接表简单路径回溯（24/25真题）：</b>从起点做 DFS，置 <code>visited[u]=1</code> 防重复踩点，满足步数 <code>k</code> 或经过点条件到达终点即成功；某分支退回前必置 <code>visited[u]=0</code> 回溯解锁。</li>
             </ul>
           </div>
           <div class="ds-cheat-box">
-            <h4>⏱️ 第 (3) 问 · 时间与额外空间复杂度速填表（2 分直接抄）</h4>
+            <h4>⏱️ 顺手附在(1)末尾 · 时空复杂度速查（防隐性踩分点）</h4>
             <ul>
-              <li><b>单链表一趟扫描（快慢指针/分区/逆置）：</b>时间 <code>O(n)</code>，额外空间 <code>O(1)</code>。</li>
-              <li><b>两有序链表归并 / 交集 / 差集：</b>时间 <code>O(n + m)</code>，额外空间 <code>O(1)</code>。</li>
-              <li><b>二叉树递归（判 AVL / BST剪枝 / 求高）：</b>最坏时间 <code>O(n)</code>，递归栈空间 <code>O(h)</code>（最坏单支树 <code>O(n)</code>，平衡时 <code>O(log n)</code>）。</li>
-              <li><b>二叉树层序遍历（队列最大层宽 w）：</b>时间 <code>O(n)</code>，队列辅助空间 <code>O(w)</code>（最坏 <code>O(n)</code>）。</li>
-              <li><b>图邻接表普通 DFS / BFS / 判树：</b>时间 <code>O(V + E)</code>，额外空间 <code>O(V)</code>。</li>
-              <li><b>图邻接表简单路径回溯枚举：</b>长 k 路径最坏时间上界 <code>O(n^k)</code>（任意长简单路径上界 <code>O(V!)</code>），额外空间 <code>O(V)</code>。</li>
+              <li><b>单链表一趟快慢指针 / 局部逆置 / 折半重排：</b>时间 <code>O(n)</code>，额外空间 <code>O(1)</code>（约瑟夫模拟 <code>n</code> 轮每轮 <code>m</code> 步为时间 <code>O(nm)</code>）。</li>
+              <li><b>先中序 / 中后序数组递归构造二叉链表：</b>平均时间 <code>O(n log n)</code>（最坏单支树 <code>O(n^2)</code>），递归栈空间 <code>O(h)</code>。</li>
+              <li><b>二叉树递归（判 BST / 最长根叶路径 / 求 WPL）：</b>时间 <code>O(n)</code>，递归栈额外空间 <code>O(h)</code>（最坏 <code>O(n)</code>）。</li>
+              <li><b>二叉树/矩阵广搜（24真题繁杂度 / 23真题多源 BFS）：</b>树层序时间 <code>O(n)</code>、空间 <code>O(w)</code>；<code>n×m</code> 矩阵多源 BFS 时间与空间均为 <code>O(nm)</code>。</li>
+              <li><b>图邻接表拓扑验证 / 有向判环 / 普通 DFS·BFS：</b>时间 <code>O(|V| + |E|)</code>，辅助数组空间 <code>O(|V|)</code>。</li>
+              <li><b>图邻接表简单路径回溯搜索（24/25真题）：</b>长 <code>k</code> 路径时间上界 <code>O(|V|^k)</code>（任意长上界 <code>O(|V|!)</code>），额外空间 <code>O(|V|)</code>。</li>
             </ul>
           </div>
         </div>
 
         <details class="wk-fold">
-          <summary><b>⚡ 点此展开：5 套 8 行「极速类 C 伪代码救命万能壳」（考场没时间时直接套）</b></summary>
+          <summary><b>⚡ 点此展开：6 套严蔚敏标准命名「8 行救命伪代码万能壳」（含 2026 最新建树与拓扑验证母壳！）</b></summary>
           <div class="wk-fold-body">
             <div class="ps-grid">
               <div class="ps-card">
-                <div class="ps-head"><span class="rc-id">万能壳 1 · 链表</span><h4>链表快慢 / 删改 / 辅助数组暴力救命壳</h4></div>
-                <pre class="sp-mini-code"><code>Node* LinkSolve(Node *L, int k) {
-    if (L == NULL) return NULL;                     // ① 首行判空先拿分
-    Node *pre = L, *p = L->next;
-    while (p != NULL) {                             // ② 单趟扫描骨架
-        if (/* 满足删除或摘取条件 */) { pre->next = p->next; free(p); p = pre->next; }
-        else { pre = p; p = p->next; }
-    }
-    return L;
-} // ★ 实在不会原地改链：开 int A[1000] 把链表值抄进数组处理完再写回链表，稳拿 60%+ 分！</code></pre>
-              </div>
-              <div class="ps-card">
-                <div class="ps-head"><span class="rc-id">万能壳 2 · 二叉树递归/路径</span><h4>二叉树递归汇总 &amp; 根到叶路径壳（值传递免手动回溯）</h4></div>
-                <pre class="sp-mini-code"><code>void TreeDFS(Tree *T, int path[], int len) {
-    if (T == NULL) return;                          // ① 空树出口必写
-    path[len++] = T->val;                           // ② 记入当前路径（len值传递自动回溯）
-    if (T->l == NULL && T->r == NULL) {             // ③ 叶子结点判定处理
-        /* 比较最大长度 / 打印 path[0..len-1] */
-        return;
-    }
-    TreeDFS(T->l, path, len); TreeDFS(T->r, path, len);
+                <div class="ps-head"><span class="rc-id">万能壳 1 · 26真题建树</span><h4>先序+中序（或后序+中序）递归建立二叉链表壳</h4></div>
+                <pre class="sp-mini-code"><code>BiTree PreInCreate(ElemType A[], ElemType B[], int l1, int h1, int l2, int h2) {
+    if (l1 &gt; h1) return NULL;                       // ① 空区间返回 NULL
+    BiTree root = (BiTNode*)malloc(sizeof(BiTNode));
+    root-&gt;data = A[l1];                             // ② 先序首 A[l1]（若后序则改末尾 C[h1]）
+    int i = l2; while (B[i] != root-&gt;data) i++;
+    int llen = i - l2;                              // ③ 算左子树长度 llen = i - l2
+    root-&gt;lchild = PreInCreate(A, B, l1 + 1, l1 + llen, l2, i - 1);
+    root-&gt;rchild = PreInCreate(A, B, l1 + llen + 1, h1, i + 1, h2);
+    return root;
 }</code></pre>
               </div>
               <div class="ps-card">
-                <div class="ps-head"><span class="rc-id">万能壳 3 · 二叉树层序</span><h4>二叉树按层锁长壳（通杀每层最右结点 / 树宽 / 繁杂度）</h4></div>
-                <pre class="sp-mini-code"><code>void LevelSolve(Tree *root) {
-    if (!root) return;
-    Tree *Q[1000]; int f = 0, r = 0; Q[r++] = root;
-    while (f < r) {
+                <div class="ps-head"><span class="rc-id">万能壳 2 · 26真题拓扑</span><h4>邻接表统计入度 &amp; 验证拓扑序列/判有向环壳</h4></div>
+                <pre class="sp-mini-code"><code>int IsTopoOrder(ALGraph G, int seq[], int n) {
+    int indeg[MaxVertexNum] = {0};
+    for (int i = 0; i &lt; G.vexnum; i++)              // ① 扫全图边表统计各点初始入度
+        for (ArcNode *p = G.vertices[i].firstarc; p; p = p-&gt;next) indeg[p-&gt;adjvex]++;
+    for (int k = 0; k &lt; n; k++) {                   // ② 按序检查入度是否为 0 并消边
+        int u = seq[k]; // 若 seq 存顶点值则先 LocateVex
+        if (indeg[u] != 0) return 0;
+        for (ArcNode *p = G.vertices[u].firstarc; p; p = p-&gt;next) indeg[p-&gt;adjvex]--;
+    }
+    return 1;
+}</code></pre>
+              </div>
+              <div class="ps-card">
+                <div class="ps-head"><span class="rc-id">万能壳 3 · 链表建环/扫描</span><h4>循环链表模拟 &amp; 单链表快慢/头插逆置万能壳</h4></div>
+                <pre class="sp-mini-code"><code>// 1. 建 1..n 循环单链表：尾插连接后 tail-&gt;next = head; 设 p=head, pre=tail;
+// 2. 带头单链表快慢找中点 + 后半头插逆置：
+LNode *slow = L-&gt;next, *fast = L-&gt;next;
+while (fast-&gt;next &amp;&amp; fast-&gt;next-&gt;next) { slow = slow-&gt;next; fast = fast-&gt;next-&gt;next; }
+LNode *p = slow-&gt;next, *r; slow-&gt;next = NULL;
+while (p) { r = p-&gt;next; p-&gt;next = head2-&gt;next; head2-&gt;next = p; p = r; }</code></pre>
+              </div>
+              <div class="ps-card">
+                <div class="ps-head"><span class="rc-id">万能壳 4 · 二叉树路径/WPL</span><h4>二叉树先序路径记录 &amp; 叶结点汇总壳（25真题）</h4></div>
+                <pre class="sp-mini-code"><code>void TreeDFS(BiTree T, ElemType path[], int depth) {
+    if (T == NULL) return;                          // ① 空树出口必写
+    path[depth++] = T-&gt;data;                        // ② depth 值传递退栈自动回溯
+    if (T-&gt;lchild == NULL &amp;&amp; T-&gt;rchild == NULL) {   // ③ 叶子处更新最长路径或累加 WPL
+        /* 更新 maxLen 并拷贝 path，或 ans += T-&gt;weight * (depth - 1) */
+        return;
+    }
+    TreeDFS(T-&gt;lchild, path, depth); TreeDFS(T-&gt;rchild, path, depth);
+}</code></pre>
+              </div>
+              <div class="ps-card">
+                <div class="ps-head"><span class="rc-id">万能壳 5 · 二叉树层序</span><h4>数组队列按层锁长壳（24真题繁杂度 / 树宽 / 右视图）</h4></div>
+                <pre class="sp-mini-code"><code>void LevelSolve(BiTree T) {
+    if (T == NULL) return;
+    BiTree Q[MaxSize]; int f = 0, r = 0; Q[r++] = T;
+    while (f &lt; r) {
         int sz = r - f;                             // ★ 锁死本层结点数
-        for (int i = 0; i < sz; i++) {
-            Tree *p = Q[f++];
-            if (i == sz - 1) printf("%d ", p->val); // 本层最后一个即最右结点
-            if (p->l) Q[r++] = p->l;
-            if (p->r) Q[r++] = p->r;
+        for (int i = 0; i &lt; sz; i++) {
+            BiTree p = Q[f++];
+            if (p-&gt;lchild) Q[r++] = p-&gt;lchild;
+            if (p-&gt;rchild) Q[r++] = p-&gt;rchild;
         }
     }
 }</code></pre>
               </div>
               <div class="ps-card">
-                <div class="ps-head"><span class="rc-id">万能壳 4 · 图 DFS 回溯</span><h4>邻接表 DFS 简单路径回溯万能壳（加锁 → 扫边 → 解锁）</h4></div>
-                <pre class="sp-mini-code"><code>int GraphDFS(Graph *g, int u, int t, int k, int vis[]) {
-    if (u == t && k == 0) return 1;                 // ① 命中终点条件
-    vis[u] = 1;                                     // ② 进点加锁防重复经过
-    for (Arc *p = g->head[u]; p != NULL; p = p->next)
-        if (!vis[p->to]) { /* 递归 GraphDFS(g, p->to, t, k-1, vis) */ }
-    vis[u] = 0;                                     // ③ 灵魂回溯解锁！
+                <div class="ps-head"><span class="rc-id">万能壳 6 · 邻接表回溯</span><h4>邻接表 DFS 简单路径回溯壳（24/25真题通用）</h4></div>
+                <pre class="sp-mini-code"><code>int GraphDFS(ALGraph G, int u, int v, int k, int visited[]) {
+    if (u == v &amp;&amp; k == 0) return 1;                 // ① 命中终点条件
+    visited[u] = 1;                                 // ② 进点加锁防成环
+    for (ArcNode *p = G.vertices[u].firstarc; p != NULL; p = p-&gt;nextarc)
+        if (!visited[p-&gt;adjvex] &amp;&amp; GraphDFS(G, p-&gt;adjvex, v, k - 1, visited)) return 1;
+    visited[u] = 0;                                 // ③ 灵魂回溯解锁！
     return 0;
 }</code></pre>
               </div>
@@ -1261,8 +1292,8 @@ details.qcard-ans>summary::before{content:"🔑 ";font-size:12px}
 
       <div class="card">
         <div class="sec-bar">
-          <h3 class="sec-h">📄 桌面 3 套押题卷 · 全部 9 道压轴程序设计题「3分钟混分版 + 标准全码」</h3>
-          <span class="sec-sub">先看蓝色框里的「思想 + 骨架 + 复杂度」就能拿 5–6 分；有空再点开下方标准全码</span>
+          <h3 class="sec-h">🔥 2023–2026 改革后压轴真题全集（D01–D11 置顶为本）+ 27 新风向预测（D12–D14）+ 押题辅练（D15–D23）</h3>
+          <span class="sec-sub">真题是根本！先吃透前 11 道改革真题（尤其 D01–D03 最新 2026 三大题）与 D12–D14 同级预测；押题卷放最后仅供有余力时扫一眼</span>
         </div>
         <div class="hot-filters" id="dsFilters"></div>
         <div id="dsList"></div>
@@ -3046,9 +3077,32 @@ const HOT_BANK = [
     "src": "27预测"
   },
   {
+    "id": "C27-15",
+    "grp": "T2",
+    "origBadge": "对标26王道新题风",
+    "cat": "树与二叉树",
+    "score": "3 空 · 层序判完全树",
+    "title": "队列层序遍历判断二叉树是否为完全二叉树 IsComplete",
+    "stem": "【结合 2026 最新王道化题风补位！】将包括空指针 NULL 在内的左右孩子一并入队：遇到首个空指针后，若队列剩余元素中仍出现非空结点则非完全二叉树。",
+    "code": "bool IsComplete(BiTree T) {\n    if (T == NULL) return true;\n    InitQueue(Q); EnQueue(Q, T);\n    while (!QueueEmpty(Q)) {\n        BiTree p; DeQueue(Q, p);\n        if (p != NULL) {\n            {{0}};\n            {{1}};\n        } else {\n            while (!QueueEmpty(Q)) {\n                DeQueue(Q, p);\n                if ({{2}}) return false;\n            }\n        }\n    }\n    return true;\n}",
+    "blanks": [
+      "EnQueue(Q, p->lchild)",
+      "EnQueue(Q, p->rchild)",
+      "p != NULL"
+    ],
+    "explain": [
+      "① <b><code>EnQueue(Q, p->lchild)<\/code><\/b>　② <b><code>EnQueue(Q, p->rchild)<\/code><\/b>（无论孩子是否为空指针一律入队占位！）。",
+      "③ <b><code>p != NULL<\/code><\/b>（完全二叉树层序序列中，首个空位之后绝不能再出现任何真实结点）。时间与空间复杂度均为 <code>O(n)<\/code>。"
+    ],
+    "tplId": "",
+    "tier": "T2",
+    "src": "27预测",
+    "badge": "⚡ 可能性 NO.22 · ★★★★☆ 高概率核心 ｜ 对标26王道题风·判完全二叉树"
+  },
+  {
     "id": "P27-14",
     "grp": "T2",
-    "badge": "⚡ 可能性 NO.22 · ★★★★☆ 高概率核心 ｜ 27预测·16大题降维引用插入",
+    "badge": "⚡ 可能性 NO.23 · ★★★★☆ 高概率核心 ｜ 27预测·16大题降维引用插入",
     "cat": "树与二叉树",
     "score": "2 空 · 引用传参短码",
     "title": "二叉排序树递归查找与插入 BST_Insert（仿 26 真题 2 空风格）",
@@ -3086,7 +3140,7 @@ const HOT_BANK = [
     "tplId": "",
     "tier": "T2",
     "src": "27预测",
-    "badge": "⚡ 可能性 NO.23 · ★★★★☆ 高概率核心 ｜ 严蔚敏经典·有序链表去重"
+    "badge": "⚡ 可能性 NO.24 · ★★★★☆ 高概率核心 ｜ 严蔚敏经典·有序链表去重"
   },
   {
     "id": "C27-08",
@@ -3109,7 +3163,7 @@ const HOT_BANK = [
     "tplId": "",
     "tier": "T2",
     "src": "27预测",
-    "badge": "⚡ 可能性 NO.24 · ★★★★☆ 高概率核心 ｜ 森林转二叉树·孩子兄弟求高"
+    "badge": "⚡ 可能性 NO.25 · ★★★★☆ 高概率核心 ｜ 森林转二叉树·孩子兄弟求高"
   },
   {
     "id": "C27-10",
@@ -3131,7 +3185,7 @@ const HOT_BANK = [
     "tplId": "",
     "tier": "T2",
     "src": "27预测",
-    "badge": "⚡ 可能性 NO.25 · ★★★★☆ 高概率核心 ｜ 防邻接表轮换·邻接矩阵DFS"
+    "badge": "⚡ 可能性 NO.26 · ★★★★☆ 高概率核心 ｜ 防邻接表轮换·邻接矩阵DFS"
   },
   {
     "id": "C27-05",
@@ -3153,7 +3207,7 @@ const HOT_BANK = [
     "tplId": "",
     "tier": "T2",
     "src": "27预测",
-    "badge": "⚡ 可能性 NO.26 · ★★★★☆ 高概率核心 ｜ 栈队补齐·无头链栈进出栈"
+    "badge": "⚡ 可能性 NO.27 · ★★★★☆ 高概率核心 ｜ 栈队补齐·无头链栈进出栈"
   },
   {
     "id": "YT1-3",
@@ -3175,11 +3229,11 @@ const HOT_BANK = [
     "tplId": "T16",
     "tier": "T2",
     "src": "押题精选",
-    "badge": "⚡ 可能性 NO.27 · ★★★★☆ 高概率核心 ｜ 押题一·严蔚敏BiTree重写"
+    "badge": "⚡ 可能性 NO.28 · ★★★★☆ 高概率核心 ｜ 押题一·严蔚敏BiTree重写"
   },
   {
     "id": "C27-14",
-    "grp": "T2",
+    "grp": "T3",
     "origBadge": "22真题降维填空",
     "cat": "树与二叉树",
     "score": "3 空 · 逆中序右根左",
@@ -3196,9 +3250,9 @@ const HOT_BANK = [
     ],
     "tplId": "T15",
     "qid": "2022.2.0",
-    "tier": "T2",
+    "tier": "T3",
     "src": "27预测",
-    "badge": "⚡ 可能性 NO.28 · ★★★★☆ 高概率核心 ｜ 2022真题读码降维·逆中序第k大"
+    "badge": "🛡️ 可能性 NO.29 · ★★★☆☆ 中高防冷/变体 ｜ 2022真题读码降维·逆中序第k大"
   },
   {
     "id": "YT3-4",
@@ -3217,12 +3271,12 @@ const HOT_BANK = [
     "tplId": "T15",
     "tier": "T3",
     "src": "押题精选",
-    "badge": "🛡️ 可能性 NO.29 · ★★★☆☆ 中高防冷/变体 ｜ 押题三·严蔚敏BST剪枝重写"
+    "badge": "🛡️ 可能性 NO.30 · ★★★☆☆ 中高防冷/变体 ｜ 押题三·严蔚敏BST剪枝重写"
   },
   {
     "id": "P27-15",
     "grp": "T3",
-    "badge": "🛡️ 可能性 NO.30 · ★★★☆☆ 中高防冷/变体 ｜ 27预测·13真题交换子树+求高",
+    "badge": "🛡️ 可能性 NO.31 · ★★★☆☆ 中高防冷/变体 ｜ 27预测·13真题交换子树+求高",
     "cat": "树与二叉树",
     "score": "3 空 · 13真题下放",
     "title": "二叉树递归交换所有左右子树 SwapTree & 求树高 TreeDepth",
@@ -3244,7 +3298,7 @@ const HOT_BANK = [
   {
     "id": "P27-16",
     "grp": "T3",
-    "badge": "🛡️ 可能性 NO.31 · ★★★☆☆ 中高防冷/变体 ｜ 27预测·大纲单列KMP主匹配",
+    "badge": "🛡️ 可能性 NO.32 · ★★★☆☆ 中高防冷/变体 ｜ 27预测·大纲单列KMP主匹配",
     "cat": "栈与队列",
     "score": "3 空 · 大纲单列防冷",
     "title": "串的 KMP 模式匹配主算法 Index_KMP（严蔚敏 12 行原码）",
@@ -3257,28 +3311,6 @@ const HOT_BANK = [
     ],
     "explain": [
       "① <b><code>j == 0 || S.ch[i] == T.ch[j]<\/code><\/b>（匹配成功或模式串滑到 <code>j==0<\/code> 头哨兵时双指针齐进）　② <b><code>j = next[j]<\/code><\/b>（主串 <code>i<\/code> 不回溯！）　③ <b><code>i - T.length<\/code><\/b>。时间复杂度 <code>O(n + m)<\/code>。"
-    ],
-    "tplId": "",
-    "tier": "T3",
-    "src": "27预测"
-  },
-  {
-    "id": "P27-3",
-    "grp": "T3",
-    "badge": "🛡️ 可能性 NO.32 · ★★★☆☆ 中高防冷/变体 ｜ 27预测·顺序表插删移位方向",
-    "cat": "链表",
-    "score": "4 空 · 下标移动方向",
-    "title": "顺序表插入 ListInsert（倒序后移）& 删除 ListDelete（正序前移）",
-    "stem": "【入选理由：严蔚敏第 2 章开篇算法 2.4/2.5，与 2026 共享栈同属数组下标方向基本功！】位序 i 从 1 开始（对应下标 i-1），补全插入与删除。",
-    "code": "bool ListInsert(SqList &L, int i, ElemType e) {\n    if (i < 1 || i > L.length + 1 || L.length >= MaxSize) return false;\n    for (int j = L.length; {{0}}; j--)\n        L.data[j] = {{1}};\n    L.data[i - 1] = e; L.length++;\n    return true;\n}\nbool ListDelete(SqList &L, int i, ElemType &e) {\n    if (i < 1 || i > L.length) return false;\n    e = L.data[i - 1];\n    for (int j = i; {{2}}; j++)\n        L.data[j - 1] = {{3}};\n    L.length--;\n    return true;\n}",
-    "blanks": [
-      "j >= i",
-      "L.data[j - 1]",
-      "j < L.length",
-      "L.data[j]"
-    ],
-    "explain": [
-      "①② 插入必倒序后移防覆盖：<b><code>j &gt;= i<\/code><\/b>，<b><code>L.data[j - 1]<\/code><\/b>；③④ 删除必正序前移：<b><code>j &lt; L.length<\/code><\/b>，<b><code>L.data[j]<\/code><\/b>。平均时间均为 <code>O(n)<\/code>。"
     ],
     "tplId": "",
     "tier": "T3",
@@ -5057,94 +5089,280 @@ const RECITE_TPLS_B = [
 ];
 const DESIGN_9 = [
   {
+    "id": "H26-D1",
+    "kind": "real",
+    "year": "2026真题",
+    "paper": "🔥 2026最新真题 · 算法设计第1题（循环链表模拟 · 新题风标杆！）",
+    "cat": "链表",
+    "title": "循环单链表实现约瑟夫环出圈次序 void joseph(int n, int s, int m)",
+    "idea": "（1）建立不带头结点的循环单链表：依次创建编号 1..n 的 n 个结点尾插相连，令尾结点 tail->next = head 闭合成环；（2）定位报数起点并始终维护前驱：设 p = head（1号）、前驱 pre = tail（n号），将 p 和 pre 同步顺时针移动 s - 1 步，使 p 指向起点编号 s、pre 指向其紧邻前驱（这样即使 m == 1 也能直接删除）；（3）模拟出圈 n 轮：每轮将 p 和 pre 同步走 m - 1 步到达报数为 m 的结点 p，输出 p->data，执行 pre->next = p->next 将 p 摘除并 free(p)，再令 p = pre->next 从下一个人重新报 1，重复 n 次直至全部离开。",
+    "shell": "// 1. 尾插建 1..n 循环单链表，tail->next = head; 设 p = head, pre = tail;\n// 2. 先走 s-1 步定位起点 s（pre 紧跟 p 前驱）；\n// 3. 循环 n 轮：每轮走 m-1 步 → printf(p->data) → pre->next = p->next; free(p); p = pre->next;",
+    "comp": "建表耗时 O(n)，出圈共 n 轮、每轮移动 m - 1 步，总时间复杂度为 O(nm)；创建 n 个链表结点空间复杂度为 O(n)（辅助指针空间 O(1)）。注：2026 原卷仅设(1)思想+(2)代码两问。",
+    "code": "// 2026 真题算法设计第1题（n=8, s=1, m=4 输出 4,8,5,2,1,3,7,6 已逐拍验算一致）：\ntypedef struct LNode {\n    int data;\n    struct LNode *next;\n} LNode;\n\nvoid joseph(int n, int s, int m) {\n    if (n <= 0 || s <= 0 || m <= 0) return;\n    // 1. 建立编号 1 ~ n 的不带头结点循环单链表\n    LNode *head = NULL, *tail = NULL;\n    for (int i = 1; i <= n; i++) {\n        LNode *node = (LNode*)malloc(sizeof(LNode));\n        node->data = i;\n        if (head == NULL) head = tail = node;\n        else { tail->next = node; tail = node; }\n    }\n    tail->next = head;                      // 首尾相连成环\n\n    // 2. 定位到起始编号 s，且保证 pre 始终指向 p 的前驱结点\n    LNode *p = head, *pre = tail;\n    for (int i = 1; i < s; i++) {\n        pre = p;\n        p = p->next;\n    }\n\n    // 3. 模拟报数出圈共 n 轮\n    for (int cnt = 0; cnt < n; cnt++) {\n        for (int k = 1; k < m; k++) {       // 从 1 报到 m，指针向前走 m-1 步\n            pre = p;\n            p = p->next;\n        }\n        printf(\"%d%s\", p->data, cnt == n - 1 ? \"\\n\" : \",\");\n        if (cnt < n - 1) {\n            pre->next = p->next;            // 将出圈结点 p 从环中摘除\n            free(p);\n            p = pre->next;                  // 从下一个人重新从 1 开始报数\n        } else {\n            free(p);                        // 最后一人直接释放\n        }\n    }\n}"
+  },
+  {
+    "id": "H26-D2",
+    "kind": "real",
+    "year": "2026真题",
+    "paper": "🔥 2026最新真题 · 算法设计第2题（手算题转代码大题 · 新题风标杆！）",
+    "cat": "树与二叉树",
+    "title": "由先序数组 A[1..n] 与中序数组 B[1..n] 递归建立二叉链表 PreInCreate",
+    "idea": "采用分治递归构造（设当前子树在先序数组区间为 A[l1..h1]，在中序数组区间为 B[l2..h2]）：（1）若 l1 > h1，子树为空直接返回 NULL；（2）取先序首元素 A[l1] 动态申请创建当前子树根结点 root；（3）在中序区间 B[l2..h2] 中顺序查找等于 A[l1] 的下标 i，计算出左子树结点个数 llen = i - l2；（4）递归用先序左半段 A[l1+1 .. l1+llen] 与中序左半段 B[l2 .. i-1] 建立左子树挂到 root->lchild，用先序右半段 A[l1+llen+1 .. h1] 与中序右半段 B[i+1 .. h2] 建立右子树挂到 root->rchild，返回 root。初始调用区间为 (1, n, 1, n)。",
+    "shell": "BiTree PreIn(ElemType A[], ElemType B[], int l1, int h1, int l2, int h2) {\n    if (l1 > h1) return NULL;\n    BiTree root = malloc...; root->data = A[l1];\n    int i = l2; while (B[i] != A[l1]) i++; int llen = i - l2;\n    root->lchild = PreIn(A, B, l1+1, l1+llen, l2, i-1);\n    root->rchild = PreIn(A, B, l1+llen+1, h1, i+1, h2); return root;\n}",
+    "comp": "共创建 n 个结点，每次在中序区间线性定位根结点：平均时间复杂度 O(n log n)，最坏退化为单支树时 O(n^2)；递归调用栈额外空间复杂度 O(h)（最坏 O(n)）。",
+    "code": "// 2026 原卷给定结构体定义（注意题干数组下标从 1 到 n）：\ntypedef struct BiTNode {\n    ElemType data;\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\nBiTree PreInCreate(ElemType A[], ElemType B[], int l1, int h1, int l2, int h2) {\n    if (l1 > h1) return NULL;               // 空子树递归出口\n    BiTNode *root = (BiTNode*)malloc(sizeof(BiTNode));\n    root->data = A[l1];                     // 先序区间首元素必为当前子树根结点\n\n    int i;\n    for (i = l2; B[i] != A[l1]; i++);       // 在中序区间定位根的位置 i（各结点值互不相同）\n    int llen = i - l2;                      // 左子树的结点个数\n\n    // 递归构造左子树与右子树\n    root->lchild = PreInCreate(A, B, l1 + 1, l1 + llen, l2, i - 1);\n    root->rchild = PreInCreate(A, B, l1 + llen + 1, h1, i + 1, h2);\n    return root;\n}\n\nBiTree BuildBiTree(ElemType A[], ElemType B[], int n) {\n    if (n <= 0) return NULL;\n    return PreInCreate(A, B, 1, n, 1, n);   // 题干下标为 1..n\n}"
+  },
+  {
+    "id": "H26-D3",
+    "kind": "real",
+    "year": "2026真题",
+    "paper": "🔥 2026最新真题 · 算法设计第3题（王道图综合原题 · 新题风标杆！）",
+    "cat": "图",
+    "title": "邻接表判断给定序列 {V_1, V_2, ..., V_n} 是否为有向图的拓扑排序序列（是返1，否返0）",
+    "idea": "【方法一·入度模拟消边法（最正统）】(1) 初始化入度数组 indegree[0..vexnum-1]=0 和判重数组 used[]=0，遍历全图所有顶点的邻接链表统计各顶点的初始入度；(2) 按给定序列从左到右依次检查每个顶点 V_k（定位其顶点下标 u，若不存在或重复出现则返回 0）：若当前 indegree[u] != 0，说明仍有前驱顶点未排在 u 之前，立即返回 0；否则模拟删除 u 及其所有出边，遍历 G.vertices[u].firstarc 将每个邻接点 p->adjvex 的入度减 1；(3) 全部 n 个顶点检查通过则返回 1。\n【方法二·考场位置数组秒杀法】记录每个顶点在序列中的名次 pos[u]，再扫一遍全图所有有向边 <u, w>：只要存在任意一条边满足 pos[u] >= pos[w]，直接返回 0，否则返回 1！",
+    "shell": "// ⚠️ 必看2026原卷印的字段名：顶点首边叫 firstarc，而边结点下一条叫 next（不是 nextarc）！\n// 1. 扫全图邻接边统计初始 indegree[p->adjvex]++;\n// 2. 按序列依次取顶点 u：若 indegree[u] != 0 立即 return 0；否则扫 u 出边令 indegree[p->adjvex]--; 结束 return 1;",
+    "comp": "统计入度与按序消边各遍历每个顶点与每条有向边一次，时间复杂度为 O(|V| + |E|)（若含顶点值线性查找定位为 O(|V|^2 + |E|)），辅助数组空间复杂度为 O(|V|)。",
+    "code": "// ⚠️ 严格照抄 2026 原卷印出的结构体字段名（VNode 用 firstarc，ArcNode 用 next！）：\n#define MaxVertexNum 100\ntypedef char InfoType;\ntypedef int VertexType;\ntypedef struct ArcNode {\n    int adjvex;\n    struct ArcNode *next;\n} ArcNode;\ntypedef struct VNode {\n    VertexType data;\n    ArcNode *firstarc;\n} VNode;\ntypedef struct {\n    VNode vertices[MaxVertexNum];\n    int vexnum, arcnum;\n} ALGraph;\n\nint LocateVex(ALGraph G, VertexType v) {    // 由顶点值定位顶点表下标（若给定直接是下标也兼容）\n    for (int i = 0; i < G.vexnum; i++)\n        if (G.vertices[i].data == v) return i;\n    return -1;\n}\n\nint IsTopoOrder(ALGraph G, VertexType seq[], int n) {\n    if (n != G.vexnum) return 0;\n    int indegree[MaxVertexNum] = {0};\n    int used[MaxVertexNum] = {0};\n\n    // 1. 遍历邻接表统计各顶点初始入度\n    for (int i = 0; i < G.vexnum; i++) {\n        for (ArcNode *p = G.vertices[i].firstarc; p != NULL; p = p->next) {\n            indegree[p->adjvex]++;\n        }\n    }\n\n    // 2. 按给定序列依次验证入度是否为 0 并删去出边\n    for (int k = 0; k < n; k++) {\n        int u = LocateVex(G, seq[k]);\n        if (u == -1 || used[u]) return 0;   // 非法顶点或序列含重复顶点\n        if (indegree[u] != 0) return 0;     // 存在未输出的入边前驱，非拓扑序列！\n        used[u] = 1;\n        for (ArcNode *p = G.vertices[u].firstarc; p != NULL; p = p->next) {\n            indegree[p->adjvex]--;          // 将 u 的所有邻接点入度减 1\n        }\n    }\n    return 1;\n}"
+  },
+  {
+    "id": "Z25-D1",
+    "kind": "real",
+    "year": "2025真题",
+    "paper": "🔥 2025真题 · 程序设计第1题（10分 · 根本母题）",
+    "cat": "链表",
+    "title": "单链表查找倒数第 k 个元素（成功打印其值并返回 1，否则返回 0）",
+    "idea": "设快慢双指针 fast 和 slow 初始均指向带头结点单链表的首元结点 L->next。第一步先让 fast 单独向后移动 k 步，若移动途中 fast == NULL（或 k <= 0），说明链表长度小于 k，查找失败直接返回 0；第二步让 fast 与 slow 同步每次向后走一步，当 fast 走到 NULL 时，slow 恰好指向倒数第 k 个结点，打印 slow->data 并返回 1。",
+    "shell": "if (L == NULL || k <= 0) return 0;\nLNode *fast = L->next, *slow = L->next;\n// for 走 k 步(若 !fast 返 0) → while(fast){ fast=fast->next; slow=slow->next; } → printf 并返 1",
+    "comp": "仅单趟遍历一次单链表，时间复杂度为 O(n)；仅用两个工作指针变量，额外空间复杂度为 O(1)。",
+    "code": "// 2025 原卷给定结点定义：\ntypedef struct node {\n    int data;\n    struct node *next;\n} LNode, *LinkList;\n\nint FindKthFromEnd(LinkList L, int k) {\n    if (L == NULL || k <= 0) return 0;      // 空表或非法 k 特判\n    LNode *fast = L->next, *slow = L->next; // 带头结点从首元起扫\n    for (int i = 0; i < k; i++) {\n        if (fast == NULL) return 0;         // 表长不足 k，返回 0\n        fast = fast->next;\n    }\n    while (fast != NULL) {                  // 保持间距 k 同步推进至表尾\n        fast = fast->next;\n        slow = slow->next;\n    }\n    printf(\"%d\\n\", slow->data);\n    return 1;\n}"
+  },
+  {
+    "id": "Z25-D2",
+    "kind": "real",
+    "year": "2025真题",
+    "paper": "🔥 2025真题 · 程序设计第2题（10分 · 根本母题）",
+    "cat": "树与二叉树",
+    "title": "输出二叉树从根结点到叶子结点的最长路径（打印各结点值与路径长度）",
+    "idea": "采用先序递归遍历：用临时数组 cur[0..depth-1] 保存根到当前结点的路径（depth 用值传递，递归返回自动回溯），用 best[0..maxLen-1] 记录当前已知最长根到叶路径。每访问一个结点将其值存入 cur[depth++]；若该结点为叶子（左右孩子均空）且 depth > maxLen，则更新 maxLen = depth 并将 cur 拷贝至 best。遍历结束后输出路径长度及 best[0..maxLen-1] 各结点值。",
+    "shell": "void DFS(BiTree T, int depth) {\n    if (!T) return; cur[depth++] = T->data;\n    if (!T->lchild && !T->rchild && depth > maxLen) { maxLen = depth; /* 拷贝 cur 到 best */ }\n    DFS(T->lchild, depth); DFS(T->rchild, depth);\n}",
+    "comp": "每个结点恰好访问一次，时间复杂度为 O(n)（含叶子路径拷贝最坏 O(nh)）；递归栈与路径数组额外空间复杂度为树高 O(h)（最坏单支树 O(n)）。",
+    "code": "// 2025 原卷给定二叉树定义：\ntypedef struct BiTNode {\n    ElemType data;\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\nElemType cur[MaxSize], best[MaxSize];\nint maxLen = 0;\n\nvoid DFSLongest(BiTree T, int depth) {\n    if (T == NULL) return;\n    cur[depth++] = T->data;                 // 记入当前路径，depth 值传递自动回溯\n    if (T->lchild == NULL && T->rchild == NULL) {\n        if (depth > maxLen) {               // 发现更长的根到叶路径，更新记录\n            maxLen = depth;\n            for (int i = 0; i < depth; i++) best[i] = cur[i];\n        }\n        return;\n    }\n    DFSLongest(T->lchild, depth);\n    DFSLongest(T->rchild, depth);\n}\nvoid PrintLongestPath(BiTree T) {\n    if (T == NULL) return;\n    maxLen = 0;\n    DFSLongest(T, 0);\n    // 注：结点数为 maxLen，边数为 maxLen - 1，考场一并打印最稳妥\n    printf(\"Length(edges)=%d, nodes=%d: \", maxLen - 1, maxLen);\n    for (int i = 0; i < maxLen; i++) printf(\"%d \", best[i]);\n}"
+  },
+  {
+    "id": "Z25-D3",
+    "kind": "real",
+    "year": "2025真题",
+    "paper": "🔥 2025真题 · 程序设计第3题（10分 · 根本母题）",
+    "cat": "图",
+    "title": "邻接表连通图输出从顶点 u 到顶点 v 并经过顶点 k 的一条简单路径（无则输出 -1）",
+    "idea": "采用带回溯的 DFS 搜索简单路径：用 visited[] 防止路径重复经过同一顶点，path[] 记录当前路径上的顶点，布尔参 hasK 标记当前路径是否已踩过顶点 k。从 u 出发递归：进入顶点 x 时置 visited[x]=1、记入 path，若 x==k 则置 hasK=1。若 x==v：仅当 hasK==1 时打印 path 并返回 1；若尚未经过 k 就提前到达 v，因简单路径不可重踩 v，恢复 visited[x]=0 后返回 0。否则遍历 x 所有未访问邻接点递归探索，失败退栈前必须置 visited[x]=0 回溯恢复。若顶层返回 0 则输出 -1。",
+    "shell": "// ⚠️ 注意瞄一眼原卷结构体字段名：2025 原卷印的是 first 和 next（而非 firstarc/nextarc）！\n// 进点 visited[x]=1, path[len++]=x, 若 x==k 则 hasK=1；到终点 x==v 时判 hasK；\n// for (p = G.vertices[x].first; p; p = p->next) 扫未访问邻居递归；末尾必写 visited[x]=0 回溯！",
+    "comp": "visited 数组、path 数组与递归栈额外空间复杂度为 O(V)；带回溯搜索简单路径最坏时间复杂度上界为 O(V!)。",
+    "code": "// ⚠️ 严格照抄 2025 原卷给定的邻接表字段名（first 与 next）：\ntypedef struct ArcNode {\n    int adjvex;\n    struct ArcNode *next;\n} ArcNode;\ntypedef struct VNode {\n    VertexType data;\n    ArcNode *first;\n} VNode, AdjList[MaxVertexNum];\ntypedef struct {\n    AdjList vertices;\n    int vexnum, arcnum;\n} ALGraph;\n\nint visited[MaxVertexNum], path[MaxVertexNum];\n\nint DFSPassK(ALGraph G, int x, int v, int k, int hasK, int len) {\n    visited[x] = 1;\n    path[len++] = x;\n    if (x == k) hasK = 1;\n    if (x == v) {\n        if (hasK) {                         // 到达终点 v 且途中已包含顶点 k\n            for (int i = 0; i < len; i++) printf(\"%d \", path[i]);\n            return 1;\n        }\n        visited[x] = 0;                     // 未经过 k 提前到 v，回溯剪枝\n        return 0;\n    }\n    for (ArcNode *p = G.vertices[x].first; p != NULL; p = p->next) {\n        int w = p->adjvex;\n        if (!visited[w] && DFSPassK(G, w, v, k, hasK, len))\n            return 1;\n    }\n    visited[x] = 0;                         // 关键回溯：恢复未访问状态！\n    return 0;\n}\nvoid FindPathPassK(ALGraph G, int u, int v, int k) {\n    for (int i = 0; i < G.vexnum; i++) visited[i] = 0;\n    if (!DFSPassK(G, u, v, k, 0, 0)) printf(\"-1\\n\");\n}"
+  },
+  {
+    "id": "Z24-D1",
+    "kind": "real",
+    "year": "2024真题",
+    "paper": "🔥 2024真题 · 算法设计第1题（10分 · 根本母题）",
+    "cat": "树与二叉树",
+    "title": "判断一棵二叉树是否为二叉排序树（BST）",
+    "idea": "利用“二叉排序树的中序遍历序列必严格单调递增”的充要性质。设中序前驱结点指针 pre（初始为 NULL，用结点指针代替固定极小值 -32768 可彻底避免最小整数边界溢出！）。对树进行中序递归遍历：（1）若树空返回 true；（2）递归判断左子树，若为假返回 false；（3）若 pre != NULL 且 T->data <= pre->data，说明违背严格递增，返回 false；（4）令 pre = T 更新前驱，再递归返回右子树的判定结果。",
+    "shell": "bool InOrderCheck(BiTree T, BiTNode *&pre) {\n    if (!T) return true;\n    if (!InOrderCheck(T->lchild, pre)) return false;\n    if (pre && T->data <= pre->data) return false;\n    pre = T; return InOrderCheck(T->rchild, pre);\n}",
+    "comp": "每个结点至多访问 1 次，时间复杂度为 O(n)；递归调用栈额外空间复杂度为树高 O(h)（平衡时 O(log n)，最坏单支树 O(n)）。",
+    "code": "// 2024 原卷给定二叉树定义：\ntypedef struct BiTNode {\n    int data;\n    struct BiTNode *lchild;\n    struct BiTNode *rchild;\n} BiTNode, *BiTree;\n\nbool InOrderBST(BiTree T, BiTNode *&pre) {\n    if (T == NULL) return true;\n    if (!InOrderBST(T->lchild, pre)) return false;\n    if (pre != NULL && T->data <= pre->data) return false; // 违反严格递增\n    pre = T;                                // 更新中序前驱指针\n    return InOrderBST(T->rchild, pre);\n}\nbool IsBST(BiTree T) {\n    BiTNode *pre = NULL;\n    return InOrderBST(T, pre);\n}"
+  },
+  {
+    "id": "Z24-D2",
+    "kind": "real",
+    "year": "2024真题",
+    "paper": "🔥 2024真题 · 算法设计第2题（10分 · 根本母题）",
+    "cat": "图",
+    "title": "邻接表判断无向图中是否存在从顶点 i 到顶点 j 长度为 k 的简单路径",
+    "idea": "采用带步数递减与回溯的 DFS 搜索：从顶点 i 出发，每沿一条边走到未访问邻接点，剩余路径长度 k 减 1。递归出口：当 k == 0 时，若当前顶点恰为终点 j 返回 true，否则返回 false（若 k > 0 但已提前踩到终点 j，因简单路径不可重复经过顶点，直接剪枝返回 false）。进入当前顶点 u 时置 visited[u] = true，遍历其邻接链表探索未访问邻居；若均未找到，函数退出前必须将 visited[u] 置回 false 回溯恢复。",
+    "shell": "bool ExistPathK(ALGraph G, int u, int j, int k) {\n    if (k == 0) return u == j; if (u == j) return false;\n    visited[u] = true;\n    for (ArcNode *p = G.vertices[u].firstarc; p; p = p->nextarc)\n        if (!visited[p->adjvex] && ExistPathK(G, p->adjvex, j, k - 1)) return true;\n    visited[u] = false; return false;\n}",
+    "comp": "visited 数组与深度不超过 k 的递归栈额外空间复杂度为 O(V)；最坏时间复杂度上界为 O(V^k)（或 O(V!)）。",
+    "code": "bool visited[MaxVertexNum]; // 调用前全部初始化为 false\n\nbool ExistPathLenK(ALGraph G, int i, int j, int k) {\n    if (k == 0) return i == j;              // 恰走满 k 条边，看是否在终点 j\n    if (i == j) return false;               // 尚未满 k 步提前撞上终点 j，剪枝\n    visited[i] = true;\n    for (ArcNode *p = G.vertices[i].firstarc; p != NULL; p = p->nextarc) {\n        int w = p->adjvex;\n        if (!visited[w] && ExistPathLenK(G, w, j, k - 1)) {\n            return true;\n        }\n    }\n    visited[i] = false;                     // 关键回溯：退出当前分支恢复标记！\n    return false;\n}"
+  },
+  {
+    "id": "Z24-D3",
+    "kind": "real",
+    "year": "2024真题",
+    "paper": "🔥 2024真题 · 算法设计第3题（10分 · 根本母题）",
+    "cat": "树与二叉树",
+    "title": "计算二叉树的繁杂度（每一层的结点数 × 该层层数之和，根为第 1 层）",
+    "idea": "【方法一·按层队列锁长法（通用性最强）】用顺序数组队列层序遍历二叉树（根为第 1 层）：每轮 while(front < rear) 开头先计算当前队列元素个数 sz = rear - front（即本层结点总数），将 sz * level 累加进繁杂度总和 ans，随后连续出队 sz 次将该层结点的非空左右孩子入队，层号 level 加 1。\n【方法二·考场30秒递归秒杀法】由于第 d 层每个结点都对总和贡献一个 d，直接递归返回 d + Calc(左, d+1) + Calc(右, d+1) 仅 4 行即可拿满分！",
+    "shell": "// ⚡ 考场没时间直接写 4 行等价递归满分壳：\nint Calc(BiTree T, int level) {\n    if (T == NULL) return 0;\n    return level + Calc(T->lchild, level + 1) + Calc(T->rchild, level + 1); // 调用 Calc(root, 1)\n}",
+    "comp": "每个结点恰好入队出队（或递归访问）一次，时间复杂度为 O(n)；队列空间复杂度为最大层宽 O(w)（最坏 O(n)）。",
+    "code": "// 标准层序遍历锁层长写法（同一套壳可通杀层宽、每层最右结点、繁杂度）：\nint TreeComplexity(BiTree T) {\n    if (T == NULL) return 0;\n    BiTree Q[MaxSize];\n    int front = 0, rear = 0;\n    int level = 1, ans = 0;\n    Q[rear++] = T;\n    while (front < rear) {\n        int sz = rear - front;              // ★ 锁死本层的结点数\n        ans += sz * level;                  // 累加：本层结点数 × 本层层数\n        for (int i = 0; i < sz; i++) {\n            BiTree p = Q[front++];\n            if (p->lchild != NULL) Q[rear++] = p->lchild;\n            if (p->rchild != NULL) Q[rear++] = p->rchild;\n        }\n        level++;\n    }\n    return ans;\n}"
+  },
+  {
+    "id": "Z23-D1",
+    "kind": "real",
+    "year": "2023真题",
+    "paper": "🔥 2023真题 · 算法设计第23题（15分 · 根本母题）",
+    "cat": "链表",
+    "title": "单链表局部循环段原地倒置 PatternInvertL(LinkList L, int i, int m)",
+    "idea": "表中第 i 个到第 m 个结点构成一个局部循环链表（第 m 个结点的 next 指回第 i 个结点）。（1）从头结点 L 出发令前驱指针 pre 向后走 i - 1 步，定位到第 i - 1 个结点，记原循环段首结点 first = pre->next（倒置后它将变为新循环段的尾结点）；（2）置 pre->next = NULL，对从 first 起连续的 m - i + 1 个结点依次执行头插法挂到 pre 之后；（3）循环结束时 pre->next 恰为原第 m 个结点（新环首），最后令 first->next = pre->next 重新闭合成环即可。",
+    "shell": "LNode *pre = L; for (int k = 1; k < i; k++) pre = pre->next;\nLNode *first = pre->next, *p = first, *r; pre->next = NULL;\nfor (int k = 0; k < m - i + 1; k++) { r = p->next; p->next = pre->next; pre->next = p; p = r; }\nfirst->next = pre->next; // 原环首变环尾，指回新环首闭合成环！",
+    "comp": "仅单趟走过前 m 个结点一次，时间复杂度为 O(m)（即线性阶 O(n)）；仅用 4 个辅助指针，空间复杂度为 O(1)。",
+    "code": "// 2023 原卷给定结点定义：\ntypedef struct node {\n    int data;\n    struct node *next;\n} LNode, *LinkList;\n\nvoid PatternInvertL(LinkList L, int i, int m) {\n    if (L == NULL || i <= 1 || i >= m) return;\n    LNode *pre = L;\n    for (int k = 1; k < i; k++) {           // 1. 定位到第 i-1 个结点 pre\n        pre = pre->next;\n    }\n    LNode *first = pre->next;               // 原第 i 个结点（倒置后的环尾）\n    LNode *p = first, *r = NULL;\n    pre->next = NULL;\n    for (int k = 0; k < m - i + 1; k++) {   // 2. 对循环段共 m-i+1 个结点做头插逆置\n        r = p->next;\n        p->next = pre->next;\n        pre->next = p;\n        p = r;\n    }\n    first->next = pre->next;                // 3. 环尾指回新环首（原第 m 个结点）恢复循环\n}"
+  },
+  {
+    "id": "Z23-D2",
+    "kind": "real",
+    "year": "2023真题",
+    "paper": "🔥 2023真题 · 算法设计第24题（15分 · 伪代码题）",
+    "cat": "图",
+    "title": "n × m 的 01 矩形位图求每个像素到最近白像素的曼哈顿距离（多源 BFS）",
+    "idea": "原题明确允许用类 C 伪代码！核心思想为**多源广度优先搜索（多源 BFS）**：将矩阵中所有白像素（字符 '1'）同时视为第 0 层源点。建立距离矩阵 dist[n][m] 和队列 Q，遍历矩阵将所有白像素的 dist[i][j] 置 0 并全部入队，所有黑像素的 dist[i][j] 置 -1（表示未访问）。随后当队列非空时循环出队 (x, y)，向其上、下、左、右 4 个相邻格子 (nx, ny) 扩展：若未越界且 dist[nx][ny] == -1，则置 dist[nx][ny] = dist[x][y] + 1 并入队，直至队列为空输出 dist 矩阵。",
+    "shell": "// 1. 多源初始化：所有白像素 dist[i][j]=0 并入队 Q；黑像素 dist[i][j]=-1\n// 2. 四方向 BFS：出队(x,y)，对4邻(nx,ny)若在界内且 dist==-1 ⇒ dist[nx][ny]=dist[x][y]+1 并入队",
+    "comp": "共有 n × m 个像素，每个像素至多入队、出队各 1 次，每次常数次检查 4 个邻居，故时间复杂度为 O(nm)；距离矩阵与队列辅助空间复杂度为 O(nm)。",
+    "code": "// 2023 原题要求采用类 C 语言伪代码描述：\nvoid NearestWhiteDist(char grid[][155], int n, int m, int dist[][155]) {\n    int qx[25000], qy[25000], front = 0, rear = 0;\n    int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1};\n\n    // 1. 多源起点同时入队\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            if (grid[i][j] == '1') {\n                dist[i][j] = 0;\n                qx[rear] = i; qy[rear] = j; rear++;\n            } else {\n                dist[i][j] = -1;            // -1 兼作未访问标记\n            }\n        }\n    }\n    // 2. 分层广度优先扩展\n    while (front < rear) {\n        int x = qx[front], y = qy[front]; front++;\n        for (int dir = 0; dir < 4; dir++) {\n            int nx = x + dx[dir], ny = y + dy[dir];\n            if (nx >= 0 && nx < n && ny >= 0 && ny < m && dist[nx][ny] == -1) {\n                dist[nx][ny] = dist[x][y] + 1;\n                qx[rear] = nx; qy[rear] = ny; rear++;\n            }\n        }\n    }\n    // 3. 按格式输出距离矩阵\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++)\n            printf(\"%d%c\", dist[i][j], j + 1 == m ? '\\n' : ' ');\n}"
+  },
+  {
+    "id": "P27-D1",
+    "kind": "pred",
+    "year": "27新风向预测",
+    "paper": "🎯 2027压轴预测1 · 对标26链表综合升级（408/王道头号链表母题）",
+    "cat": "链表",
+    "title": "带头单链表原地折半交错重排为 (a_1, a_n, a_2, a_{n-1}, ...)（时间 O(n) 空间 O(1)）",
+    "idea": "分三步组合基本功（考场分步写，每步都是稳稳的踩分点！）：（1）快慢指针找中点：设 slow=L, fast=L，每次 slow 走 1 步、fast 走 2 步，结束时 slow 停在前半段尾结点，从 p = slow->next 断链拆出后半段（置 slow->next = NULL）；（2）后半段原地头插逆置：将后半段链表 p 就地逆置为 (a_n, a_{n-1}, ...)；（3）双链交错归并：设 p1 指前半段首元、p2 指逆置后的后半段首元，依次将 p2 的结点逐个插到 p1 各结点之后即可。",
+    "shell": "// 第1步：快慢指针找中点 slow，拆出后半链 q = slow->next; slow->next = NULL;\n// 第2步：用头插法将后半链 q 原地逆置；\n// 第3步：p1 从前半首元起，每次摘一个后半结点插到 p1 后面，p1 跳向原下一结点！",
+    "comp": "找中点、后半段逆置、交错合并均为线性扫描，总时间复杂度为 O(n)；全程复用原结点，额外空间复杂度为 O(1)。",
+    "code": "void ReorderFold(LinkList L) {\n    if (L == NULL || L->next == NULL || L->next->next == NULL) return;\n    // 1. 快慢指针定位前半段尾结点 slow\n    LNode *slow = L->next, *fast = L->next;\n    while (fast->next != NULL && fast->next->next != NULL) {\n        slow = slow->next;\n        fast = fast->next->next;\n    }\n    // 2. 断开并将后半段借 slow 作为临时头结点原地头插逆置\n    LNode *p = slow->next, *r;\n    slow->next = NULL;\n    while (p != NULL) {\n        r = p->next;\n        p->next = slow->next;\n        slow->next = p;\n        p = r;\n    }\n    // 3. 将后半段（挂在 slow->next 下）逐个交错插入前半段（L->next 下）并断开 slow\n    LNode *p1 = L->next, *p2 = slow->next;\n    slow->next = NULL;                      // 前半段真正封尾！\n    while (p2 != NULL) {\n        r = p2->next;                       // 备份后半段下一结点\n        p2->next = p1->next;                // p2 插到 p1 之后\n        p1->next = p2;\n        p1 = p2->next;                      // p1 跳到原前半段的下一结点\n        p2 = r;\n    }\n}"
+  },
+  {
+    "id": "P27-D2",
+    "kind": "pred",
+    "year": "27新风向预测",
+    "paper": "🎯 2027压轴预测2 · 对标26先中序建树&手算转代码（姊妹必防！）",
+    "cat": "树与二叉树",
+    "title": "中序 B[1..n] + 后序 C[1..n] 递归建立二叉链表 PostInCreate & 求带权路径长度 WPL",
+    "idea": "【题型A·中后序建树（26真题先中序建树直系姊妹）】后序区间末元素 C[h1] 即当前子树根结点！在中序 B[l2..h2] 中找到等于 C[h1] 的位置 i，左子树结点数 llen = i - l2，递归构造左子树 C[l1 .. l1+llen-1] 与右子树 C[l1+llen .. h1-1]。\n【题型B·求二叉树 WPL（把年年考手算的哈夫曼 WPL 转为代码题）】所有叶结点的 weight × depth（根深度为 0，边数计路径长）之和：先序递归向下传递 depth，遇叶子直接返回 T->weight * depth，非叶返回左子树 WPL + 右子树 WPL！",
+    "shell": "// 1. 中后序建树：根是后序末尾 C[h1]！左段 C[l1 .. l1+llen-1]，右段 C[l1+llen .. h1-1]；\n// 2. 求 WPL(T, d)：if(!T) return 0; if(!T->lchild && !T->rchild) return T->weight * d;\n//    return WPL(T->lchild, d+1) + WPL(T->rchild, d+1); // 初始调用 WPL(root, 0)",
+    "comp": "中后序建树平均时间 O(n log n)（最坏 O(n^2)），空间 O(h)；求 WPL 时间 O(n)，递归栈空间 O(h)。",
+    "code": "// 1. 由后序数组 C[1..n] 与中序数组 B[1..n] 建立二叉链表（对比 D02 先中序仅改根位置与区间下标！）：\nBiTree PostInCreate(ElemType C[], ElemType B[], int l1, int h1, int l2, int h2) {\n    if (l1 > h1) return NULL;\n    BiTNode *root = (BiTNode*)malloc(sizeof(BiTNode));\n    root->data = C[h1];                     // ★ 后序区间最后一个元素是当前根结点！\n\n    int i;\n    for (i = l2; B[i] != C[h1]; i++);\n    int llen = i - l2;                      // 左子树结点个数\n\n    root->lchild = PostInCreate(C, B, l1, l1 + llen - 1, l2, i - 1);\n    root->rchild = PostInCreate(C, B, l1 + llen, h1 - 1, i + 1, h2);\n    return root;\n}\n\n// 2. 计算二叉树的带权路径长度 WPL（叶结点权值 weight × 根到该叶边数 depth 之和）：\nint WPL_DFS(BiTree T, int depth) {\n    if (T == NULL) return 0;\n    if (T->lchild == NULL && T->rchild == NULL)\n        return T->data * depth;             // 叶结点（设权值存于 data 或 weight 域）\n    return WPL_DFS(T->lchild, depth + 1) + WPL_DFS(T->rchild, depth + 1);\n}\nint GetWPL(BiTree T) { return WPL_DFS(T, 0); }"
+  },
+  {
+    "id": "P27-D3",
+    "kind": "pred",
+    "year": "27新风向预测",
+    "paper": "🎯 2027压轴预测3 · 对标26拓扑序列判定（王道图章姊妹原题！）",
+    "cat": "图",
+    "title": "邻接表有向图判断是否存在有向环 HasDirectedCycle（DFS 三色状态标记法）",
+    "idea": "2026 刚考验证拓扑序列，其同章核心姊妹题是“用 DFS 判断有向图是否有环”（注意有向图不能只靠 !visited 判环，必须区分横叉边与回边！）。设状态数组 color[0..vexnum-1]：0 表示未访问，1 表示正在当前 DFS 递归栈中（祖先结点），2 表示该顶点所有子树已搜索完毕且无环。对每个未访问点启动 DFS：进入 u 时置 color[u]=1；扫描邻接点 w 时，若 color[w]==1（撞上当前递归栈中的祖先，即发现有向回边！）立即判定有环返回 1；若 color[w]==0 且递归返回 1 也返回 1。u 的所有邻边扫完退栈时置 color[u]=2 返回 0。",
+    "shell": "// color[u]: 0=未访问, 1=正在当前递归路径上(祖先), 2=已彻底搜完无环\n// 进 u 置 color[u]=1；扫邻居 w：若 color[w]==1 发现回边立即返 1；若 color[w]==0 递归；退栈置 color[u]=2！",
+    "comp": "每个顶点与每条有向边至多被访问 1 次，时间复杂度为 O(|V| + |E|)，辅助状态数组与递归栈空间复杂度为 O(|V|)。",
+    "code": "int DFS_Cycle(ALGraph G, int u, int color[]) {\n    color[u] = 1;                           // 1：标记 u 正在当前 DFS 调用栈上\n    for (ArcNode *p = G.vertices[u].firstarc; p != NULL; p = p->nextarc) {\n        int w = p->adjvex;\n        if (color[w] == 1) return 1;        // 指向栈中祖先的回边 ⇒ 必存在有向环！\n        if (color[w] == 0 && DFS_Cycle(G, w, color))\n            return 1;\n    }\n    color[u] = 2;                           // 2：u 出发的所有路径均已排查完毕无环\n    return 0;\n}\n\nint HasDirectedCycle(ALGraph G) {\n    int color[MaxVertexNum] = {0};          // 初始全 0（未访问）\n    for (int i = 0; i < G.vexnum; i++) {\n        if (color[i] == 0 && DFS_Cycle(G, i, color))\n            return 1;                       // 存在有向环返回 1\n    }\n    return 0;                               // 全图无环（即存在拓扑排序）返回 0\n}"
+  },
+  {
     "id": "D1-24",
-    "paper": "押题卷一 · 第24题（10分）",
+    "paper": "📎 次要辅练 · 押题卷一24（仿 2025真题D04 变式）",
     "cat": "链表",
     "title": "无头结点单链表将倒数第 k 个结点移动到表首（单趟 O(n) / O(1)）",
     "idea": "设快慢指针 fast、pre 初始指向表头 L。先让 fast 向前走 k 步：若中途 fast 为空说明 k 超出表长，直接返回原表头 L；若走完 k 步后 fast 恰为空，说明倒数第 k 个就是原表首结点，直接返回 L。否则令 pre=L，当 fast->next 非空时 fast 与 pre 同步后移，结束时 pre 即停在倒数第 k 个结点的前驱，将该结点摘下插到 L 之前更新表头即可。",
     "shell": "if (L == NULL || k <= 0) return L; // 判空先拿1分！\n// fast 先走 k 步判越界 → fast 与 pre 同步走到尾 → 摘下 p=pre->next 头插到 L 前",
     "comp": "时间复杂度 O(n)（仅单趟扫描一次链表）；额外空间复杂度 O(1)（仅用常数个指针变量）。",
-    "code": "typedef struct Node { int data; struct Node *next; } Node;\n\nNode* moveKthToFront(Node *L, int k) {\n    if (L == NULL || k <= 0) return L;      // 空表或非法 k 特判\n    Node *fast = L;\n    for (int i = 0; i < k; i++) {\n        if (fast == NULL) return L;         // k 超出链表长度，不改变链表\n        fast = fast->next;\n    }\n    if (fast == NULL) return L;             // k 恰等于表长，倒数第 k 个本就在表首！\n    Node *pre = L;\n    while (fast->next != NULL) {            // 同步后移使 pre 停在目标前驱\n        fast = fast->next;\n        pre = pre->next;\n    }\n    Node *p = pre->next;                    // p 为倒数第 k 个结点\n    pre->next = p->next;                    // 从原位置摘下 p\n    p->next = L;                            // 插入到表首\n    return p;                               // 返回新表头\n}"
+    "code": "typedef struct Node { int data; struct Node *next; } Node;\n\nNode* moveKthToFront(Node *L, int k) {\n    if (L == NULL || k <= 0) return L;      // 空表或非法 k 特判\n    Node *fast = L;\n    for (int i = 0; i < k; i++) {\n        if (fast == NULL) return L;         // k 超出链表长度，不改变链表\n        fast = fast->next;\n    }\n    if (fast == NULL) return L;             // k 恰等于表长，倒数第 k 个本就在表首！\n    Node *pre = L;\n    while (fast->next != NULL) {            // 同步后移使 pre 停在目标前驱\n        fast = fast->next;\n        pre = pre->next;\n    }\n    Node *p = pre->next;                    // p 为倒数第 k 个结点\n    pre->next = p->next;                    // 从原位置摘下 p\n    p->next = L;                            // 插入到表首\n    return p;                               // 返回新表头\n}",
+    "kind": "mock",
+    "year": "押题辅练"
   },
   {
     "id": "D1-25",
-    "paper": "押题卷一 · 第25题（10分）",
+    "paper": "📎 次要辅练 · 押题卷一25（仿 2025真题D05 变式）",
     "cat": "树与二叉树",
     "title": "输出二叉树中所有最长的根到叶路径（允许两遍 DFS，并列全输出）",
     "idea": "分两遍 DFS：（1）第一遍后序递归求整棵树的最大深度（即最长根到叶路径结点数）maxH；（2）第二遍先序递归维护当前路径数组 path[0..len-1]（len 用值传递自动回溯），每到达一个叶子结点且当前长度 len == maxH 时，按序打印 path[0..len-1]，即可不漏地输出全部并列最长路径。",
     "shell": "if (root == NULL) return; // 空树无输出先拿分！\n// 第1遍 getHeight(root) 求最大高度 maxH；第2遍先序 path[len++]=root->val，遇叶子且 len==maxH 打印数组",
     "comp": "设共 n 个结点、树高 h、最长路径 L 条：遍历树耗时 O(n)，输出 L 条长为 h 的路径耗时 O(Lh)，总时间复杂度为 O(n + Lh)；递归栈与路径数组额外空间复杂度为 O(h)（最坏单支树为 O(n)）。",
-    "code": "typedef struct Tree { int val; struct Tree *l, *r; } Tree;\n\nint getHeight(Tree *p) {\n    if (!p) return 0;\n    int hl = getHeight(p->l), hr = getHeight(p->r);\n    return (hl > hr ? hl : hr) + 1;\n}\nvoid dfsPrint(Tree *p, int path[], int len, int maxH) {\n    if (!p) return;\n    path[len++] = p->val;                   // len 值传递，递归返回自动回溯\n    if (!p->l && !p->r) {                   // 到达叶子结点\n        if (len == maxH) {                  // 凡达到最大长度的并列路径全部输出\n            for (int i = 0; i < len; i++)\n                printf(\"%d%c\", path[i], i + 1 == len ? '\\n' : ' ');\n        }\n        return;\n    }\n    dfsPrint(p->l, path, len, maxH);\n    dfsPrint(p->r, path, len, maxH);\n}\nvoid printAllLongestPaths(Tree *root) {\n    if (!root) return;                      // 空树无输出\n    int maxH = getHeight(root);\n    int *path = (int*)malloc(sizeof(int) * maxH);\n    dfsPrint(root, path, 0, maxH);\n    free(path);\n}"
+    "code": "typedef struct Tree { int val; struct Tree *l, *r; } Tree;\n\nint getHeight(Tree *p) {\n    if (!p) return 0;\n    int hl = getHeight(p->l), hr = getHeight(p->r);\n    return (hl > hr ? hl : hr) + 1;\n}\nvoid dfsPrint(Tree *p, int path[], int len, int maxH) {\n    if (!p) return;\n    path[len++] = p->val;                   // len 值传递，递归返回自动回溯\n    if (!p->l && !p->r) {                   // 到达叶子结点\n        if (len == maxH) {                  // 凡达到最大长度的并列路径全部输出\n            for (int i = 0; i < len; i++)\n                printf(\"%d%c\", path[i], i + 1 == len ? '\\n' : ' ');\n        }\n        return;\n    }\n    dfsPrint(p->l, path, len, maxH);\n    dfsPrint(p->r, path, len, maxH);\n}\nvoid printAllLongestPaths(Tree *root) {\n    if (!root) return;                      // 空树无输出\n    int maxH = getHeight(root);\n    int *path = (int*)malloc(sizeof(int) * maxH);\n    dfsPrint(root, path, 0, maxH);\n    free(path);\n}",
+    "kind": "mock",
+    "year": "押题辅练"
   },
   {
     "id": "D1-26",
-    "paper": "押题卷一 · 第26题（10分）",
+    "paper": "📎 次要辅练 · 押题卷一26（邻接表 DFS 判树变式）",
     "cat": "图",
     "title": "DFS 判断无向图是否为树并按编号升序输出结点深度（否则输出 -1）",
     "idea": "无向图是树的充要条件是“连通且无环”。以 0 为根（深度 0）启动一次带父结点参数 parent 的 DFS：用 visited[] 标记访问、depth[] 记录深度、cnt 统计访问顶点数。遍历 u 的邻接点 v 时，若 v 未访问则递归深入（depth[v]=depth[u]+1）；若 v 已访问且 v != parent 说明存在无向环！DFS 结束后若无环且 cnt == n（连通），则按编号 0~n-1 升序输出“i:depth[i]”，否则输出 -1。",
     "shell": "// 进门 vis[u]=1; depth[u]=d; cnt++;\n// 扫邻接表：未访问递归 dfs(v, u, d+1)；若已访问且 v != parent 则 hasCycle = 1！\n// 结束判 (!hasCycle && cnt == n) ? 升序打印 i:depth[i] : printf(\"-1\")",
     "comp": "设图有 V 个顶点、E 条无向边：每个顶点和每条边至多访问常数次，时间复杂度为 O(V + E)；visited、depth 数组与递归调用栈的额外空间复杂度为 O(V)。",
-    "code": "typedef struct Arc { int to; struct Arc *next; } Arc;\ntypedef struct Graph { int n; Arc **head; } Graph;\n\nvoid dfsTreeCheck(Graph *g, int u, int parent, int d,\n                  int vis[], int depth[], int *cnt, int *hasCycle) {\n    vis[u] = 1;\n    depth[u] = d;\n    (*cnt)++;\n    for (Arc *p = g->head[u]; p != NULL; p = p->next) {\n        int v = p->to;\n        if (!vis[v]) {\n            dfsTreeCheck(g, v, u, d + 1, vis, depth, cnt, hasCycle);\n        } else if (v != parent) {\n            *hasCycle = 1;                  // 遇到非父结点的已访问点 ⇒ 存在回路！\n        }\n    }\n}\nvoid checkTreeAndPrintDepth(Graph *g) {\n    int n = g->n, cnt = 0, hasCycle = 0;\n    int *vis = (int*)calloc(n, sizeof(int));\n    int *depth = (int*)malloc(sizeof(int) * n);\n    dfsTreeCheck(g, 0, -1, 0, vis, depth, &cnt, &hasCycle);\n    if (!hasCycle && cnt == n) {            // 既无环又连通（含单顶点 n=1 情况）\n        for (int i = 0; i < n; i++) printf(\"%d:%d\\n\", i, depth[i]);\n    } else {\n        printf(\"-1\\n\");\n    }\n    free(vis); free(depth);\n}"
+    "code": "typedef struct Arc { int to; struct Arc *next; } Arc;\ntypedef struct Graph { int n; Arc **head; } Graph;\n\nvoid dfsTreeCheck(Graph *g, int u, int parent, int d,\n                  int vis[], int depth[], int *cnt, int *hasCycle) {\n    vis[u] = 1;\n    depth[u] = d;\n    (*cnt)++;\n    for (Arc *p = g->head[u]; p != NULL; p = p->next) {\n        int v = p->to;\n        if (!vis[v]) {\n            dfsTreeCheck(g, v, u, d + 1, vis, depth, cnt, hasCycle);\n        } else if (v != parent) {\n            *hasCycle = 1;                  // 遇到非父结点的已访问点 ⇒ 存在回路！\n        }\n    }\n}\nvoid checkTreeAndPrintDepth(Graph *g) {\n    int n = g->n, cnt = 0, hasCycle = 0;\n    int *vis = (int*)calloc(n, sizeof(int));\n    int *depth = (int*)malloc(sizeof(int) * n);\n    dfsTreeCheck(g, 0, -1, 0, vis, depth, &cnt, &hasCycle);\n    if (!hasCycle && cnt == n) {            // 既无环又连通（含单顶点 n=1 情况）\n        for (int i = 0; i < n; i++) printf(\"%d:%d\\n\", i, depth[i]);\n    } else {\n        printf(\"-1\\n\");\n    }\n    free(vis); free(depth);\n}",
+    "kind": "mock",
+    "year": "押题辅练"
   },
   {
     "id": "D2-24",
-    "paper": "押题卷二 · 第24题（10分）",
+    "paper": "📎 次要辅练 · 押题卷二24（单链表双链尾插分区）",
     "cat": "链表",
     "title": "无头结点单链表按阈值 t 稳定分区（<t 在前，>=t 在后，O(n) / O(1)）",
     "idea": "维护两条子链表的头尾指针（小于区 lh, lt 与大于等于区 gh, gt，初值均为 NULL，不申请任何新结点）。单趟从头到尾扫描原链表，每次摘下当前结点，若 data < t 则尾插到小于区末尾，否则尾插到大于等于区末尾（尾插天然保留原相对次序）。扫描结束后将 gt->next 置 NULL 封尾，再把小于区尾部 lt->next 接上 gh 即可。",
     "shell": "Node *lh=NULL, *lt=NULL, *gh=NULL, *gt=NULL;\n// while(p) 按 p->data < t 分别尾插到 lt 或 gt，末尾 gt->next=NULL; lt->next=gh;",
     "comp": "单趟遍历链表一次，时间复杂度为 O(n)；仅使用 6 个指针变量、未创建任何结点，额外空间复杂度为 O(1)。",
-    "code": "typedef struct Node { int data; struct Node *next; } Node;\n\nNode* partitionByThreshold(Node *head, int t) {\n    if (!head || !head->next) return head;\n    Node *lh = NULL, *lt = NULL;            // data < t 子链头尾\n    Node *gh = NULL, *gt = NULL;            // data >= t 子链头尾\n    Node *cur = head;\n    while (cur != NULL) {\n        Node *nxt = cur->next;\n        cur->next = NULL;                   // 断开原后继防成环\n        if (cur->data < t) {\n            if (!lh) lh = lt = cur;\n            else { lt->next = cur; lt = cur; }\n        } else {\n            if (!gh) gh = gt = cur;\n            else { gt->next = cur; gt = cur; }\n        }\n        cur = nxt;\n    }\n    if (!lh) return gh;                     // 若没有 < t 的结点直接返回 gh\n    lt->next = gh;                          // 拼接前后两段\n    return lh;\n}"
+    "code": "typedef struct Node { int data; struct Node *next; } Node;\n\nNode* partitionByThreshold(Node *head, int t) {\n    if (!head || !head->next) return head;\n    Node *lh = NULL, *lt = NULL;            // data < t 子链头尾\n    Node *gh = NULL, *gt = NULL;            // data >= t 子链头尾\n    Node *cur = head;\n    while (cur != NULL) {\n        Node *nxt = cur->next;\n        cur->next = NULL;                   // 断开原后继防成环\n        if (cur->data < t) {\n            if (!lh) lh = lt = cur;\n            else { lt->next = cur; lt = cur; }\n        } else {\n            if (!gh) gh = gt = cur;\n            else { gt->next = cur; gt = cur; }\n        }\n        cur = nxt;\n    }\n    if (!lh) return gh;                     // 若没有 < t 的结点直接返回 gh\n    lt->next = gh;                          // 拼接前后两段\n    return lh;\n}",
+    "kind": "mock",
+    "year": "押题辅练"
   },
   {
     "id": "D2-25",
-    "paper": "押题卷二 · 第25题（10分）",
+    "paper": "📎 次要辅练 · 押题卷二25（BST 区间剪枝计数）",
     "cat": "树与二叉树",
     "title": "二叉搜索树 BST 指定区间 [a, b] 结点计数（利用 BST 性质剪枝）",
     "idea": "利用 BST 左小右大有序性递归剪枝：（1）若当前结点为空返回 0；（2）若 T->key < a，则左子树所有键值均小于 a，直接剪掉左子树，仅递归统计右子树；（3）若 T->key > b，则右子树所有键值均大于 b，直接剪掉右子树，仅递归统计左子树；（4）若 a <= T->key <= b，返回 1 + 左子树计数 + 右子树计数。",
     "shell": "if (!T) return 0;\nif (T->key < a) return countBST(T->rchild, a, b);\nif (T->key > b) return countBST(T->lchild, a, b);\nreturn 1 + countBST(T->lchild, a, b) + countBST(T->rchild, a, b);",
     "comp": "最坏时间复杂度为 O(n)（所有结点均落在 [a,b] 内或树退化为链时）；递归栈额外空间复杂度为树高 O(h)（平衡 BST 为 O(log n)，最坏退化为单支树时为 O(n)）。",
-    "code": "typedef struct BiTNode {\n    int key;\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\nint countBSTInRange(BiTree T, int a, int b) {\n    if (T == NULL) return 0;\n    if (T->key < a)                         // 当前值小于下界，左子树全剪枝\n        return countBSTInRange(T->rchild, a, b);\n    if (T->key > b)                         // 当前值大于上界，右子树全剪枝\n        return countBSTInRange(T->lchild, a, b);\n    return 1 + countBSTInRange(T->lchild, a, b)\n             + countBSTInRange(T->rchild, a, b);\n}"
+    "code": "typedef struct BiTNode {\n    int key;\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\nint countBSTInRange(BiTree T, int a, int b) {\n    if (T == NULL) return 0;\n    if (T->key < a)                         // 当前值小于下界，左子树全剪枝\n        return countBSTInRange(T->rchild, a, b);\n    if (T->key > b)                         // 当前值大于上界，右子树全剪枝\n        return countBSTInRange(T->lchild, a, b);\n    return 1 + countBSTInRange(T->lchild, a, b)\n             + countBSTInRange(T->rchild, a, b);\n}",
+    "kind": "mock",
+    "year": "押题辅练"
   },
   {
     "id": "D2-26",
-    "paper": "押题卷二 · 第26题（10分）",
+    "paper": "📎 次要辅练 · 押题卷二26（仿 2025真题D06 经边变式）",
     "cat": "图",
     "title": "无向图输出一条从 s 到 t 且经过指定无向边 (u, v) 的简单路径",
     "idea": "采用带回溯的 DFS 搜索：用 vis[] 防止同一路径顶点重复，path[] 记录当前路径结点，布尔参 passed 标记当前路径是否已走过无向边 (u,v)（即某步从 u 走到 v 或从 v 走到 u）。当到达终点 t 时，仅当 passed 为真才算找到合法路径并输出返回；若还没走过 (u,v) 就提前撞上 t 则剪枝退回。某分支探索失败退回前必须将 vis[x] 恢复为 0（回溯），以便后续其他分支仍可经过该顶点。",
     "shell": "// dfs(x, passed): 进点 vis[x]=1, path[len++]=x;\n// 若 x==t: passed 为真则输出 path 返回 true，否则 vis[x]=0 返 false；\n// 扫邻居 y: nextPassed = passed || (x==u&&y==v) || (x==v&&y==u); 失败退出前必写 vis[x]=0！",
     "comp": "为什么需要回溯：一条死路或未经过边 (u,v) 的分支访问过某顶点后，另一条合法简单路径仍可能经过该点，故退栈前必须恢复 vis[x]=0。简单路径枚举最坏时间复杂度上界为 O(V!)，额外空间复杂度为 O(V)。",
-    "code": "typedef struct Arc { int to; struct Arc *next; } Arc;\ntypedef struct Graph { int n; Arc **head; } Graph;\n\nint dfsEdgePath(Graph *g, int x, int t, int u, int v,\n                int passed, int vis[], int path[], int len) {\n    vis[x] = 1;\n    path[len++] = x;\n    if (x == t) {\n        if (passed) {                       // 到达终点且已走过无向边 (u, v)\n            for (int i = 0; i < len; i++)\n                printf(\"%d%c\", path[i], i + 1 == len ? '\\n' : ' ');\n            return 1;\n        }\n        vis[x] = 0;                         // 未走过 (u,v) 却提前到 t，回溯剪枝\n        return 0;\n    }\n    for (Arc *p = g->head[x]; p != NULL; p = p->next) {\n        int y = p->to;\n        if (!vis[y]) {\n            int np = passed || (x == u && y == v) || (x == v && y == u);\n            if (dfsEdgePath(g, y, t, u, v, np, vis, path, len)) return 1;\n        }\n    }\n    vis[x] = 0;                             // 关键回溯：恢复未访问状态！\n    return 0;\n}\nvoid findPathThroughEdge(Graph *g, int s, int t, int u, int v) {\n    int *vis = (int*)calloc(g->n, sizeof(int));\n    int *path = (int*)malloc(sizeof(int) * g->n);\n    if (!dfsEdgePath(g, s, t, u, v, 0, vis, path, 0)) printf(\"-1\\n\");\n    free(vis); free(path);\n}"
+    "code": "typedef struct Arc { int to; struct Arc *next; } Arc;\ntypedef struct Graph { int n; Arc **head; } Graph;\n\nint dfsEdgePath(Graph *g, int x, int t, int u, int v,\n                int passed, int vis[], int path[], int len) {\n    vis[x] = 1;\n    path[len++] = x;\n    if (x == t) {\n        if (passed) {                       // 到达终点且已走过无向边 (u, v)\n            for (int i = 0; i < len; i++)\n                printf(\"%d%c\", path[i], i + 1 == len ? '\\n' : ' ');\n            return 1;\n        }\n        vis[x] = 0;                         // 未走过 (u,v) 却提前到 t，回溯剪枝\n        return 0;\n    }\n    for (Arc *p = g->head[x]; p != NULL; p = p->next) {\n        int y = p->to;\n        if (!vis[y]) {\n            int np = passed || (x == u && y == v) || (x == v && y == u);\n            if (dfsEdgePath(g, y, t, u, v, np, vis, path, len)) return 1;\n        }\n    }\n    vis[x] = 0;                             // 关键回溯：恢复未访问状态！\n    return 0;\n}\nvoid findPathThroughEdge(Graph *g, int s, int t, int u, int v) {\n    int *vis = (int*)calloc(g->n, sizeof(int));\n    int *path = (int*)malloc(sizeof(int) * g->n);\n    if (!dfsEdgePath(g, s, t, u, v, 0, vis, path, 0)) printf(\"-1\\n\");\n    free(vis); free(path);\n}",
+    "kind": "mock",
+    "year": "押题辅练"
   },
   {
     "id": "D3-24",
-    "paper": "押题卷三 · 第24题（10分）",
+    "paper": "📎 次要辅练 · 押题卷三24（仿 2026阅读题3 差集变式）",
     "cat": "链表",
     "title": "带头结点严格递增单链表原地求差集 A \\ B（删除结点须释放空间）",
     "idea": "设 pa=A->next, pb=B->next 同步扫描两递增表，pre=A 始终指向 pa 的前驱。当 pa、pb 均非空时比较关键字：（1）若 pa->data < pb->data，说明该元素仅在 A 中出现，保留并令 pre=pa, pa=pa->next；（2）若 pa->data > pb->data，令 pb=pb->next 追赶；（3）若相等，说明该元素属于 B，通过 pre->next = pa->next 将 pa 从 A 中摘除并 free(pa)，再令 pa=pre->next, pb=pb->next。任一表扫完即结束（A 剩余尾部天然全大于 B，直接保留）。",
     "shell": "Node *pre = A, *pa = A->next, *pb = B->next;\nwhile (pa && pb): < 则保留推进；> 则 pb 后移；== 则 pre->next=pa->next; free(pa); pa=pre->next; pb=pb->next;",
     "comp": "两表各最多顺序扫描一趟，时间复杂度为 O(n + m)；仅用常数个工作指针，额外空间复杂度为 O(1)。",
-    "code": "typedef struct Node { int data; struct Node *next; } Node;\n\nvoid difference(Node *A, Node *B) {\n    if (A == NULL || B == NULL) return;\n    Node *pre = A, *pa = A->next, *pb = B->next;\n    while (pa != NULL && pb != NULL) {\n        if (pa->data < pb->data) {          // A 独有元素，保留\n            pre = pa;\n            pa = pa->next;\n        } else if (pa->data > pb->data) {   // pb 较小，向后追赶\n            pb = pb->next;\n        } else {                            // 交集元素，从 A 中原地删除并释放\n            Node *del = pa;\n            pre->next = pa->next;\n            pa = pre->next;\n            pb = pb->next;\n            free(del);\n        }\n    }\n}"
+    "code": "typedef struct Node { int data; struct Node *next; } Node;\n\nvoid difference(Node *A, Node *B) {\n    if (A == NULL || B == NULL) return;\n    Node *pre = A, *pa = A->next, *pb = B->next;\n    while (pa != NULL && pb != NULL) {\n        if (pa->data < pb->data) {          // A 独有元素，保留\n            pre = pa;\n            pa = pa->next;\n        } else if (pa->data > pb->data) {   // pb 较小，向后追赶\n            pb = pb->next;\n        } else {                            // 交集元素，从 A 中原地删除并释放\n            Node *del = pa;\n            pre->next = pa->next;\n            pa = pre->next;\n            pb = pb->next;\n            free(del);\n        }\n    }\n}",
+    "kind": "mock",
+    "year": "押题辅练"
   },
   {
     "id": "D3-25",
-    "paper": "押题卷三 · 第25题（10分）",
+    "paper": "📎 次要辅练 · 押题卷三25（仿 2024真题D09 层序变式）",
     "cat": "树与二叉树",
     "title": "按从上到下顺序输出二叉树每层最右侧结点的值 printRightView",
     "idea": "采用辅助队列进行按层（BFS）遍历：根结点先入队。当队列非空时，每轮循环开头先调用查询队列长度操作获取当前层的结点总数 sz，随后连续出队 sz 次处理本层所有结点，并将其非空左、右孩子依次入队；在本层第 sz 个出队结点（即 i == sz - 1）处输出其值，即为该层最右侧结点。",
     "shell": "if (!root) return 1; // 空树不输出返回1！\n// while(!QueueEmpty(q)){ int sz=QueueLength(q); for(i=0..sz-1){ DeQueue; if(i==sz-1) printf; 左右入队; } }",
     "comp": "每个结点恰好入队、出队各 1 次，时间复杂度为 O(n)；队列中同时最多保存约一层结点，队列辅助空间复杂度为 O(w)（w 为最大层宽，最坏为 O(n)）。",
-    "code": "typedef struct Tree { int val; struct Tree *l, *r; } Tree;\n\nint printRightView(Tree *root) {\n    if (root == NULL) return 1;             // 空树不输出内容，正常完成返回 1\n    Queue *q = CreateQueue();\n    if (q == NULL) return 0;\n    if (!EnQueue(q, root)) { DestroyQueue(q); return 0; }\n    while (!QueueEmpty(q)) {\n        int sz = QueueLength(q);            // 锁死当前层的结点个数\n        for (int i = 0; i < sz; i++) {\n            Tree *p = NULL;\n            if (!DeQueue(q, &p)) { DestroyQueue(q); return 0; }\n            if (i == sz - 1) printf(\"%d \", p->val); // 本层最后一个即最右侧结点\n            if (p->l && !EnQueue(q, p->l)) { DestroyQueue(q); return 0; }\n            if (p->r && !EnQueue(q, p->r)) { DestroyQueue(q); return 0; }\n        }\n    }\n    DestroyQueue(q);\n    return 1;\n}"
+    "code": "typedef struct Tree { int val; struct Tree *l, *r; } Tree;\n\nint printRightView(Tree *root) {\n    if (root == NULL) return 1;             // 空树不输出内容，正常完成返回 1\n    Queue *q = CreateQueue();\n    if (q == NULL) return 0;\n    if (!EnQueue(q, root)) { DestroyQueue(q); return 0; }\n    while (!QueueEmpty(q)) {\n        int sz = QueueLength(q);            // 锁死当前层的结点个数\n        for (int i = 0; i < sz; i++) {\n            Tree *p = NULL;\n            if (!DeQueue(q, &p)) { DestroyQueue(q); return 0; }\n            if (i == sz - 1) printf(\"%d \", p->val); // 本层最后一个即最右侧结点\n            if (p->l && !EnQueue(q, p->l)) { DestroyQueue(q); return 0; }\n            if (p->r && !EnQueue(q, p->r)) { DestroyQueue(q); return 0; }\n        }\n    }\n    DestroyQueue(q);\n    return 1;\n}",
+    "kind": "mock",
+    "year": "押题辅练"
   },
   {
     "id": "D3-26",
-    "paper": "押题卷三 · 第26题（10分）",
+    "paper": "📎 次要辅练 · 押题卷三26（仿 2024真题D08 计数变式）",
     "cat": "图",
     "title": "无向图统计从 s 到 t 恰好经过 k 条边的简单路径条数 countPaths",
     "idea": "采用 DFS 搜索与回溯：递归维护当前顶点 u 与剩余边数 rem（初值 k）。剪枝条件：（1）当 rem == 0 时不再扩展，若 u == t 返回 1（恰满 k 条边命中终点，同时完美覆盖 k=0 特例），否则返回 0；（2）若 rem > 0 但已提前踩到终点 u == t，因简单路径不可重复经过 t，直接剪枝返回 0。否则置 visited[u] = 1，遍历所有未访问邻居累加递归方案数，函数返回前必须将 visited[u] 恢复为 0。",
     "shell": "if (rem == 0) return (u == t) ? 1LL : 0LL; // 顺手兼容 k=0！\nif (u == t) return 0LL; // 提前撞终点剪枝\n// vis[u]=1; for 未访问邻居 cnt += dfs(v, rem-1); vis[u]=0; return cnt;",
     "comp": "设最大度数为 Δ（≤ n-1）：搜索深度至多为 k，最坏时间复杂度上界为 O(n^k)（或 O(V · Δ^k) / O(V!)）；visited 数组与深度 ≤ k 的递归栈所需额外空间复杂度为 O(n)（即 O(V)）。",
-    "code": "typedef struct Arc { int to; struct Arc *next; } Arc;\ntypedef struct Graph { int n; Arc **head; } Graph;\n\nlong long dfsCount(Graph *g, int u, int t, int rem, int vis[]) {\n    if (rem == 0) return (u == t) ? 1LL : 0LL;  // 剩余 0 步：恰在 t 计 1 条（兼容 k=0）\n    if (u == t) return 0LL;                     // 剪枝：简单路径中途不得提前经过终点 t\n    vis[u] = 1;\n    long long total = 0;\n    for (Arc *p = g->head[u]; p != NULL; p = p->next) {\n        int v = p->to;\n        if (!vis[v]) total += dfsCount(g, v, t, rem - 1, vis);\n    }\n    vis[u] = 0;                                 // 退栈时恢复访问标记（回溯）\n    return total;\n}\nlong long countPaths(Graph *g, int s, int t, int k) {\n    if (!g || k < 0 || s < 0 || s >= g->n || t < 0 || t >= g->n) return 0LL;\n    int *vis = (int*)calloc(g->n, sizeof(int));\n    long long ans = dfsCount(g, s, t, k, vis);\n    free(vis);\n    return ans;\n}"
+    "code": "typedef struct Arc { int to; struct Arc *next; } Arc;\ntypedef struct Graph { int n; Arc **head; } Graph;\n\nlong long dfsCount(Graph *g, int u, int t, int rem, int vis[]) {\n    if (rem == 0) return (u == t) ? 1LL : 0LL;  // 剩余 0 步：恰在 t 计 1 条（兼容 k=0）\n    if (u == t) return 0LL;                     // 剪枝：简单路径中途不得提前经过终点 t\n    vis[u] = 1;\n    long long total = 0;\n    for (Arc *p = g->head[u]; p != NULL; p = p->next) {\n        int v = p->to;\n        if (!vis[v]) total += dfsCount(g, v, t, rem - 1, vis);\n    }\n    vis[u] = 0;                                 // 退栈时恢复访问标记（回溯）\n    return total;\n}\nlong long countPaths(Graph *g, int s, int t, int k) {\n    if (!g || k < 0 || s < 0 || s >= g->n || t < 0 || t >= g->n) return 0LL;\n    int *vis = (int*)calloc(g->n, sizeof(int));\n    long long ans = dfsCount(g, s, t, k, vis);\n    free(vis);\n    return ans;\n}",
+    "kind": "mock",
+    "year": "押题辅练"
   }
 ];
 const CODE_ANS_FIX = {
@@ -5355,24 +5573,35 @@ function renderHotList() {
   renderHotList();
 })();
 
-/* ---------- 视图 ③：压轴大题混分包 & 押题卷 9 道大题 ---------- */
+/* ---------- 视图 ③：压轴大题（2023–2026 改革压轴真题 11 道置顶为本 + 27 新风向预测 3 道 + 押题 9 道为次） ---------- */
 function renderDesignList() {
   const fbox = $("#dsFilters"), lbox = $("#dsList");
   if (!lbox) return;
   const tabs = [
-    ["全部", "全部押题大题 (9)"],
-    ["押题卷一", "押题卷一 · 24~26 (3)"],
-    ["押题卷二", "押题卷二 · 24~26 (3)"],
-    ["押题卷三", "押题卷三 · 24~26 (3)"]
+    ["全部", "全部·真题置顶 (23)"],
+    ["改革真题", "🔥 2023–2026改革真题·根本 (11)"],
+    ["2026真题", "🔥 2026最新真题 (3)"],
+    ["27新风向预测", "🎯 27压轴预测·对标26升级 (3)"],
+    ["23-25真题", "📘 2023–2025真题 (8)"],
+    ["押题辅练", "📎 次要辅练·押题卷 (9)"]
   ];
   if (fbox) {
     fbox.innerHTML = tabs.map(t =>
       '<button class="chip' + (dsPaper === t[0] ? ' on' : '') + '" data-dp="' + t[0] + '">' + t[1] + '</button>'
     ).join("");
   }
-  const rows = DESIGN_9.filter(d => dsPaper === "全部" || d.paper.indexOf(dsPaper) === 0);
+  const rows = DESIGN_9.filter(function (d) {
+    if (dsPaper === "全部") return true;
+    if (dsPaper === "改革真题") return d.kind === "real";
+    if (dsPaper === "2026真题") return d.year === "2026真题";
+    if (dsPaper === "27新风向预测") return d.kind === "pred";
+    if (dsPaper === "23-25真题") return d.kind === "real" && d.year !== "2026真题";
+    if (dsPaper === "押题辅练") return d.kind === "mock";
+    return true;
+  });
   lbox.innerHTML = rows.map(function (d) {
-    return '<div class="ds-card" id="ds-' + d.id + '">' +
+    const cls = d.year === "2026真题" ? "ds-26" : (d.kind === "real" ? "ds-real" : (d.kind === "pred" ? "ds-pred" : "ds-mock"));
+    return '<div class="ds-card ' + cls + '" id="ds-' + d.id + '">' +
       '<div class="ds-head"><span class="rc-id">' + d.seq + ' · ' + escT(d.cat) + '</span><span class="ds-paper">' + escT(d.paper) + '</span></div>' +
       '<h4 class="ds-title">' + escT(d.title) + '</h4>' +
       '<div class="ds-quick">' +
